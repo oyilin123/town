@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}登录 · AI 小镇{% endblock %}
+{% block content %}
+<div class="auth-card card shadow-sm mx-auto">
+  <div class="card-body p-4">
+    <h1 class="h4 mb-3">登录</h1>
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label" for="username">用户名</label>
+        <input class="form-control" id="username" name="username" required autofocus>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">密码</label>
+        <input class="form-control" id="password" name="password" type="password" required>
+      </div>
+      <button class="btn btn-dark w-100">进入小镇</button>
+    </form>
+    <p class="small mt-3 mb-0">还没有账号？<a href="{{ url_for('auth.register') }}">注册</a></p>
+  </div>
+</div>
+{% endblock %}

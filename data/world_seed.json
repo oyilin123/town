@@ -1,0 +1,32 @@
+{
+  "map": {"background": "map/village.png", "player_avatar": "npcs/player.png", "width": 960, "height": 640},
+  "locations": [
+    {"id": "square",     "name": "小镇广场", "description": "镇中心，大家常在这里碰面。",       "image": "locations/square.png",     "x": 416, "y": 256, "width": 128, "height": 128},
+    {"id": "bakery",     "name": "面包店",   "description": "Alice 开的面包店，早上最热闹。",     "image": "locations/bakery.png",     "x": 150, "y": 90,  "width": 128, "height": 128},
+    {"id": "cafe",       "name": "咖啡馆",   "description": "Bob 每天下午都在这里闲聊。",         "image": "locations/cafe.png",       "x": 680, "y": 90,  "width": 128, "height": 128},
+    {"id": "library",    "name": "图书馆",   "description": "安静的地方，Carol 在这里工作。",     "image": "locations/library.png",    "x": 680, "y": 430, "width": 128, "height": 128},
+    {"id": "alice_home", "name": "Alice 的家", "description": "门口种着花的小屋。",               "image": "locations/alice_home.png", "x": 150, "y": 430, "width": 128, "height": 128}
+  ],
+  "npcs": [
+    {"id": "alice", "name": "Alice", "occupation": "面包师",
+     "personality": "热情、认真，但很在意别人对她手艺的评价，容易记仇。",
+     "mood": 60, "current_location": "bakery", "avatar": "npcs/alice.png",
+     "schedule": {"07:00": "bakery", "18:00": "square", "21:00": "alice_home"}},
+    {"id": "bob", "name": "Bob", "occupation": "咖啡馆常客",
+     "personality": "外向、爱八卦，消息传得最快。",
+     "mood": 40, "current_location": "cafe", "avatar": "npcs/bob.png",
+     "schedule": {"09:00": "square", "14:00": "cafe", "20:00": "square"}},
+    {"id": "carol", "name": "Carol", "occupation": "图书管理员",
+     "personality": "内向、理性，不轻易相信传言。",
+     "mood": 20, "current_location": "library", "avatar": "npcs/carol.png",
+     "schedule": {"08:00": "library", "17:00": "bakery", "19:00": "library"}}
+  ],
+  "relationships": [
+    {"from_id": "alice", "to_id": "bob",   "affinity": 70},
+    {"from_id": "bob",   "to_id": "alice", "affinity": 65},
+    {"from_id": "bob",   "to_id": "carol", "affinity": 30},
+    {"from_id": "carol", "to_id": "bob",   "affinity": 10},
+    {"from_id": "alice", "to_id": "carol", "affinity": 40},
+    {"from_id": "carol", "to_id": "alice", "affinity": 50}
+  ]
+}

@@ -1,0 +1,17 @@
+runtime: python312
+service: ai-town   # separate from the demo app in the "default" service
+entrypoint: gunicorn -b :$PORT main:app
+
+instance_class: F1
+automatic_scaling:
+  max_instances: 1   # keep cost low (see dev-approach: cost control)
+
+env_variables:
+  REPO_BACKEND: firestore
+  GCP_PROJECT: project-12b43069-ce6d-4297-80b
+  FIRESTORE_DATABASE: ai-town
+  GCS_BUCKET: ai-town-assets-12b43069
+
+# SECRET_KEY lives in env_secret.yaml (git-ignored, created at deploy time).
+includes:
+  - env_secret.yaml

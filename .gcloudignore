@@ -1,0 +1,15 @@
+.gcloudignore
+.git/
+.gitignore
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.example
+service-account*.json
+*-key.json
+tests/
+scripts/
+docs/
+README.md

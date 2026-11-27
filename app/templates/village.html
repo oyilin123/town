@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}村庄 · AI 小镇{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="map-wrap">
+      <div id="map" class="map" aria-label="村庄地图"></div>
+    </div>
+    <p id="map-status" class="small text-muted mt-2">正在加载地图…</p>
+  </div>
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5" id="info-title">点地图上的地点或人物</h2>
+        <p id="info-body" class="mb-0 text-muted">这里会显示详情。和 NPC 对话的功能会在下一阶段加入。</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/village.js') }}"></script>
+{% endblock %}
