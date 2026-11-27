@@ -17,12 +17,12 @@ main.container { max-width: 1600px; }
 .location:hover img, .location:focus-visible img { filter: brightness(1.1) drop-shadow(0 0 6px #fff7c2); }
 
 .npc { width: 48px; height: 72px; z-index: 2; transition: left .8s ease, top .8s ease; }
-.npc img { image-rendering: pixelated; }
+.npc img { image-rendering: auto; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
 .npc .label { bottom: -16px; font-size: 13px; }
 .npc.player .label { background: #ffe08a; }
 .npc:hover, .npc:focus-visible { z-index: 3; }
 
 .clock { width: 220px; }
 .info-card { position: sticky; top: 12px; }
-.portrait { width: 64px; height: 96px; object-fit: contain; image-rendering: pixelated; background: #f3ede0; border-radius: 8px; }
+.portrait { width: 64px; height: 96px; object-fit: contain; background: #f3ede0; border-radius: 8px; }
 .schedule { padding-left: 1.1rem; }

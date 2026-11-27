@@ -39,12 +39,12 @@ def font(size):
     return ImageFont.load_default()
 
 
-def tiled(texture: Path, size):
+def tiled(texture: Path, size, tile_px=256):
     tile = Image.open(texture).convert("RGB")
-    tile = tile.resize((256, 256))
+    tile = tile.resize((tile_px, tile_px), Image.LANCZOS)
     out = Image.new("RGB", size)
-    for x in range(0, size[0], 256):
-        for y in range(0, size[1], 256):
+    for x in range(0, size[0], tile_px):
+        for y in range(0, size[1], tile_px):
             out.paste(tile, (x, y))
     return out
 
@@ -55,23 +55,25 @@ def draw_map(seed):
     W, H = m["width"], m["height"]
     grass_tex, road_tex = TEXTURES / "grass.png", TEXTURES / "road.png"
     img = tiled(grass_tex, (W, H)) if grass_tex.exists() else Image.new("RGB", (W, H), GRASS)
-    road_img = tiled(road_tex, (W, H)) if road_tex.exists() else Image.new("RGB", (W, H), ROAD)
+    road_img = tiled(road_tex, (W, H), 150) if road_tex.exists() else Image.new("RGB", (W, H), ROAD)
+    textured = grass_tex.exists()
     mask = Image.new("L", (W, H), 0)
     md = ImageDraw.Draw(mask)
     d = ImageDraw.Draw(img)
 
     # sidewalks, then roads (through a mask so a road texture can be used)
+    curb = (120, 90, 60) if grass_tex.exists() else SIDEWALK
     for r in m["roads"]:
-        d.rectangle([r["x"] - 6, r["y"] - 6, r["x"] + r["width"] + 6, r["y"] + r["height"] + 6], fill=SIDEWALK)
+        d.rectangle([r["x"] - 4, r["y"] - 4, r["x"] + r["width"] + 4, r["y"] + r["height"] + 4], fill=curb)
     for r in m["roads"]:
         md.rectangle([r["x"], r["y"], r["x"] + r["width"], r["y"] + r["height"]], fill=255)
     p = m["plaza"]
-    d.ellipse([p["cx"] - p["r"] - 8, p["cy"] - p["r"] - 8, p["cx"] + p["r"] + 8, p["cy"] + p["r"] + 8], fill=SIDEWALK)
+    d.ellipse([p["cx"] - p["r"] - 5, p["cy"] - p["r"] - 5, p["cx"] + p["r"] + 5, p["cy"] + p["r"] + 5], fill=curb)
     md.ellipse([p["cx"] - p["r"], p["cy"] - p["r"], p["cx"] + p["r"], p["cy"] + p["r"]], fill=255)
     img.paste(road_img, (0, 0), mask)
 
-    # dashed centre lines
-    for r in m["roads"]:
+    # dashed centre lines (skipped on cobblestone texture)
+    for r in ([] if road_tex.exists() else m["roads"]):
         if r["width"] > r["height"]:
             y = r["y"] + r["height"] // 2
             for x in range(r["x"], r["x"] + r["width"], 40):
@@ -90,17 +92,25 @@ def draw_map(seed):
             continue
         x1, y1 = loc["x"] - 8, loc["y"] - 8
         x2, y2 = loc["x"] + loc["width"] + 8, loc["y"] + loc["height"] + 8
-        d.rounded_rectangle([x1, y1, x2, y2], radius=10, fill=LOT)
-        occupied.append((x1, y1, x2, y2))
         door_x, door_y = loc["x"] + loc["width"] // 2, loc["y"] + loc["height"]
         road_y = min(r["y"] for r in m["roads"] if r["width"] > r["height"] and r["y"] >= door_y)
-        d.rectangle([door_x - 9, door_y, door_x + 9, road_y], fill=SIDEWALK)
+        if textured:
+            shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(shade).rounded_rectangle([x1, y1, x2, y2], radius=14, fill=(40, 60, 20, 45))
+            img.paste(shade, (0, 0), shade)
+            pm = Image.new("L", (W, H), 0)
+            ImageDraw.Draw(pm).rectangle([door_x - 10, door_y - 4, door_x + 10, road_y], fill=255)
+            img.paste(road_img, (0, 0), pm)
+        else:
+            d.rounded_rectangle([x1, y1, x2, y2], radius=10, fill=LOT)
+            d.rectangle([door_x - 9, door_y, door_x + 9, road_y], fill=SIDEWALK)
+        occupied.append((x1, y1, x2, y2))
         occupied.append((door_x - 9, door_y, door_x + 9, road_y))
 
     # trees in free grass (deterministic)
     rng = random.Random(7)
     placed = 0
-    for _ in range(4000):
+    for _ in range(0 if textured else 4000):   # the Flow grass texture has its own leaves
         if placed >= 140:
             break
         x, y, rad = rng.randint(15, W - 15), rng.randint(15, H - 15), rng.randint(12, 20)
