@@ -25,7 +25,7 @@
   map.style.width = W + "px";
   map.style.height = H + "px";
   if (world.map.background_url) map.style.backgroundImage = `url("${world.map.background_url}")`;
-  document.getElementById("town-name").textContent = world.map.town_name || "AI 小镇";
+  document.getElementById("town-name").textContent = world.map.town_name || "模拟村庄";
 
   function fit() {
     const scale = Math.min(1, wrap.clientWidth / W);
