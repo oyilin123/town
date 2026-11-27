@@ -1,19 +1,23 @@
 {% extends "base.html" %}
 {% block title %}村庄 · AI 小镇{% endblock %}
 {% block content %}
-<div class="row g-4">
-  <div class="col-lg-8">
+<div class="row g-3">
+  <div class="col-xl-9">
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+      <h1 class="h5 m-0" id="town-name">AI 小镇</h1>
+      <label class="d-flex align-items-center gap-2 small ms-auto" for="clock">
+        时间 <input type="range" class="form-range clock" id="clock" min="300" max="1410" step="30" value="480">
+        <span id="clock-label" class="badge text-bg-dark">初始</span>
+      </label>
+    </div>
     <div class="map-wrap">
       <div id="map" class="map" aria-label="村庄地图"></div>
     </div>
     <p id="map-status" class="small text-muted mt-2">正在加载地图…</p>
   </div>
-  <div class="col-lg-4">
-    <div class="card shadow-sm">
-      <div class="card-body">
-        <h2 class="h5" id="info-title">点地图上的地点或人物</h2>
-        <p id="info-body" class="mb-0 text-muted">这里会显示详情。和 NPC 对话的功能会在下一阶段加入。</p>
-      </div>
+  <div class="col-xl-3">
+    <div class="card shadow-sm info-card">
+      <div class="card-body" id="info">点地图上的地点或人物查看详情。</div>
     </div>
   </div>
 </div>

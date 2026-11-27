@@ -20,7 +20,7 @@ class User:
     username: str
     password_hash: str
     display_name: str
-    current_location: str = "square"
+    current_location: str = "player_home"
     created_at: str = field(default_factory=now_iso)
 
     def to_dict(self) -> dict:
@@ -33,10 +33,11 @@ class Location:
     name: str
     description: str
     image_url: str          # URL of the picture in Cloud Storage
-    x: int                  # position on the map (pixels)
+    x: int                  # top-left position on the map (pixels)
     y: int
     width: int = 128
     height: int = 128
+    type: str = "house"     # house / bakery / cafe / school / park / ...
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -51,10 +52,28 @@ class NPC:
     mood: int               # -100 (furious) .. 100 (happy)
     current_location: str   # Location.id
     avatar_url: str         # URL of the sprite in Cloud Storage
-    schedule: dict[str, str] = field(default_factory=dict)  # "08:00" -> location id
+    home: str = ""          # Location.id where the NPC lives
+    traits: list[str] = field(default_factory=list)
+    backstory: str = ""     # background story, goes into the LLM prompt
+    likes: list[str] = field(default_factory=list)
+    dislikes: list[str] = field(default_factory=list)
+    speech_style: str = ""
+    appearance: str = ""   # used for the Flow image prompt and the LLM prompt
+    # daily routine, in time order: [{"time": "06:00", "location": "bakery", "activity": "烤面包"}]
+    schedule: list[dict] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+    def location_at(self, hhmm: str) -> str:
+        """Where the schedule puts this NPC at time "HH:MM" (wraps past midnight)."""
+        if not self.schedule:
+            return self.current_location
+        current = self.schedule[-1]["location"]
+        for entry in self.schedule:
+            if entry["time"] <= hhmm:
+                current = entry["location"]
+        return current
 
 
 @dataclass

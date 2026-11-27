@@ -37,7 +37,7 @@ def main():
     for path in files:
         name = path.relative_to(ASSETS).as_posix()
         blob = bucket.blob(name)
-        blob.cache_control = "public, max-age=3600"
+        blob.cache_control = "public, max-age=300"
         blob.upload_from_filename(str(path), content_type=mimetypes.guess_type(name)[0])
         print(f"uploaded  https://storage.googleapis.com/{args.bucket}/{name}")
     print(f"Done: {len(files)} files.")

@@ -11,7 +11,26 @@ Repository interface ──► MemoryRepository  (local dev / tests, no Google a
 images: app/static/assets (local)  ──upload──►  gs://<bucket>/...  (URL stored in Firestore)
 ```
 
-Schema: [docs/schema.md](docs/schema.md).
+Schema: [docs/schema.md](docs/schema.md). Live: https://ai-town-dot-project-12b43069-ce6d-4297-80b.uc.r.appspot.com
+
+## The town (枫溪镇)
+All world data lives in [data/world_seed.json](data/world_seed.json): town background, a 2000×1300 road grid,
+**31 locations** (homes, shops, town hall, school, clinic, cinema, park, farm, festival ground…) and
+**10 NPCs**, each with occupation, home, personality, traits, backstory, likes/dislikes, speech style,
+appearance and a daily schedule (`time → location → activity`). The map page has a time slider that moves
+NPCs along their schedules. `tests/test_layout.py` checks that every building sits inside its lot
+(inside the map, off the roads, no overlaps, door path reaches a road).
+
+Previews: [docs/town_preview.png](docs/town_preview.png), [docs/characters_preview.png](docs/characters_preview.png).
+
+## Add an NPC
+Write a JSON file like [data/new_npcs/example.json](data/new_npcs/example.json), then:
+```powershell
+.\.venv\Scripts\python.exe scripts\add_npc.py data\new_npcs\lily.json --avatar D:\flow_assets\lily.png
+```
+It validates the NPC (home / schedule places exist, times in order, relationships point to real NPCs),
+cuts out and uploads the avatar, writes the NPC + relationships to Firestore and to `world_seed.json`.
+Without `--avatar` a placeholder sprite is drawn. Then run `scripts\make_flow_prompts.py` to get its Flow prompt.
 
 ## 1. Run locally (no Google Cloud needed)
 
@@ -64,15 +83,21 @@ The first uploads `app/static/assets/**` to the bucket; the second creates the F
 
 Then set `REPO_BACKEND=firestore` in `.env` and run `main.py` again. Images now load from `storage.googleapis.com`, and new users are saved in Firestore (check the Firebase console → Firestore → `users`).
 
-## 5. Replace the placeholder art
+## 5. Replace the placeholder art with Google Flow images
 
-The images in `app/static/assets/` are drawn by `scripts/make_placeholder_assets.py`. Generate real ones with Google Flow / Gemini, **keep the same file names and folders**, then rerun `upload_assets.py`.
+1. Open [docs/flow_prompts.md](docs/flow_prompts.md) (regenerate with `scripts\make_flow_prompts.py`). It has one prompt,
+   aspect ratio and file name per image, all in the same style.
+2. Generate in Google Flow, rename each download to the file name in the list, put them all in one folder.
+3. Run:
+```powershell
+.\.venv\Scripts\python.exe scripts\import_flow_images.py D:\flow_assets --upload
+```
+It removes the white background, crops, fits each building to its lot (bottom-aligned so the door meets the path),
+sizes sprites to 128×192, uploads to the bucket and rewrites the URLs in Firestore. Image URLs carry a content
+hash (`?v=…`), so browsers show the new art immediately.
 
-| File | Size | Suggested prompt idea |
-|---|---|---|
-| `map/village.png` | 960×640 | top-down cozy village, grass, dirt roads crossing in a central plaza, pond, trees, no buildings, no text |
-| `locations/*.png` | 128×128, transparent | top-down pixel-art bakery / cafe / library / cottage / fountain plaza |
-| `npcs/*.png` | 48×64, transparent | pixel-art character sprite: baker woman, cheerful man, quiet librarian, player |
+The **map background is drawn by `scripts/make_placeholder_assets.py` from the road layout**, so buildings always line up.
+For the Flow look, add `grass.png` / `road.png` textures (prompts are in the list) and they are tiled in.
 
 ## 6. Deploy to App Engine
 
@@ -81,9 +106,15 @@ Install the Google Cloud CLI (https://cloud.google.com/sdk/docs/install), then:
 gcloud auth login
 gcloud config set project <project-id>
 ```
-Edit `app.yaml` (`GCP_PROJECT`, `GCS_BUCKET`) and add a `SECRET_KEY` (see note in `app.yaml`), then:
+`app.yaml` deploys the separate service `ai-town` (the earlier demo keeps the `default` service).
+Create `env_secret.yaml` (git-ignored) containing:
+```yaml
+env_variables:
+  SECRET_KEY: "<random string>"
+```
+then:
 ```powershell
-gcloud app deploy
+gcloud app deploy app.yaml
 ```
 On App Engine no key file is needed: the default service account is used. Set a budget alert first (Billing → Budgets & alerts, e.g. $5).
 

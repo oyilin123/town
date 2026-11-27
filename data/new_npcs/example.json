@@ -1,0 +1,23 @@
+{
+  "id": "lily",
+  "name": "Lily",
+  "occupation": "理发师",
+  "home": "apartment",
+  "personality": "健谈、时髦，消息灵通，和 Bob 争当“镇上最懂八卦的人”。",
+  "traits": ["健谈", "时髦", "好胜"],
+  "backstory": "去年从城里搬来，住在枫叶公寓，在理发店工作。她觉得枫溪镇太土，想在枫叶节办一场发型秀。",
+  "likes": ["新潮的东西", "被夸好看", "抢先知道消息"],
+  "dislikes": ["被说土", "Bob 抢她的话题", "下雨弄乱头发"],
+  "speech_style": "语速快，爱用流行词。",
+  "mood": 45,
+  "schedule": [
+    {"time": "09:00", "location": "salon", "activity": "给客人剪发"},
+    {"time": "18:00", "location": "gym", "activity": "健身"},
+    {"time": "20:00", "location": "cinema", "activity": "看电影"},
+    {"time": "22:30", "location": "apartment", "activity": "回家"}
+  ],
+  "relationships": [
+    {"to_id": "bob", "affinity": 20, "back": 25},
+    {"to_id": "ivy", "affinity": 60, "back": 55}
+  ]
+}

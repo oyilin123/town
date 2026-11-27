@@ -39,3 +39,9 @@ class MemoryRepository(Repository):
 
     def list_relationships(self) -> list[Relationship]:
         return list(self._relationships.values())
+
+    def save_npc(self, npc: NPC) -> None:
+        self._npcs[npc.id] = npc
+
+    def save_relationship(self, rel: Relationship) -> None:
+        self._relationships[rel.id] = rel

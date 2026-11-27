@@ -56,3 +56,9 @@ class FirestoreRepository(Repository):
 
     def list_relationships(self) -> list[Relationship]:
         return [Relationship(**d.to_dict()) for d in self.db.collection(RELATIONSHIPS).stream()]
+
+    def save_npc(self, npc: NPC) -> None:
+        self.db.collection(NPCS).document(npc.id).set(npc.to_dict())
+
+    def save_relationship(self, rel: Relationship) -> None:
+        self.db.collection(RELATIONSHIPS).document(rel.id).set(rel.to_dict())

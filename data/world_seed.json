@@ -1,32 +1,984 @@
 {
-  "map": {"background": "map/village.png", "player_avatar": "npcs/player.png", "width": 960, "height": 640},
+  "town": {
+    "name": "枫溪镇",
+    "background": "枫溪镇是一座被枫树林和小溪环绕的小镇，大约三百位居民。镇上的人彼此都认识，消息传得很快：一句话早上在咖啡馆说出口，傍晚整个镇都知道了。小镇靠农场、面包店和每年秋天的枫叶节维持热闹。今年枫叶节由镇长 Frank 筹备，谁来负责节日上的面包、花艺和音乐，大家都在暗中较劲。玩家是刚搬来的新居民。"
+  },
+  "map": {
+    "background": "map/village.png",
+    "player_avatar": "npcs/player.png",
+    "width": 2000,
+    "height": 1300,
+    "roads": [
+      {
+        "x": 0,
+        "y": 300,
+        "width": 2000,
+        "height": 60
+      },
+      {
+        "x": 0,
+        "y": 700,
+        "width": 2000,
+        "height": 60
+      },
+      {
+        "x": 0,
+        "y": 980,
+        "width": 2000,
+        "height": 60
+      },
+      {
+        "x": 0,
+        "y": 1240,
+        "width": 2000,
+        "height": 60
+      },
+      {
+        "x": 440,
+        "y": 0,
+        "width": 60,
+        "height": 1300
+      },
+      {
+        "x": 920,
+        "y": 0,
+        "width": 60,
+        "height": 1300
+      },
+      {
+        "x": 1400,
+        "y": 0,
+        "width": 60,
+        "height": 1300
+      }
+    ],
+    "plaza": {
+      "cx": 950,
+      "cy": 530,
+      "r": 120
+    },
+    "player_appearance": "young adult newcomer, short dark hair, mustard-yellow hoodie, navy jeans, backpack, curious expression"
+  },
   "locations": [
-    {"id": "square",     "name": "小镇广场", "description": "镇中心，大家常在这里碰面。",       "image": "locations/square.png",     "x": 416, "y": 256, "width": 128, "height": 128},
-    {"id": "bakery",     "name": "面包店",   "description": "Alice 开的面包店，早上最热闹。",     "image": "locations/bakery.png",     "x": 150, "y": 90,  "width": 128, "height": 128},
-    {"id": "cafe",       "name": "咖啡馆",   "description": "Bob 每天下午都在这里闲聊。",         "image": "locations/cafe.png",       "x": 680, "y": 90,  "width": 128, "height": 128},
-    {"id": "library",    "name": "图书馆",   "description": "安静的地方，Carol 在这里工作。",     "image": "locations/library.png",    "x": 680, "y": 430, "width": 128, "height": 128},
-    {"id": "alice_home", "name": "Alice 的家", "description": "门口种着花的小屋。",               "image": "locations/alice_home.png", "x": 150, "y": 430, "width": 128, "height": 128}
+    {
+      "id": "player_home",
+      "type": "house",
+      "name": "你的新家",
+      "description": "刚搬来的小屋，还空荡荡的，可以慢慢布置。",
+      "image": "locations/player_home.png",
+      "x": 300,
+      "y": 100,
+      "width": 130,
+      "height": 140
+    },
+    {
+      "id": "alice_home",
+      "type": "house",
+      "name": "Alice 的家",
+      "description": "门口种着玫瑰的粉色小屋。",
+      "image": "locations/alice_home.png",
+      "x": 20,
+      "y": 100,
+      "width": 130,
+      "height": 140
+    },
+    {
+      "id": "bob_home",
+      "type": "house",
+      "name": "Bob 的家",
+      "description": "窗台上摆满咖啡豆罐子的蓝色小屋。",
+      "image": "locations/bob_home.png",
+      "x": 160,
+      "y": 100,
+      "width": 130,
+      "height": 140
+    },
+    {
+      "id": "bakery",
+      "type": "bakery",
+      "name": "面包店",
+      "description": "Alice 开的面包店，招牌是枫糖肉桂卷。",
+      "image": "locations/bakery.png",
+      "x": 520,
+      "y": 80,
+      "width": 160,
+      "height": 160
+    },
+    {
+      "id": "cafe",
+      "type": "cafe",
+      "name": "咖啡馆",
+      "description": "Bob 的咖啡馆，镇上的消息集散地。",
+      "image": "locations/cafe.png",
+      "x": 700,
+      "y": 80,
+      "width": 200,
+      "height": 160
+    },
+    {
+      "id": "town_hall",
+      "type": "town_hall",
+      "name": "镇政府",
+      "description": "镇长 Frank 办公的地方，枫叶节在这里报名。",
+      "image": "locations/town_hall.png",
+      "x": 1000,
+      "y": 40,
+      "width": 380,
+      "height": 200
+    },
+    {
+      "id": "school",
+      "type": "school",
+      "name": "小学",
+      "description": "Grace 老师教书的学校，有一座钟楼。",
+      "image": "locations/school.png",
+      "x": 1480,
+      "y": 40,
+      "width": 300,
+      "height": 200
+    },
+    {
+      "id": "gym",
+      "type": "gym",
+      "name": "健身房",
+      "description": "镇上唯一的健身房，傍晚人最多。",
+      "image": "locations/gym.png",
+      "x": 1800,
+      "y": 90,
+      "width": 180,
+      "height": 150
+    },
+    {
+      "id": "general_store",
+      "type": "store",
+      "name": "杂货店",
+      "description": "什么都卖一点，买礼物可以来这里。",
+      "image": "locations/general_store.png",
+      "x": 20,
+      "y": 400,
+      "width": 140,
+      "height": 140
+    },
+    {
+      "id": "flower_shop",
+      "type": "flower",
+      "name": "花店",
+      "description": "Ivy 的花店，楼上是她的住处。",
+      "image": "locations/flower_shop.png",
+      "x": 170,
+      "y": 400,
+      "width": 120,
+      "height": 140
+    },
+    {
+      "id": "salon",
+      "type": "salon",
+      "name": "理发店",
+      "description": "换个发型，顺便听听镇上的新闻。",
+      "image": "locations/salon.png",
+      "x": 300,
+      "y": 400,
+      "width": 130,
+      "height": 140
+    },
+    {
+      "id": "library",
+      "type": "library",
+      "name": "图书馆",
+      "description": "安静的地方，Carol 在这里工作。",
+      "image": "locations/library.png",
+      "x": 520,
+      "y": 400,
+      "width": 190,
+      "height": 160
+    },
+    {
+      "id": "square",
+      "type": "plaza",
+      "name": "小镇广场",
+      "description": "镇中心的喷泉广场，大家常在这里碰面。",
+      "image": "locations/square.png",
+      "x": 880,
+      "y": 460,
+      "width": 140,
+      "height": 140
+    },
+    {
+      "id": "tavern",
+      "type": "tavern",
+      "name": "酒馆",
+      "description": "Henry 的酒馆，晚上大家来这里喝一杯。",
+      "image": "locations/tavern.png",
+      "x": 1090,
+      "y": 400,
+      "width": 170,
+      "height": 160
+    },
+    {
+      "id": "clinic",
+      "type": "clinic",
+      "name": "诊所",
+      "description": "Eve 医生的诊所。",
+      "image": "locations/clinic.png",
+      "x": 1480,
+      "y": 400,
+      "width": 140,
+      "height": 140
+    },
+    {
+      "id": "post_office",
+      "type": "post",
+      "name": "邮局",
+      "description": "Jack 每天从这里出发送信。",
+      "image": "locations/post_office.png",
+      "x": 1630,
+      "y": 400,
+      "width": 140,
+      "height": 140
+    },
+    {
+      "id": "cinema",
+      "type": "cinema",
+      "name": "电影院",
+      "description": "每周五晚上放老电影，约会圣地。",
+      "image": "locations/cinema.png",
+      "x": 1780,
+      "y": 390,
+      "width": 200,
+      "height": 170
+    },
+    {
+      "id": "carol_home",
+      "type": "house",
+      "name": "Carol 的家",
+      "description": "堆满书的绿色小屋。",
+      "image": "locations/carol_home.png",
+      "x": 20,
+      "y": 800,
+      "width": 130,
+      "height": 150
+    },
+    {
+      "id": "grace_home",
+      "type": "house",
+      "name": "Grace 的家",
+      "description": "院子里有秋千的黄色小屋。",
+      "image": "locations/grace_home.png",
+      "x": 160,
+      "y": 800,
+      "width": 130,
+      "height": 150
+    },
+    {
+      "id": "eve_home",
+      "type": "house",
+      "name": "Eve 的家",
+      "description": "干净整洁的白色小屋。",
+      "image": "locations/eve_home.png",
+      "x": 300,
+      "y": 800,
+      "width": 130,
+      "height": 150
+    },
+    {
+      "id": "park",
+      "type": "park",
+      "name": "公园",
+      "description": "有长椅、花坛、小池塘和大树，适合散步和约会。",
+      "image": "locations/park.png",
+      "x": 520,
+      "y": 790,
+      "width": 380,
+      "height": 170
+    },
+    {
+      "id": "frank_home",
+      "type": "house",
+      "name": "Frank 的家",
+      "description": "镇上最大的私人住宅，红砖墙。",
+      "image": "locations/frank_home.png",
+      "x": 1000,
+      "y": 800,
+      "width": 170,
+      "height": 150
+    },
+    {
+      "id": "museum",
+      "type": "museum",
+      "name": "博物馆",
+      "description": "陈列枫溪镇历史的小博物馆，Carol 常来帮忙。",
+      "image": "locations/museum.png",
+      "x": 1190,
+      "y": 790,
+      "width": 200,
+      "height": 160
+    },
+    {
+      "id": "hotel",
+      "type": "hotel",
+      "name": "枫叶旅馆",
+      "description": "枫叶节期间住满外地游客。",
+      "image": "locations/hotel.png",
+      "x": 1480,
+      "y": 800,
+      "width": 200,
+      "height": 150
+    },
+    {
+      "id": "workshop",
+      "type": "workshop",
+      "name": "木工坊",
+      "description": "做家具和节日装饰的地方。",
+      "image": "locations/workshop.png",
+      "x": 1700,
+      "y": 800,
+      "width": 140,
+      "height": 150
+    },
+    {
+      "id": "apartment",
+      "type": "apartment",
+      "name": "枫叶公寓",
+      "description": "三层小公寓，住着几户年轻人。",
+      "image": "locations/apartment.png",
+      "x": 20,
+      "y": 1060,
+      "width": 250,
+      "height": 160
+    },
+    {
+      "id": "chapel",
+      "type": "chapel",
+      "name": "小教堂",
+      "description": "白色尖顶的小教堂，婚礼在这里举行。",
+      "image": "locations/chapel.png",
+      "x": 290,
+      "y": 1060,
+      "width": 140,
+      "height": 160
+    },
+    {
+      "id": "festival_ground",
+      "type": "fair",
+      "name": "枫叶节会场",
+      "description": "每年秋天搭起帐篷和舞台的空地。",
+      "image": "locations/festival_ground.png",
+      "x": 520,
+      "y": 1050,
+      "width": 380,
+      "height": 170
+    },
+    {
+      "id": "pool",
+      "type": "pool",
+      "name": "游泳池",
+      "description": "夏天最受欢迎的地方。",
+      "image": "locations/pool.png",
+      "x": 1000,
+      "y": 1060,
+      "width": 200,
+      "height": 150
+    },
+    {
+      "id": "music_hall",
+      "type": "music_hall",
+      "name": "音乐厅",
+      "description": "小型演出和乐队排练的地方。",
+      "image": "locations/music_hall.png",
+      "x": 1220,
+      "y": 1050,
+      "width": 170,
+      "height": 170
+    },
+    {
+      "id": "farm",
+      "type": "farm",
+      "name": "农场",
+      "description": "Dave 的农场，有红色谷仓、菜地和枫糖林。",
+      "image": "locations/farm.png",
+      "x": 1480,
+      "y": 1050,
+      "width": 500,
+      "height": 170
+    }
   ],
   "npcs": [
-    {"id": "alice", "name": "Alice", "occupation": "面包师",
-     "personality": "热情、认真，但很在意别人对她手艺的评价，容易记仇。",
-     "mood": 60, "current_location": "bakery", "avatar": "npcs/alice.png",
-     "schedule": {"07:00": "bakery", "18:00": "square", "21:00": "alice_home"}},
-    {"id": "bob", "name": "Bob", "occupation": "咖啡馆常客",
-     "personality": "外向、爱八卦，消息传得最快。",
-     "mood": 40, "current_location": "cafe", "avatar": "npcs/bob.png",
-     "schedule": {"09:00": "square", "14:00": "cafe", "20:00": "square"}},
-    {"id": "carol", "name": "Carol", "occupation": "图书管理员",
-     "personality": "内向、理性，不轻易相信传言。",
-     "mood": 20, "current_location": "library", "avatar": "npcs/carol.png",
-     "schedule": {"08:00": "library", "17:00": "bakery", "19:00": "library"}}
+    {
+      "id": "alice",
+      "name": "Alice",
+      "occupation": "面包师",
+      "home": "alice_home",
+      "personality": "热情、认真，但很在意别人对她手艺的评价，容易记仇。",
+      "traits": [
+        "热情",
+        "完美主义",
+        "记仇"
+      ],
+      "backstory": "在枫溪镇长大，继承了奶奶的面包店，招牌是枫糖肉桂卷。她一直想拿下枫叶节的面包供应权，证明自己不输奶奶。",
+      "likes": [
+        "被夸手艺",
+        "枫糖",
+        "早起"
+      ],
+      "dislikes": [
+        "有人说她的面包难吃",
+        "迟到",
+        "浪费食物"
+      ],
+      "speech_style": "语气轻快，爱用感叹号，一谈到面包就停不下来。",
+      "mood": 60,
+      "current_location": "bakery",
+      "avatar": "npcs/alice.png",
+      "schedule": [
+        {
+          "time": "06:00",
+          "location": "bakery",
+          "activity": "烤面包、开店"
+        },
+        {
+          "time": "15:00",
+          "location": "general_store",
+          "activity": "采购面粉和枫糖"
+        },
+        {
+          "time": "18:00",
+          "location": "square",
+          "activity": "和朋友聊天"
+        },
+        {
+          "time": "21:00",
+          "location": "alice_home",
+          "activity": "休息"
+        }
+      ],
+      "appearance": "25-year-old woman, ginger hair in a ponytail, white chef hat, white baker's shirt, rust-red trousers, flour on her cheek, cheerful"
+    },
+    {
+      "id": "bob",
+      "name": "Bob",
+      "occupation": "咖啡师",
+      "home": "bob_home",
+      "personality": "外向、爱八卦，消息传得最快。",
+      "traits": [
+        "外向",
+        "爱八卦",
+        "讲义气"
+      ],
+      "backstory": "五年前从大城市回到镇上开了咖啡馆。咖啡馆是全镇的消息集散地，他知道每个人的秘密，但自认为从不说谎，只是“转述”。和 Alice 是发小。",
+      "likes": [
+        "新鲜事",
+        "深烘咖啡",
+        "被当成知心朋友"
+      ],
+      "dislikes": [
+        "被镇长训话",
+        "无聊",
+        "有人对他保密"
+      ],
+      "speech_style": "自来熟，说话夸张，常以“你听说了吗”开头。",
+      "mood": 40,
+      "current_location": "cafe",
+      "avatar": "npcs/bob.png",
+      "schedule": [
+        {
+          "time": "08:00",
+          "location": "cafe",
+          "activity": "煮咖啡、听八卦"
+        },
+        {
+          "time": "17:00",
+          "location": "square",
+          "activity": "到处串门"
+        },
+        {
+          "time": "20:00",
+          "location": "tavern",
+          "activity": "在酒馆继续聊"
+        },
+        {
+          "time": "23:00",
+          "location": "bob_home",
+          "activity": "回家"
+        }
+      ],
+      "appearance": "30-year-old man, short dark brown hair, light stubble, brown shirt with a cream barista apron, navy jeans, friendly grin"
+    },
+    {
+      "id": "carol",
+      "name": "Carol",
+      "occupation": "图书管理员",
+      "home": "carol_home",
+      "personality": "内向、理性，不轻易相信传言。",
+      "traits": [
+        "内向",
+        "理性",
+        "嘴硬心软"
+      ],
+      "backstory": "大学读历史，回镇上整理枫溪镇的地方志。她觉得 Bob 的八卦害了很多人，对他一直冷淡。最好的朋友是 Eve。",
+      "likes": [
+        "旧书",
+        "安静",
+        "有根据的说法"
+      ],
+      "dislikes": [
+        "谣言",
+        "吵闹",
+        "被打扰阅读"
+      ],
+      "speech_style": "话少、措辞准确，偶尔冷幽默。",
+      "mood": 20,
+      "current_location": "library",
+      "avatar": "npcs/carol.png",
+      "schedule": [
+        {
+          "time": "09:00",
+          "location": "library",
+          "activity": "整理书籍"
+        },
+        {
+          "time": "17:00",
+          "location": "park",
+          "activity": "散步看书"
+        },
+        {
+          "time": "19:00",
+          "location": "carol_home",
+          "activity": "写地方志"
+        }
+      ],
+      "appearance": "28-year-old woman, black bob haircut, black square glasses, sage-green cardigan, dark skirt, holding a book, serious expression"
+    },
+    {
+      "id": "dave",
+      "name": "Dave",
+      "occupation": "农夫",
+      "home": "farm",
+      "personality": "朴实、慢性子，乐于助人，但讨厌被催。",
+      "traits": [
+        "朴实",
+        "慢性子",
+        "乐于助人"
+      ],
+      "backstory": "家里三代种地，镇上的面粉、南瓜和枫糖浆大多来自他的农场。和酒馆老板 Henry 是老酒友，暗暗喜欢 Alice 但从没说出口。",
+      "likes": [
+        "好天气",
+        "南瓜",
+        "和 Henry 喝酒"
+      ],
+      "dislikes": [
+        "被催",
+        "浪费粮食",
+        "城里人瞧不起农活"
+      ],
+      "speech_style": "说话慢，带口头禅“不急不急”。",
+      "mood": 50,
+      "current_location": "farm",
+      "avatar": "npcs/dave.png",
+      "schedule": [
+        {
+          "time": "05:00",
+          "location": "farm",
+          "activity": "喂动物、下地"
+        },
+        {
+          "time": "12:00",
+          "location": "general_store",
+          "activity": "送菜给杂货店"
+        },
+        {
+          "time": "13:00",
+          "location": "farm",
+          "activity": "继续干活"
+        },
+        {
+          "time": "19:00",
+          "location": "tavern",
+          "activity": "和 Henry 喝一杯"
+        },
+        {
+          "time": "22:00",
+          "location": "farm",
+          "activity": "睡觉"
+        }
+      ],
+      "appearance": "40-year-old man, tanned, brown hair, straw hat, blue work shirt, brown overalls, sturdy build, calm smile"
+    },
+    {
+      "id": "eve",
+      "name": "Eve",
+      "occupation": "医生",
+      "home": "eve_home",
+      "personality": "冷静、可靠，关心别人但不善表达。",
+      "traits": [
+        "冷静",
+        "负责",
+        "不善表达"
+      ],
+      "backstory": "镇上唯一的医生，三年前从医学院回来接手诊所。工作太忙几乎没有社交，只和 Carol 常去图书馆待着。",
+      "likes": [
+        "守时",
+        "热茶",
+        "推理小说"
+      ],
+      "dislikes": [
+        "不听医嘱",
+        "酗酒",
+        "被人当成冷漠"
+      ],
+      "speech_style": "简短、专业，关心人时会别扭地转移话题。",
+      "mood": 30,
+      "current_location": "clinic",
+      "avatar": "npcs/eve.png",
+      "schedule": [
+        {
+          "time": "08:00",
+          "location": "clinic",
+          "activity": "看诊"
+        },
+        {
+          "time": "18:00",
+          "location": "library",
+          "activity": "和 Carol 看书"
+        },
+        {
+          "time": "20:00",
+          "location": "eve_home",
+          "activity": "休息"
+        }
+      ],
+      "appearance": "32-year-old woman, dark brown hair in a bun, white doctor's coat, stethoscope, navy trousers, composed expression"
+    },
+    {
+      "id": "frank",
+      "name": "Frank",
+      "occupation": "镇长",
+      "home": "frank_home",
+      "personality": "爱面子、喜欢组织活动，记得每个人的名字。",
+      "traits": [
+        "爱面子",
+        "有组织力",
+        "好大喜功"
+      ],
+      "backstory": "当了十年镇长，最在乎枫叶节办得体面，好吸引外地游客。他觉得 Bob 的咖啡馆总在传对他不利的话，两人关系紧张。",
+      "likes": [
+        "被称赞",
+        "热闹的活动",
+        "准时出席"
+      ],
+      "dislikes": [
+        "被背后议论",
+        "活动冷场",
+        "有人拒绝他的邀请"
+      ],
+      "speech_style": "官腔，喜欢说“我们小镇”“大家一起”。",
+      "mood": 45,
+      "current_location": "town_hall",
+      "avatar": "npcs/frank.png",
+      "schedule": [
+        {
+          "time": "09:00",
+          "location": "town_hall",
+          "activity": "处理镇务"
+        },
+        {
+          "time": "12:00",
+          "location": "cafe",
+          "activity": "午饭顺便视察"
+        },
+        {
+          "time": "13:00",
+          "location": "town_hall",
+          "activity": "筹备枫叶节"
+        },
+        {
+          "time": "18:00",
+          "location": "square",
+          "activity": "和居民打招呼"
+        },
+        {
+          "time": "21:00",
+          "location": "frank_home",
+          "activity": "回家"
+        }
+      ],
+      "appearance": "55-year-old man, bald with grey sides, navy suit, red tie, slightly round belly, confident politician smile"
+    },
+    {
+      "id": "grace",
+      "name": "Grace",
+      "occupation": "小学老师",
+      "home": "grace_home",
+      "personality": "温柔、有耐心，喜欢小孩和花。",
+      "traits": [
+        "温柔",
+        "有耐心",
+        "不会拒绝别人"
+      ],
+      "backstory": "镇上小学唯一的老师，教过镇上一半的年轻人。和花店的 Ivy 是闺蜜，每天放学都去花店坐坐。",
+      "likes": [
+        "花",
+        "孩子们的画",
+        "安静的傍晚"
+      ],
+      "dislikes": [
+        "争吵",
+        "有人欺负小孩",
+        "被逼着表态"
+      ],
+      "speech_style": "温和，喜欢用鼓励的语气，像在对学生说话。",
+      "mood": 55,
+      "current_location": "school",
+      "avatar": "npcs/grace.png",
+      "schedule": [
+        {
+          "time": "07:30",
+          "location": "school",
+          "activity": "上课"
+        },
+        {
+          "time": "16:00",
+          "location": "flower_shop",
+          "activity": "找 Ivy 聊天"
+        },
+        {
+          "time": "17:00",
+          "location": "park",
+          "activity": "散步"
+        },
+        {
+          "time": "19:00",
+          "location": "grace_home",
+          "activity": "备课"
+        }
+      ],
+      "appearance": "27-year-old woman, long blonde hair, pink blouse, lavender-blue skirt, gentle smile, teacher"
+    },
+    {
+      "id": "henry",
+      "name": "Henry",
+      "occupation": "酒馆老板",
+      "home": "tavern",
+      "personality": "豪爽、嗓门大，听过镇上所有人的心事。",
+      "traits": [
+        "豪爽",
+        "嗓门大",
+        "守口如瓶"
+      ],
+      "backstory": "年轻时当过水手，走遍各地后回到枫溪镇开了酒馆。客人喝醉了都会跟他吐露心事，但他从不外传，这一点和 Bob 正相反。",
+      "likes": [
+        "讲航海故事",
+        "热闹",
+        "老朋友 Dave"
+      ],
+      "dislikes": [
+        "赖账",
+        "在酒馆打架",
+        "传闲话的人"
+      ],
+      "speech_style": "大嗓门，爱讲“想当年”，称呼别人“老弟”“姑娘”。",
+      "mood": 50,
+      "current_location": "tavern",
+      "avatar": "npcs/henry.png",
+      "schedule": [
+        {
+          "time": "10:00",
+          "location": "general_store",
+          "activity": "进货"
+        },
+        {
+          "time": "12:00",
+          "location": "tavern",
+          "activity": "开门营业"
+        }
+      ],
+      "appearance": "50-year-old man, broad shoulders, thick brown beard, dark red shirt with rolled sleeves, cream bar apron, laughing"
+    },
+    {
+      "id": "ivy",
+      "name": "Ivy",
+      "occupation": "花店店主",
+      "home": "flower_shop",
+      "personality": "浪漫、敏感，喜欢收到礼物，也容易吃醋。",
+      "traits": [
+        "浪漫",
+        "敏感",
+        "爱吃醋"
+      ],
+      "backstory": "两年前搬来镇上开花店，住在店楼上。她想负责枫叶节的花艺布置。知道邮递员 Jack 喜欢她，但还在犹豫。",
+      "likes": [
+        "收到礼物",
+        "玫瑰",
+        "被记住生日"
+      ],
+      "dislikes": [
+        "被忽视",
+        "有人送她枯萎的花",
+        "Jack 和别的女生说笑"
+      ],
+      "speech_style": "语气柔软，常用比喻，生气时会突然冷淡。",
+      "mood": 35,
+      "current_location": "flower_shop",
+      "avatar": "npcs/ivy.png",
+      "schedule": [
+        {
+          "time": "08:00",
+          "location": "flower_shop",
+          "activity": "照料花、开店"
+        },
+        {
+          "time": "18:00",
+          "location": "park",
+          "activity": "采野花"
+        },
+        {
+          "time": "20:00",
+          "location": "flower_shop",
+          "activity": "回楼上休息"
+        }
+      ],
+      "appearance": "26-year-old woman, long auburn hair with a pink flower clip, purple floral dress, light pink skirt, romantic look"
+    },
+    {
+      "id": "jack",
+      "name": "Jack",
+      "occupation": "邮递员",
+      "home": "post_office",
+      "personality": "活泼、跑得快，总是顺路帮人带话。",
+      "traits": [
+        "活泼",
+        "热心",
+        "藏不住心事"
+      ],
+      "backstory": "镇上最年轻的公务员，每天骑车跑遍全镇送信，所以消息传播速度仅次于 Bob。暗恋 Ivy，每次送信都在花店多停一会儿。",
+      "likes": [
+        "骑车",
+        "Ivy",
+        "帮别人带话"
+      ],
+      "dislikes": [
+        "下雨天",
+        "信被弄丢",
+        "被嘲笑年轻"
+      ],
+      "speech_style": "说话快，元气满满，常说“包在我身上！”。",
+      "mood": 65,
+      "current_location": "post_office",
+      "avatar": "npcs/jack.png",
+      "schedule": [
+        {
+          "time": "07:00",
+          "location": "post_office",
+          "activity": "分拣信件"
+        },
+        {
+          "time": "09:00",
+          "location": "square",
+          "activity": "送信"
+        },
+        {
+          "time": "12:00",
+          "location": "cafe",
+          "activity": "午休"
+        },
+        {
+          "time": "14:00",
+          "location": "post_office",
+          "activity": "下午送信"
+        }
+      ],
+      "appearance": "21-year-old man, short black hair, blue postman cap, blue uniform shirt, mail bag across the body, energetic"
+    }
   ],
   "relationships": [
-    {"from_id": "alice", "to_id": "bob",   "affinity": 70},
-    {"from_id": "bob",   "to_id": "alice", "affinity": 65},
-    {"from_id": "bob",   "to_id": "carol", "affinity": 30},
-    {"from_id": "carol", "to_id": "bob",   "affinity": 10},
-    {"from_id": "alice", "to_id": "carol", "affinity": 40},
-    {"from_id": "carol", "to_id": "alice", "affinity": 50}
+    {
+      "from_id": "alice",
+      "to_id": "bob",
+      "affinity": 70
+    },
+    {
+      "from_id": "bob",
+      "to_id": "alice",
+      "affinity": 65
+    },
+    {
+      "from_id": "bob",
+      "to_id": "carol",
+      "affinity": 30
+    },
+    {
+      "from_id": "carol",
+      "to_id": "bob",
+      "affinity": 10
+    },
+    {
+      "from_id": "alice",
+      "to_id": "carol",
+      "affinity": 40
+    },
+    {
+      "from_id": "carol",
+      "to_id": "alice",
+      "affinity": 50
+    },
+    {
+      "from_id": "dave",
+      "to_id": "henry",
+      "affinity": 75
+    },
+    {
+      "from_id": "henry",
+      "to_id": "dave",
+      "affinity": 70
+    },
+    {
+      "from_id": "eve",
+      "to_id": "carol",
+      "affinity": 60
+    },
+    {
+      "from_id": "carol",
+      "to_id": "eve",
+      "affinity": 65
+    },
+    {
+      "from_id": "frank",
+      "to_id": "bob",
+      "affinity": 20
+    },
+    {
+      "from_id": "bob",
+      "to_id": "frank",
+      "affinity": 35
+    },
+    {
+      "from_id": "grace",
+      "to_id": "ivy",
+      "affinity": 80
+    },
+    {
+      "from_id": "ivy",
+      "to_id": "grace",
+      "affinity": 75
+    },
+    {
+      "from_id": "ivy",
+      "to_id": "jack",
+      "affinity": 55
+    },
+    {
+      "from_id": "jack",
+      "to_id": "ivy",
+      "affinity": 85
+    },
+    {
+      "from_id": "jack",
+      "to_id": "bob",
+      "affinity": 60
+    },
+    {
+      "from_id": "alice",
+      "to_id": "dave",
+      "affinity": 55
+    }
   ]
 }

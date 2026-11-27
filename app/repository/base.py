@@ -28,3 +28,10 @@ class Repository(ABC):
 
     @abstractmethod
     def list_relationships(self) -> list[Relationship]: ...
+
+    @abstractmethod
+    def save_npc(self, npc: NPC) -> None:
+        """Create or replace one NPC."""
+
+    @abstractmethod
+    def save_relationship(self, rel: Relationship) -> None: ...
