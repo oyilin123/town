@@ -8,7 +8,7 @@ Image files are **not** stored in Firestore. They live in a Cloud Storage bucket
 
 | Collection | Document id | Fields |
 |---|---|---|
-| `users` | username | `username`, `password_hash` (salted hash), `display_name`, `current_location` (→ locations id), `created_at` |
+| `users` | username | `username`, `password_hash` (salted hash), `display_name`, `current_location` (→ locations id), `created_at`, and the save: `needs`, `clock`, `moods`, `notes`, `busy`, `saved_at`, `points`, **`world`** (everything that differs from the starting town, as zlib-compressed JSON: `app/repository/packing.py`) |
 | `locations` | e.g. `bakery` | `id`, `name`, `description`, **`image_url`**, `x`, `y`, `width`, `height` (position on the 960×640 map) |
 | `npcs` | e.g. `alice` | `id`, `name`, `occupation`, `personality`, `mood` (-100..100), `current_location` (→ locations id), **`avatar_url`**, `schedule` (map `"HH:MM"` → location id) |
 | `relationships` | `<from>__<to>` | `from_id`, `to_id` (NPC id or `player:<username>`), `affinity` (-100..100) |

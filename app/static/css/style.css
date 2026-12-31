@@ -3,26 +3,1690 @@ body { background: #f6f1e7; }
 .auth-card { max-width: 420px; }
 main.container { max-width: 1600px; }
 
-/* The map keeps its design size (from the database) and scales to the container. */
-.map-wrap { width: 100%; overflow: hidden; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
-.map { position: relative; background: #94c06e top left / 100% 100% no-repeat; transform-origin: top left; }
+/* ---------------------------------------------------------------- top bar / profile */
+.topbar { height: 52px; position: relative; z-index: 1100; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.avatar-dot {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: #6b4f2a; color: #fff; font-size: 13px; font-weight: 600;
+}
+.guest-badge { font-size: 12px; font-weight: normal; }
+
+/* ---------------------------------------------------------------- game screen */
+.game-page { overflow: hidden; }
+.game { position: relative; height: calc(100vh - 52px); height: calc(100dvh - 52px); background: #6f9a52; }
+.viewport { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; user-select: none; }
+.viewport.dragging { cursor: grabbing; }
+.map { position: absolute; left: 0; top: 0; background-color: #7d7a12; transform-origin: 0 0; }
+/* the land around the town is .map's background: a picture of 3 x 3 squares with the town in the
+   middle, and beyond it a square that repeats (layLand in village.js) */
+.town { position: absolute; background: top left / 100% 100% no-repeat; }
 
 .map-item { position: absolute; border: 0; padding: 0; background: none; cursor: pointer; }
 .map-item img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom; pointer-events: none; }
 .map-item .label {
-  position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; pointer-events: none;
   font-size: 15px; background: rgba(255,252,240,.92); border: 1px solid #6b5a48; border-radius: 6px; padding: 0 6px;
 }
+/* buildings and people share one depth order: z-index = 10 + bottom edge (set in JS) */
 .location .label { top: -12px; }
 .location:hover img, .location:focus-visible img { filter: brightness(1.1) drop-shadow(0 0 6px #fff7c2); }
+.location.is-hidden { opacity: .35; outline: 2px dashed #333; }
 
-.npc { width: 48px; height: 72px; z-index: 2; transition: left .8s ease, top .8s ease; }
-.npc img { image-rendering: auto; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+/* people: z-index is set from the y position in JS */
+.npc { width: 48px; height: 72px; }
+.npc.child:not(.room-person) { width: 36px; height: 54px; margin: 18px 0 0 6px; }        /* children are 3/4 as tall */
+.room-person.child { --ph: calc(var(--phf, 90px) * .74); }           /* (CHILD in village.js) */
+.room-person.child[data-seat="1"]:not(.walking) { margin-top: calc(var(--lift, 0) * var(--phf, 90px) * -1); margin-left: calc(var(--fore, 0) * var(--phf, 90px)); }
+/* A character is one still picture, cut into three layers so it can walk:
+   .sprite (turns left/right) > .rig (bobs, breathes) > body + left leg + right leg (swing) */
+.npc .sprite { display: block; width: 100%; height: 100%; position: relative; }
+.npc .sprite::before {                 /* soft shadow on the ground */
+  content: ""; position: absolute; left: 22%; right: 22%; bottom: -3px; height: 8px; border-radius: 50%;
+  background: rgba(30, 40, 10, .35); filter: blur(1px);
+}
+.npc .rig { display: block; position: relative; width: 100%; height: 100%; filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
+.npc .part { position: absolute; inset: 0; }
+.npc .part.body { clip-path: inset(0 0 24% 0); }
+.npc .part.leg-l { clip-path: inset(74% 50% 0 0); transform-origin: 44% 100%; }
+.npc .part.leg-r { clip-path: inset(74% 0 0 50%); transform-origin: 56% 100%; }
+.npc.face-right .sprite { transform: scaleX(-1); }   /* sprites are drawn facing left */
+/* characters with a walk sheet (scripts/make_sprites_ai.py): 4 x 4 frames, rows = down / left /
+   right / up, columns = the steps. village.js picks the frame; the sheet already faces each way. */
+.npc .frames { position: absolute; inset: 0; background-repeat: no-repeat; background-size: 400% 400%; background-position: 0 0; }
+/* standing still: the standing strip (4 x 1), both feet on the ground */
+.npc:not([data-mode="sleep"]) .frames.still { background-image: var(--stand) !important; background-size: 400% 100%; }
+.npc.has-walk.face-right .sprite { transform: none; }
+.npc.has-walk.walking .rig { animation: none; }
+/* front-view walk: the legs take turns lifting (one up while the other carries the weight),
+   the body dips on every footfall. 0.5 s = two steps. */
+/* --tempo follows the game speed (set in village.js): faster time, faster steps */
+:root { --tempo: 1; }
+.npc.walking .rig { animation: bob calc(.25s / var(--tempo)) ease-in-out infinite alternate; }
+.npc.walking .part.leg-l { animation: step-lift calc(.5s / var(--tempo)) ease-in-out infinite; }
+.npc.walking .part.leg-r { animation: step-lift calc(.5s / var(--tempo)) ease-in-out infinite; animation-delay: calc(-.25s / var(--tempo)); }
+body.time-paused .npc .rig, body.time-paused .npc .part { animation-play-state: paused !important; }
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-1.5px); } }
+@keyframes step-lift {
+  0%, 50%, 100% { transform: translateY(0) scaleY(1); }
+  25% { transform: translateY(-3px) scaleY(.9); }
+}
+@keyframes step { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-4px) rotate(3deg); } }
 .npc .label { bottom: -16px; font-size: 13px; }
-.npc.player .label { background: #ffe08a; }
-.npc:hover, .npc:focus-visible { z-index: 3; }
+.npc.player .label { background: #ffe08a; font-weight: 600; }
+.npc.player::before {                   /* your own character: always marked, names or not */
+  content: "▼"; position: absolute; left: 50%; top: -30px; transform: translateX(-50%);
+  color: #ffcf3f; font-size: 18px; line-height: 1; text-shadow: 0 0 2px #5a3d00, 0 1px 2px rgba(0,0,0,.6);
+  animation: marker 1s ease-in-out infinite alternate; pointer-events: none;
+}
+.npc.player:has(> .status:not(:empty))::before { top: -44px; }      /* over the cake or the hunger sign, not on it */
+@keyframes marker { to { translate: 0 6px; } }
 
-.clock { width: 220px; }
-.info-card { position: sticky; top: 12px; }
+.bubble {
+  position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: 240px; padding: 6px 10px; font-size: 14px; line-height: 1.35;
+  background: #fff; border: 2px solid #3b3024; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,.25);
+  animation: pop .2s ease-out; pointer-events: none; text-align: left;
+}
+.bubble::after {
+  content: ""; position: absolute; top: 100%; left: 50%; margin-left: -7px;
+  border: 7px solid transparent; border-top-color: #3b3024;
+}
+@keyframes pop { from { transform: translateX(calc(-50% + var(--dx, 0px))) scale(.6); opacity: 0; } }
+
+.bubble.long { max-width: 340px; font-size: 13px; }
+.npc.speaking { z-index: 9000000 !important; }
+/* inside a building: off the street, but what they say still pops out of the door */
+.npc.inside { visibility: hidden; pointer-events: none; }
+.npc.inside .bubble { visibility: visible; }
+.location .occ {
+  position: absolute; right: 4px; bottom: 6px; padding: 1px 7px; border-radius: 10px; font-size: 13px; font-weight: 700;
+  background: rgba(255, 252, 240, .95); border: 1px solid #6b5a48; color: #3b3024; pointer-events: none;
+}
+.location .occ.full { background: #b8322a; color: #fff; }
+.location.has-me::before {             /* you are in here */
+  content: "▼"; position: absolute; left: 50%; top: -26px; transform: translateX(-50%); z-index: 2;
+  color: #ffcf3f; font-size: 20px; text-shadow: 0 0 2px #5a3d00, 0 1px 2px rgba(0,0,0,.6);
+  animation: marker 1s ease-in-out infinite alternate;
+}   /* a talking person is never hidden behind a house */
+
+/* What a person is doing: /api/people gives "anim" per NPC (schedule entry "anim", default "idle").
+   Add a rule here to give an activity its own animation, e.g. .npc[data-anim="bake"] .rig {...} */
+.npc[data-anim="idle"]:not(.walking) .rig { animation: breathe 2.8s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes breathe { 50% { transform: scaleY(1.03); } }
+
+/* what people are doing: sleeping, eating, feeling sick */
+.npc[data-anim="sleep"] .rig { filter: brightness(.85) drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
+.npc[data-anim="sleep"]:not(.walking)::after {
+  content: "z z"; position: absolute; top: -6px; right: -10px; font: 700 13px/1 system-ui; color: #4b5d8a;
+  animation: zzz 2.4s ease-in-out infinite; pointer-events: none;
+}
+@keyframes zzz { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
+.npc[data-anim="eat"]:not(.walking) .rig { animation: munch calc(.5s / var(--tempo)) ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes munch { to { transform: translateY(-2px) rotate(2deg); } }
+.npc[data-anim="sick"] .rig { filter: hue-rotate(40deg) saturate(.7) drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
+.npc[data-anim="sick"]:not(.walking) .rig { animation: shiver .18s linear infinite alternate; }
+@keyframes shiver { from { transform: translateX(-1px); } to { transform: translateX(1px); } }
+.npc .status {
+  position: absolute; left: 50%; top: -18px; transform: translateX(-50%); font-size: 15px; line-height: 1;
+  white-space: nowrap; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4));
+}
+
+/* the player's needs (top-left) and the mini bars on cards */
+.needs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; min-width: 210px; }
+.need, .mini-needs > div { display: flex; align-items: center; gap: 5px; font-size: 13px; }
+.need i, .mini-needs i { flex: 1; height: 7px; border-radius: 4px; background: rgba(0,0,0,.12); overflow: hidden; display: block; }
+.need b, .mini-needs b { display: block; height: 100%; background: #5aa25a; transition: width .4s; }
+.need b.mid, .mini-needs b.mid { background: #e0a530; }
+.need b.low, .mini-needs b.low { background: #d2493a; }
+.need-alert { grid-column: 1 / -1; font-size: 12.5px; color: #9a2f22; font-weight: 600; }
+.mini-needs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; margin-top: 6px; min-width: 200px; }
+
+/* hover card: follows the mouse */
+.hover-card {
+  position: absolute; z-index: 1100; max-width: 290px; padding: 9px 12px; pointer-events: none;
+  background: rgba(255, 252, 240, .97); border: 2px solid #6b5a48; border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25); font-size: 13px; color: #3b3024;
+}
+.hc-title { font-weight: 700; font-size: 15px; }
+.hc-title small { font-weight: 500; color: #8a6d4f; }
+.hc-desc { color: #6b5a48; margin: 2px 0 4px; }
+.hc-foot { margin-top: 6px; font-size: 12px; color: #8a6d4f; }
+.fn-list { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 4px; }
+.fn-list li { display: flex; gap: 7px; align-items: flex-start; }
+.fn-list .fn-icon { font-size: 17px; line-height: 1.1; }
+.fn-list small, .fn-btn small { display: block; color: #8a6d4f; font-size: 11.5px; }
+.fn-list em { font-style: normal; font-size: 11px; color: #9a2f22; }
+.fn-buttons { display: grid; gap: 6px; margin-bottom: 10px; }
+.fn-btn { text-align: left; line-height: 1.25; }
+
+/* the creek: ripples slide downstream (the water itself is painted in the background) */
+.water-flow { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
+.water-flow polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.flow-wide { stroke: rgba(170, 215, 240, .35); stroke-dasharray: 26 60; animation: flow 3.2s linear infinite; }
+.flow-thin { stroke: rgba(235, 248, 255, .7); stroke-dasharray: 10 46; animation: flow 2.1s linear infinite; transform: translateX(-8px); }
+.flow-glint { stroke: rgba(255, 255, 255, .85); stroke-dasharray: 3 90; animation: flow 1.6s linear infinite; transform: translateX(9px); }
+@keyframes flow { to { stroke-dashoffset: -172; } }
+
+/* sky over the map: daylight tint (multiply), weather particles, lightning */
+.daylight, .sky, .lightning { position: absolute; inset: 0; pointer-events: none; }
+.daylight { z-index: 500; mix-blend-mode: multiply; background: #fff; transition: background-color 2s linear; }
+.sky { z-index: 510; width: 100%; height: 100%; }
+.lightning { z-index: 520; background: #fff; opacity: 0; }
+.lightning.flash { animation: flash .9s ease-out; }
+@keyframes flash { 0% { opacity: 0; } 6% { opacity: .75; } 12% { opacity: .1; } 18% { opacity: .55; } 100% { opacity: 0; } }
+.weather-badge { background: rgba(255, 255, 255, .85); color: #3b3024; border: 1px solid #c9b894; font-weight: 600; }
+/* street life at night: windows and lamps glow a little */
+body.is-night .location img { filter: brightness(1.05) drop-shadow(0 0 10px rgba(255, 196, 92, .45)); }
+
+.lamp { background: url("/static/assets/map/lamp.png") 0 0 / 30px 100px no-repeat; image-rendering: pixelated; pointer-events: none; }
+.tree { position: absolute; pointer-events: none; background: url("/static/assets/map/trees.webp") 0 0 / 800% 100% no-repeat; }
+.lamp-light { position: absolute; left: 0; top: 0; z-index: 505; transform-origin: 0 0; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity 3s; }
+body.is-night .lamp-light { opacity: 1; }
+.lamp-light i { position: absolute; width: 250px; height: 250px; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, rgb(255, 226, 150) 0, rgb(236, 176, 84) 4%, rgb(120, 78, 30) 14%, rgb(58, 36, 14) 40%, transparent 70%); }
+
+.front:not(.fp-people) { position: absolute; pointer-events: none; background: var(--sheet) var(--at) / var(--size) no-repeat; filter: brightness(var(--room-light, 1)); transition: filter 1.5s, opacity .25s; }
+.front:not(.fp-people).see { opacity: .5; }
+/* a funeral's dusk (.room-stage.vigil::after lies on the picture only) falls on them too */
+.front:not(.fp-people)::after { content: ""; position: absolute; inset: 0; background: rgba(24, 20, 62, .5); opacity: 0; transition: opacity 5s;
+  -webkit-mask: var(--sheet) var(--at) / var(--size) no-repeat; mask: var(--sheet) var(--at) / var(--size) no-repeat; }
+.room-stage.vigil .front:not(.fp-people)::after { opacity: 1; }
+
+/* empty lots kept for future buildings */
+.lot { z-index: 2; border-radius: 12px; }
+.lot:hover, .lot:focus-visible { outline: 2px dashed #fff7c2; background: rgba(255, 247, 194, .12); }
+
+/* layer switches */
+.map.hide-buildings .location { display: none; }
+.map.hide-labels .label { display: none; }
+.map.hide-people .npc { display: none; }
+
+/* ---------------------------------------------------------------- floating panels */
+.hud { position: absolute; z-index: 1000; }
+.hud-fold-btn {
+  top: 12px; left: 12px; width: 44px; height: 44px; border-radius: 12px; font-size: 22px; line-height: 1;
+  background: rgba(255, 252, 240, .92); border: 1px solid #c9b894; box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+.hud-fold-btn:hover { background: #fff; }
+.hud-dot { position: absolute; top: 5px; right: 5px; width: 10px; height: 10px; border-radius: 50%; background: #d2493a; border: 2px solid #fff; }
+.hud-close { position: absolute; top: 10px; right: 10px; font-size: 11px; }
+/* opens under the time bar: on narrow windows the bar reaches the left edge and would hide it */
+.hud-top-left {
+  top: 64px; left: 12px; padding: 8px 12px; border-radius: 10px;
+  background: rgba(255,250,238,.88); box-shadow: 0 1px 6px rgba(0,0,0,.18);
+}
+.clock-badge { font-variant-numeric: tabular-nums; font-size: 13px; }
+/* top centre: day, clock, speed, save */
+.time-bar {
+  top: 12px; left: 64px; right: 64px; margin: 0 auto; width: fit-content; display: flex; align-items: center; gap: 8px;
+  padding: 5px 8px 5px 12px; border-radius: 12px; white-space: nowrap;
+  background: rgba(255, 252, 240, .92); border: 1px solid #c9b894; box-shadow: 0 2px 8px rgba(0,0,0,.2);
+  /* centred between the map button and the zoom buttons, never under them: wraps instead (a tablet) */
+  flex-wrap: wrap; justify-content: center; row-gap: 5px;
+}
+.time-day { font-size: 12px; font-weight: 600; color: #7a6440; }
+.time-bar .clock-badge { font-size: 15px; font-weight: 600; min-width: 62px; }
+.time-speeds { display: inline-flex; border: 1px solid #c9b894; border-radius: 8px; overflow: hidden; }
+.time-speeds button, .time-save {
+  border: 0; background: transparent; font-size: 12px; padding: 3px 8px; color: #4a3d28; cursor: pointer;
+}
+.time-speeds button + button { border-left: 1px solid #e2d6bb; }
+.time-speeds button:hover, .time-save:hover { background: #f3e9d2; }
+.time-speeds button.on { background: #4a3d28; color: #fff; }
+.time-save { border: 1px solid #c9b894; border-radius: 8px; }
+.time-busy {
+  position: relative; overflow: hidden; font-size: 12px; padding: 3px 8px; border-radius: 8px;
+  background: #fff3cd; border: 1px solid #e0c36b; color: #5a4512; max-width: 400px; text-overflow: ellipsis;
+}
+.busy-stop { border: 0; border-radius: 6px; background: #5a4512; color: #fff3cd; font-size: 11px; padding: 0 6px; margin-left: 4px; cursor: pointer; }
+/* out of energy out on the street: lying where you dropped */
+.npc.passed-out .sprite { transform: rotate(-82deg); transform-origin: 50% 85%; transition: transform .4s; }
+.time-busy i { position: absolute; left: 0; bottom: 0; height: 3px; background: #d9a400; transition: width .5s; }
+/* a phone: the bar sits between the map button (left) and the zoom buttons (right) and wraps onto two
+   rows instead of running off both edges (the clock was cut off on the left) */
+@media (max-width: 640px) {
+  .time-bar { top: 64px; left: 12px; right: 56px; width: auto; flex-wrap: wrap; justify-content: center;
+    gap: 5px 6px; padding: 5px 8px; white-space: normal; }
+  .time-speeds button { padding: 3px 6px; }
+  .time-bar .time-fest { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .time-bar .time-busy { max-width: 100%; }
+  .hud-top-left { top: 150px; } .time-day { display: none; }
+}
+.layer-toggles { display: flex; gap: 10px; font-size: 13px; }
+.layer-toggles label { display: flex; align-items: center; gap: 3px; cursor: pointer; }
+.hud-zoom { top: 12px; right: 12px; box-shadow: 0 1px 6px rgba(0,0,0,.2); }
+.hud-zoom .btn { width: 36px; font-size: 16px; line-height: 1; padding: 6px 0; }
+.hud-info { top: 12px; right: 60px; width: 340px; max-height: calc(100% - 110px); overflow-y: auto; }
+.info-close { position: absolute; top: 12px; right: 12px; }
 .portrait { width: 64px; height: 96px; object-fit: contain; background: #f3ede0; border-radius: 8px; }
 .schedule { padding-left: 1.1rem; }
+
+/* command log: semi-transparent, collapsible */
+.log-panel {
+  position: absolute; z-index: 1000; left: 12px; bottom: 72px; width: min(420px, calc(100% - 24px));
+  background: rgba(22, 20, 28, .58); color: #f4efe6; border-radius: 10px;
+  backdrop-filter: blur(3px); box-shadow: 0 2px 10px rgba(0,0,0,.25); overflow: hidden;
+}
+.log-toggle {
+  width: 100%; text-align: left; background: none; border: 0; color: inherit;
+  padding: 6px 12px; font-size: 14px; font-weight: 600;
+}
+.log-toggle .caret { display: inline-block; transition: transform .2s; }
+.log-panel.collapsed .caret { transform: rotate(-90deg); }
+.log-panel.collapsed .log-body { display: none; }
+.log-count { font-weight: normal; opacity: .7; }
+.log-body { max-height: 32vh; overflow-y: auto; padding: 0 12px 8px; border-top: 1px solid rgba(255,255,255,.12); }
+/* inside a building: only the last lines, so that it does not cover the room */
+body:has(.room-window:not([hidden])) .log-body { max-height: 58px; }
+.log-more { color: #ffd98a; padding: 2px 0; }
+.log-list { list-style: none; margin: 0; padding: 0; font-size: 13.5px; line-height: 1.45; }
+.log-list li { padding: 2px 0; display: flex; gap: 6px; }
+.log-time { opacity: .55; font-variant-numeric: tabular-nums; flex: none; }
+.log-tag { flex: none; font-weight: 600; }
+.log-player_command .log-tag, .log-player_command .log-text { color: #ffd98a; }
+.log-action .log-text { opacity: .8; font-style: italic; }
+.log-system .log-text { color: #a8d8ff; }
+.log-error .log-tag, .log-error .log-text { color: #ff9b9b; }
+
+/* chat box at the bottom */
+.chat-bar {
+  position: absolute; z-index: 1000; left: 50%; bottom: 14px; transform: translateX(-50%);
+  width: min(760px, calc(100% - 24px)); display: flex; gap: 8px; padding: 8px;
+  background: rgba(255,250,238,.94); border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.3);
+}
+.chat-input { flex: 1; }
+.chat-ai[data-ai="rules"] { opacity: .6; }
+.chat-ai[data-ai="own"], .chat-ai[data-ai="shared"] { border-color: #198754; background: #e8f5ee; }
+.chat-mic.listening { background: #dc3545; border-color: #dc3545; color: #fff; animation: mic-pulse 1s ease-in-out infinite; }
+@keyframes mic-pulse { 50% { box-shadow: 0 0 0 6px rgba(220, 53, 69, .25); } }
+.chat-send { flex: none; }
+
+/* game over */
+.game-over {
+  position: absolute; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(20, 10, 10, .55), rgba(0, 0, 0, .85));
+  animation: fade-in .8s ease-out;
+}
+.game-over[hidden] { display: none; }
+.game-over-card {
+  width: min(420px, calc(100% - 32px)); padding: 28px 28px 22px; border-radius: 16px; text-align: center;
+  background: rgba(255, 250, 238, .97); border: 2px solid #6b5a48; box-shadow: 0 10px 40px rgba(0,0,0,.5);
+}
+.game-over-skull { font-size: 56px; line-height: 1; }
+.game-over-card h2 { font-weight: 800; letter-spacing: .04em; margin: 8px 0 6px; color: #3b3024; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.toast-zone { position: absolute; z-index: 1050; top: 60px; left: 50%; transform: translateX(-50%); }
+@keyframes rise { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-30px); } }
+
+@media (max-width: 640px) {
+  .hud-info { right: 12px; left: 12px; width: auto; top: 120px; }
+  .layer-toggles { gap: 6px; }
+}
+
+/* ---------------------------------------------------------------- login / register */
+.btn-town {
+  --bs-btn-color: #fff; --bs-btn-bg: #c8562a; --bs-btn-border-color: #a8441d;
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #b34a21; --bs-btn-hover-border-color: #8f3815;
+  --bs-btn-active-bg: #9b3d18; font-weight: 600; padding: .7rem 1rem; border-radius: 10px;
+  box-shadow: 0 3px 0 #7d3112; transition: transform .1s, box-shadow .1s;
+}
+.btn-town:active { transform: translateY(2px); box-shadow: 0 1px 0 #7d3112; }
+
+.auth-page { overflow-x: hidden; }
+.auth-scene {
+  position: relative; min-height: calc(100vh - 52px); display: grid; place-items: center; padding: 32px 16px;
+  isolation: isolate; overflow: hidden;
+}
+.auth-scene::before {               /* the town map, blurred, behind everything */
+  content: ""; position: absolute; inset: -30px; z-index: -2;
+  background: var(--town-bg, none) center / cover, #6f9a52;
+  filter: blur(6px) saturate(1.1) brightness(.75);
+}
+.auth-scene::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(40,25,10,0) 30%, rgba(40,25,10,.45) 100%);
+}
+
+/* falling maple leaves */
+.leaves { position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+.leaf {
+  position: absolute; top: -40px; left: calc(var(--i) * 7.3% + 1%);
+  width: 16px; height: 16px; border-radius: 0 70% 0 70%;
+  background: hsl(calc(10 + var(--i) * 3.5), 80%, calc(45% + (var(--i) * 2%)));
+  opacity: .85; animation: fall calc(9s + var(--i) * .7s) linear infinite, sway 3s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -1.3s), calc(var(--i) * -.4s);
+}
+.leaf:nth-child(3n) { width: 11px; height: 11px; }
+.leaf:nth-child(4n) { width: 20px; height: 20px; }
+@keyframes fall { to { top: 105%; rotate: 540deg; } }
+@keyframes sway { from { translate: -18px 0; } to { translate: 18px 0; } }
+
+.auth-panel {
+  width: min(960px, 100%); display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden;
+  border-radius: 20px; background: rgba(255, 250, 240, .97);
+  box-shadow: 0 20px 60px rgba(30, 15, 0, .45), 0 0 0 1px rgba(255,255,255,.4) inset;
+  animation: rise-in .5s ease-out;
+}
+@keyframes rise-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+
+.auth-hero {
+  position: relative; padding: 36px 32px 0; display: flex; flex-direction: column; color: #fff8ea;
+  background: linear-gradient(160deg, #e07a3a 0%, #c0502a 45%, #7b3a1f 100%);
+}
+.hero-kicker { margin: 0; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; opacity: .8; }
+.hero-title { font-size: 44px; font-weight: 800; margin: 2px 0 8px; letter-spacing: -.02em; text-shadow: 0 2px 0 rgba(0,0,0,.18); }
+.hero-sub { font-size: 15px; line-height: 1.5; max-width: 34ch; opacity: .92; }
+
+.stage { position: relative; margin-top: auto; padding-top: 70px; }
+.cast { position: relative; z-index: 1; display: flex; justify-content: center; align-items: flex-end; gap: 6px; }
+.cast-member { position: relative; margin: 0; width: 64px; transition: transform .3s; }
+.cast-member img { width: 100%; height: 96px; object-fit: contain; object-position: bottom; filter: drop-shadow(0 3px 2px rgba(0,0,0,.35)); }
+.cast-member.talking { transform: translateY(-6px); }
+.cast-member.talking img { animation: cast-bob .5s ease-in-out infinite alternate; }
+.cast-member.is-player { width: 80px; z-index: 2; }
+.cast-member.is-player img { height: 120px; }
+.cast-member.hop img { animation: hop .45s ease-out; }
+@keyframes cast-bob { to { transform: translateY(-3px); } }
+@keyframes hop { 40% { transform: translateY(-22px); } }
+.name-tag {
+  position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); white-space: nowrap;
+  max-width: 160px; overflow: hidden; text-overflow: ellipsis;
+  background: #ffe08a; color: #3b2a12; font-size: 13px; font-weight: 700; padding: 1px 8px;
+  border-radius: 6px; border: 1px solid #6b5a48;
+}
+.stage-ground {
+  height: 34px; margin: 0 -32px; background: repeating-linear-gradient(90deg, #8a5a2b 0 22px, #7a4f25 22px 44px);
+  border-top: 4px solid #5e3c1a;
+}
+.speech {
+  position: absolute; z-index: 3; left: 50%; top: 0; transform: translateX(-50%) scale(.8); opacity: 0;
+  width: max-content; max-width: 92%; padding: 8px 12px; border-radius: 12px; font-size: 14px; line-height: 1.4;
+  color: #3b2a12; background: #fff; border: 2px solid #3b3024; box-shadow: 0 3px 8px rgba(0,0,0,.25);
+}
+.speech b { display: block; font-size: 12px; color: #a8441d; }
+.speech.show { animation: pop-speech .3s ease-out forwards; }
+@keyframes pop-speech { to { opacity: 1; transform: translateX(calc(-50% + var(--dx, 0px))) scale(1); } }
+
+.auth-form { padding: 40px 36px; align-self: center; }
+.form-title { font-size: 28px; font-weight: 800; color: #3b2a12; margin: 0; }
+.form-sub { color: #7a6a58; margin: 4px 0 20px; }
+.auth-form .form-control { border-radius: 10px; border-color: #dccfb8; background: #fffdf8; }
+.auth-form .form-control:focus { border-color: #d9622b; box-shadow: 0 0 0 .2rem rgba(217, 98, 43, .2); }
+.field-hint { font-size: 12.5px; color: #8b7b68; min-height: 1.2em; padding-left: 4px; transition: color .2s; }
+.field-hint[data-state="good"] { color: #2f8a3c; }
+.field-hint[data-state="good"]::before { content: "\2713  "; }
+.field-hint[data-state="bad"] { color: #c0392b; }
+.field-hint[data-state="ok"] { color: #b07d10; }
+.pw-field { position: relative; }
+.pw-field .form-control { padding-right: 64px; }
+.pw-toggle {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%); z-index: 5;
+  border: 0; background: none; color: #a8441d; font-size: 13px; font-weight: 600;
+}
+.strength { height: 5px; border-radius: 3px; background: #eee3d0; overflow: hidden; margin: 6px 4px 2px; }
+.strength span { display: block; height: 100%; width: 0; border-radius: 3px; transition: width .25s, background .25s; background: #c0392b; }
+.strength span[data-level="2"] { background: #e0a020; }
+.strength span[data-level="3"], .strength span[data-level="4"] { background: #3aa14a; }
+
+@media (max-width: 780px) {
+  .auth-panel { grid-template-columns: 1fr; }
+  .auth-hero { padding: 24px 20px 0; }
+  .hero-title { font-size: 34px; }
+  .auth-form { padding: 28px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaf, .cast-member.talking img, .auth-panel { animation: none; }
+}
+.brand-leaf {
+  display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -1px;
+  border-radius: 0 70% 0 70%; background: #c8562a; transform: rotate(-20deg);
+}
+.hero-points { list-style: none; padding: 0; margin: 4px 0 0; font-size: 14px; display: grid; gap: 8px; }
+.hero-points li { display: flex; gap: 10px; align-items: center; background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 7px 12px; }
+.hero-points span { font-size: 18px; }
+.speech::after {
+  content: ""; position: absolute; top: 100%; left: var(--tail, 50%); margin-left: -8px;
+  border: 8px solid transparent; border-top-color: #3b3024;
+}
+
+/* ---------------------------------------------------------------- inside a building
+   The room opens over the map. Its picture comes from scripts/make_interiors_ai.py; people
+   stand with their feet on (left, top) and are --ph tall (16% of the room, set in JS). */
+.invite-card {
+  position: absolute; z-index: 1000; left: 50%; bottom: 84px; transform: translateX(-50%); display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: center; gap: 8px 10px; max-width: min(620px, calc(100% - 24px)); padding: 9px 14px;
+  background: #fff8ec; color: #3b2a1a; border: 2px solid #c99a5b; border-radius: 12px; box-shadow: 0 6px 22px rgba(0,0,0,.35);
+  animation: invite-in .3s ease-out;
+}
+.invite-card[hidden] { display: none; }
+@keyframes invite-in { from { opacity: 0; } }
+.room-window {
+  position: absolute; inset: 0; z-index: 900; display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 8, 6, .45); padding: 56px 12px 72px; animation: fade-in .25s ease-out;
+}
+.room-window[hidden] { display: none; }
+.room-card {
+  background: #1e1712; border: 3px solid #6b4a2c; border-radius: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.55);
+  padding: 8px 10px 6px; max-width: 100%; animation: rise-in .3s ease-out;
+}
+.room-head { display: flex; align-items: center; gap: 10px; color: #f6e7c8; padding: 2px 4px 8px; flex-wrap: wrap; }
+.room-head b { font-size: 17px; }
+.room-occ { font-size: 13px; opacity: .8; }
+.room-fns { position: relative; display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+.room-fn, .fns-more { padding: 2px 8px; font-size: 13px; }
+.fns-more i { display: inline-block; font-style: normal; transition: rotate .15s; }
+.fns-more.open i { rotate: 180deg; }
+.fns-list { position: absolute; z-index: 2000; top: calc(100% + 6px); left: 0; display: flex; flex-direction: column; gap: 5px; padding: 8px; border-radius: 10px;
+  background: rgba(35, 26, 20, .96); box-shadow: 0 6px 18px rgba(0, 0, 0, .45); max-height: 60vh; overflow-y: auto; }
+.fns-list[hidden] { display: none; }
+.fns-list .room-fn { text-align: left; white-space: nowrap; }
+.room-leave { margin-left: auto; }
+@media (max-width: 600px) { .room-fns { order: 3; flex-basis: 100%; } .room-fns .btn { font-size: 12px; padding: 3px 7px; } }
+/* the window you look through, and the scene behind it: a big place (village.js ZOOM) is larger than
+   the window and slides under it, so you stay in the middle */
+.room-stage { position: absolute; left: 0; top: 0; width: calc(100% * var(--zoom, 1)); height: calc(100% * var(--zoom, 1)); transform-origin: 0 0; }
+.room-view { margin-inline: auto;
+  position: relative; overflow: hidden; border-radius: 8px; background: #1e1712;
+  width: min(900px, calc(100vw - 48px), calc((100dvh - 52px - 250px) * 1200 / 896)); aspect-ratio: 1200 / 896;
+}
+.room-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: auto; pointer-events: none; }
+/* evening and night in a room: the picture dims with the sky (--room-light, set with the daylight);
+   the pieces cut from it (a bed's blanket, a backrest) and the bedroll dim with it so they still match */
+.room-stage > img, .room-stage .room-person .cover, .room-stage .room-person .bedroll {
+  filter: brightness(var(--room-light, 1)); transition: filter 1.5s; }
+/* the people a little less (the lamps are on them), so a sleeper's hair does not glow on a dim pillow */
+.room-stage .room-person .frames, .room-stage .room-person .puppet {
+  filter: brightness(calc(.35 + .65 * var(--room-light, 1))); }
+.room-hint { color: #cbb894; font-size: 12px; text-align: center; padding-top: 5px; }
+.room-person { width: calc(var(--ph, 90px) * 2 / 3); height: var(--ph, 90px); transform: translate(-50%, -100%); }
+.bubble-top { position: absolute; z-index: 1900; pointer-events: none; }
+.room-person .label { bottom: -18px; font-size: 12px; opacity: .92; }
+.room-person .bubble { font-size: 13px; transform: translateX(calc(-50% + var(--dx, 0px))); }
+.room-person .bubble::after { margin-left: calc(-7px - var(--dx, 0px)); }
+/* near the top of the room: under them, the arrow pointing up */
+.room-person .bubble.below { bottom: auto; top: calc(100% + 6px); }
+.room-person .bubble.below::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: #3b3024; }
+.room-person .prop {
+  /* little signs over the head: zzz, sick, music notes */
+  position: absolute; left: 66%; top: 2%; font-size: calc(var(--ph, 90px) * .2); line-height: 1; z-index: 2;
+  pointer-events: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5));
+}
+.room-person:hover .sprite { filter: brightness(1.12) drop-shadow(0 0 5px #fff7c2); }
+
+/* ---- what they hold (see heldFor / heldHTML in village.js).
+   Every walk sheet comes from one template, so the hands hang at the same place in every front
+   frame: about 25% and 75% across, 70% down. The drawn hands (.hand) sit right over them and the
+   thing they hold goes between them. Sizes are % of the person, so it scales with the room. */
+.room-person .held { display: none; position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.room-person:not(.walking) .held { display: block; }
+.held .hand {
+  position: absolute; top: 66.5%; width: 8.5%; height: 6.5%; border-radius: 45% 45% 50% 50%;
+  background: var(--skin, #f0b48c); box-shadow: 0 0 0 1px rgba(70, 35, 25, .65), inset 0 -1px 0 rgba(0,0,0,.18);
+  z-index: 4;
+}
+.held .hand.l { left: 20.5%; }
+.held .hand.r { left: 71%; }
+/* a thing held in both hands, between them */
+.held .thing {
+  position: absolute; left: 50%; top: 69%; translate: -50% -50%; z-index: 3; line-height: 1;
+  font-size: calc(var(--ph, 90px) * .2); filter: drop-shadow(0 1px 0 rgba(0,0,0,.45));
+}
+.held.item .thing { animation: handle calc(2.4s / var(--tempo)) ease-in-out infinite; }
+.held.item .hand { animation: handle calc(2.4s / var(--tempo)) ease-in-out infinite; }
+@keyframes handle { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-1.5px); } 90% { transform: translateY(0) rotate(-3deg); } }
+
+/* reading: an open book held low in front with both hands, thumbs on the pages; now and then
+   the right-hand page lifts and turns over to the left */
+.held.book .cover {
+  position: absolute; left: 18%; width: 64%; top: 62%; height: 14%; z-index: 3;
+  background: #7a3f22; border-radius: 2px; box-shadow: 0 1px 0 rgba(0,0,0,.45);
+}
+.held.book .pg {
+  position: absolute; top: 9%; bottom: 13%; width: 45%; background:
+    repeating-linear-gradient(to bottom, transparent 0 18%, rgba(95, 75, 55, .45) 18% 26%) 0 0 / 100% 100% content-box,
+    linear-gradient(#f8efd8, #eadcb9);
+  padding: 12% 10% 0; box-sizing: border-box;
+}
+.held.book .pg.l { left: 4%; border-radius: 2px 0 0 2px; box-shadow: inset -2px 0 2px rgba(80,50,30,.35); }
+.held.book .pg.r { right: 4%; border-radius: 0 2px 2px 0; box-shadow: inset 2px 0 2px rgba(80,50,30,.35); }
+.held.book .pg.turn {
+  right: 4%; transform-origin: 0% 50%; backface-visibility: visible;
+  animation: page-flip calc(5s / var(--tempo)) ease-in-out infinite;
+}
+.held.book .hand.l { top: 68%; left: 17%; }
+.held.book .hand.r { top: 68%; left: 74.5%; }
+.held.book .hand.r { animation: thumb-turn calc(5s / var(--tempo)) ease-in-out infinite; }
+@keyframes page-flip {
+  0%, 74% { transform: perspective(60px) rotateY(0); filter: brightness(1); opacity: 1; }
+  80% { transform: perspective(60px) rotateY(-70deg); filter: brightness(1.08); }
+  88% { transform: perspective(60px) rotateY(-178deg); filter: brightness(.9); opacity: 1; }
+  89%, 100% { transform: perspective(60px) rotateY(-178deg); opacity: 0; }
+}
+@keyframes thumb-turn { 0%, 70%, 92%, 100% { transform: translate(0, 0); } 76% { transform: translate(-2px, -2px); } 84% { transform: translate(-6px, -2px); } }
+
+/* writing: a notepad in the left hand, the pencil in the right going over it in short strokes */
+.held.pad .paper {
+  position: absolute; left: 20%; width: 34%; top: 60%; height: 15%; z-index: 3; border-radius: 1px;
+  background: repeating-linear-gradient(to bottom, #fbf6e8 0 3px, #b9c8de 3px 4px); box-shadow: 0 0 0 1px rgba(70,50,35,.55);
+  transform: rotate(-4deg);
+}
+.held .grip { position: absolute; top: 66.5%; width: 8.5%; height: 6.5%; z-index: 4; }
+.held .grip.l { left: 20.5%; }
+.held .grip.r { left: 71%; }
+.held .grip .hand { left: 0; top: 0; width: 100%; height: 100%; }
+.held.pad .grip.r { animation: write-strokes calc(1.6s / var(--tempo)) linear infinite; }
+.held.pad .pen {
+  position: absolute; left: -40%; top: -120%; width: 18%; height: 230%; z-index: 3; border-radius: 1px;
+  background: linear-gradient(to bottom, #f2b8c6 0 12%, #c9c9c9 12% 20%, #f2c230 20% 84%, #e9cf9f 84% 94%, #333 94%);
+  transform: rotate(28deg); transform-origin: 50% 100%; box-shadow: 0 0 0 .5px rgba(60,40,20,.6);
+}
+@keyframes write-strokes {
+  0% { transform: translate(-150%, -30%); } 12% { transform: translate(-100%, -40%); } 24% { transform: translate(-130%, -20%); }
+  36% { transform: translate(-80%, -30%); } 48% { transform: translate(-110%, -10%); } 60% { transform: translate(-60%, -20%); }
+  72% { transform: translate(-150%, 10%); } 86% { transform: translate(-100%, 0%); } 100% { transform: translate(-150%, -30%); }
+}
+
+/* one-handed tools: held at the right hand, swung from the wrist */
+/* the emoji's handle runs to its bottom-right corner: put that corner in the hand */
+.held.tool .thing { left: auto; right: 10%; top: auto; bottom: 20%; translate: 0 0; font-size: calc(var(--ph, 90px) * .21); }
+.room-person[data-work="snip"] .held.tool .thing { font-size: calc(var(--ph, 90px) * .16); transform: rotate(-35deg); }
+.room-person[data-work="hammer"] .held.tool .grip.r { transform-origin: 50% 60%; animation: hammer calc(.9s / var(--tempo)) ease-in infinite; }
+.room-person[data-work="snip"] .held.tool .grip.r { transform-origin: 50% 60%; animation: snip calc(.6s / var(--tempo)) ease-in-out infinite alternate; }
+@keyframes hammer { 0%, 50% { transform: translateY(-20%) rotate(-40deg); } 70% { transform: translateY(10%) rotate(15deg); } 80% { transform: translateY(5%) rotate(10deg); } 100% { transform: translateY(-20%) rotate(-40deg); } }
+@keyframes snip { from { transform: translateY(-30%) rotate(-6deg); } to { transform: translateY(-40%) rotate(6deg); } }
+
+/* dumbbells: one in each hand, curled up in turn */
+.held.bells .bell {
+  position: absolute; left: -75%; top: 15%; width: 250%; height: 65%; z-index: 3; border-radius: 2px;
+  background: linear-gradient(to right, #3a3a3a 0 26%, #b8b8b8 26% 74%, #3a3a3a 74%);
+  box-shadow: 0 0 0 1px #111, inset 0 1px 0 rgba(255,255,255,.25);
+}
+.held.bells .grip { animation: curl calc(1.6s / var(--tempo)) ease-in-out infinite; }
+.held.bells .grip.r { animation-delay: calc(-.8s / var(--tempo)); }
+@keyframes curl { 0%, 100% { transform: translateY(0); } 45%, 55% { transform: translateY(-190%); } }
+
+/* eating: the food in both hands, lifted to the mouth for a bite now and then */
+.held.food .thing, .held.food .hand { animation: bite calc(3s / var(--tempo)) ease-in-out infinite; }
+@keyframes bite { 0%, 55%, 100% { transform: translateY(0); } 68%, 80% { transform: translateY(-330%); } 74% { transform: translateY(-310%); } }
+.held.food .thing { font-size: calc(var(--ph, 90px) * .17); }
+
+/* the body: calm, small movements */
+.room-person[data-mode="work"]:not(.walking) .rig { animation: breathe calc(3s / var(--tempo)) ease-in-out infinite; transform-origin: 50% 100%; }
+.room-person[data-mode="work"][data-work="lift"]:not(.walking) .rig { animation: lift calc(1.6s / var(--tempo)) ease-in-out infinite; transform-origin: 50% 100%; }
+.room-person[data-mode="work"][data-work="sway"]:not(.walking) .rig { animation: sway-dance calc(1.6s / var(--tempo)) ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.room-person[data-mode="work"][data-work="sway"]:not(.walking) .prop { animation: note-rise calc(2.4s / var(--tempo)) ease-out infinite; }
+.room-person[data-mode="work"][data-work="sit"]:not(.walking) .rig { transform: translateY(8%) scaleY(.9); transform-origin: 50% 100%; animation: none; }
+/* ---- sitting: one standard for every seat (village.js seatPlace / sitOn). The furniture in front
+   of a sitter (a backrest, a table) hides them from its edge down: --clip of their height is cut
+   off at the bottom, and the room picture itself shows there, so nobody goes through a chair. */
+.room-person[data-seat="1"]:not(.walking) .sprite { clip-path: inset(0 0 calc(var(--clip, 0) * 100%) 0); }
+.room-person[data-seat="1"]:not(.walking) .rig { transform: none; animation: none; }
+.room-person[data-seat="1"]:not(.walking) .sprite::before { display: none; }   /* no shadow of standing feet on the seat */
+/* their back or side to you: hands (and popcorn) out of sight */
+.room-person[data-seat="1"]:not([data-face="viewer"]):not(.walking) .held { display: none; }
+.room-person[data-seat="1"]:not(.walking) .label { bottom: auto; top: -22%; opacity: .75; }
+/* facing you: the puppet's sitting pose, whatever they do (eat, read, rest): thighs towards you */
+.room-person[data-seat="1"][data-face="viewer"]:not(.walking) .puppet { --sitting: 1; }
+.room-person[data-seat="1"][data-face="viewer"]:not(.walking) .puppet .p-legs_upper { transform: scaleY(.3); transform-origin: var(--knee); }
+.room-person[data-mode="home"]:not(.walking) .rig { animation: breathe 2.8s ease-in-out infinite; transform-origin: 50% 100%; }
+.room-person[data-mode="eat"]:not(.walking) .rig { animation: breathe 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.room-person[data-mode="sick"]:not(.walking) .rig { animation: shiver .18s linear infinite alternate; filter: hue-rotate(40deg) saturate(.7); }
+.room-person[data-mode="sleep"]:not(.walking) .sprite { transform: rotate(-80deg) translate(-30%, 10%); transform-origin: 50% 100%; }
+.room-person[data-mode="sleep"]:not(.walking) .prop { animation: zzz 2.4s ease-in-out infinite; left: 70%; top: -10%; }
+/* asleep, the same formula for everyone with a walk sheet (no extra pictures): the whole person
+   lies down, turned away from you (the back-view frame, row 4 of the sheet), head on the pillow
+   (the spot), body along the bed (data-lie: -90 pillow on the left, 90 on the right, 0 at the
+   top). Then the bed's own blanket goes over them: .cover is a piece of the room picture itself,
+   cut from where it lies, starting at the neck, so the neck runs under the real blanket and its
+   pattern and colours always match. Without a bed they lie on a bedroll under a plain blanket.
+   --ht / --nk (top of the head, neck, as fractions of the frame) come from the puppet joints;
+   --fx / --fy (where they are), --ph, --sw / --sh and --room (the room picture) from the page. */
+.room-person .cover, .room-person .bedroll { display: none; }
+.room-person.has-walk[data-mode="sleep"]:not(.walking) {
+  --hc: calc((var(--ht, .03) + var(--nk, .37)) / 2);
+  --ew: calc(var(--ph, 90px) * 2 / 3);
+  --dn: calc((var(--nk, .37) - var(--ht, .03)) / 2 * var(--ph, 90px) * .8);   /* head middle to neck */
+  --ex: calc(var(--fx, 0) * var(--sw, 0px) - var(--ew) / 2);                   /* this box in the room */
+  --ey: calc(var(--fy, 0) * var(--sh, 0px) - var(--ph, 90px));
+  --cl: calc(var(--ew) / 2 + var(--dn)); --ct: calc(var(--ph, 90px) - var(--ew) * .45);
+  --cw: calc(var(--ph, 90px) * 1.1); --cH: calc(var(--ew) * .9);
+  --edge: 0% 50%;
+}
+.room-person.has-walk[data-mode="sleep"][data-lie="90"]:not(.walking) { --cl: calc(var(--ew) / 2 - var(--dn) - var(--cw)); --edge: 100% 50%; }
+.room-person.has-walk[data-mode="sleep"][data-lie="0"]:not(.walking) {
+  --cl: calc(var(--ew) * -.05); --ct: calc(var(--ph, 90px) + var(--dn));
+  --cw: calc(var(--ew) * 1.1); --cH: calc(var(--ph, 90px) * .9); --edge: 50% 0%;
+}
+.room-person.has-walk[data-mode="sleep"]:not(.walking) .frames { background-position: 0 100% !important; }
+.room-person.bare-head[data-mode="sleep"]:not(.walking) { --ht: var(--sht) !important; --nk: var(--snk) !important; }
+.room-person.bare-head[data-mode="sleep"]:not(.walking) .frames { background-image: var(--sleep-img) !important; background-size: 100% 100% !important; background-position: 0 0 !important; }
+.room-person.has-walk[data-mode="sleep"]:not(.walking) .rig { filter: brightness(.9) drop-shadow(0 0 2px rgba(30,12,5,.65)); }   /* the head presses into the pillow */
+.room-person.has-walk[data-mode="sleep"]:not(.walking) .held { display: none; }
+.room-person.has-walk[data-mode="sleep"]:not(.walking) .sprite {
+  transform-origin: 50% calc(var(--hc) * 100%);
+  transform: translateY(calc((1 - var(--hc)) * 100%)) rotate(calc(var(--lie-n, -90) * 1deg));
+}
+.room-person.has-walk[data-lie="90"] { --lie-n: 90; }
+.room-person.has-walk[data-lie="0"] { --lie-n: 0; }
+.room-person.has-walk[data-mode="sleep"]:not(.walking) .sprite::before { display: none; }
+.room-person.has-walk[data-mode="sleep"]:not(.walking) .cover {
+  display: block; position: absolute; z-index: 3; pointer-events: none; border-radius: 8px;
+  left: var(--cl); top: var(--ct); width: var(--cw); height: var(--cH);
+  background:
+    radial-gradient(ellipse 16% 42% at var(--edge), var(--edge-shade, rgba(40,20,10,.38)), transparent),   /* the blanket's edge */
+    var(--room) calc(-1 * (var(--ex) + var(--cl))) calc(-1 * (var(--ey) + var(--ct))) / var(--sw) var(--sh) no-repeat;
+}
+.room-person.has-walk[data-mode="sleep"][data-lie="0"]:not(.walking) .cover {
+  background:
+    radial-gradient(ellipse 42% 16% at var(--edge), var(--edge-shade, rgba(40,20,10,.38)), transparent),
+    var(--room) calc(-1 * (var(--ex) + var(--cl))) calc(-1 * (var(--ey) + var(--ct))) / var(--sw) var(--sh) no-repeat;
+}
+/* in a bed the blanket starts at the bed's own turned-down edge (--fold, from ROOM_SPOTS) */
+.room-person.has-walk[data-bed="1"][data-mode="sleep"]:not(.walking) { --cl: calc(var(--fold) * var(--sw, 0px) - var(--ex) + var(--tuck, 0px)); --cH: var(--ew); --ct: calc(var(--ph, 90px) - var(--ew) * .5); }
+.room-person.has-walk[data-bed="1"][data-mode="sleep"][data-lie="90"]:not(.walking) { --cl: calc(var(--fold) * var(--sw, 0px) - var(--ex) - var(--cw) - var(--tuck, 0px)); }
+.room-person.has-walk[data-bed="1"][data-mode="sleep"][data-lie="0"]:not(.walking) { --cl: calc(var(--ew) * -.1); --ct: calc(var(--fold) * var(--sh, 0px) - var(--ey) + var(--tuck, 0px)); --cw: calc(var(--ew) * 1.2); }
+.room-person.has-walk[data-bed="1"][data-mode="sleep"]:not(.walking) .cover { border-radius: 0; --edge-shade: rgba(40,20,10,.16); }
+/* the shoulders show over the turned-down sheet, and there is a body under the blanket: a rounded
+   rise, lit from above, that breathes */
+.room-person.has-walk[data-bed="1"][data-mode="sleep"]:not(.walking) { --tuck: calc(var(--ph, 90px) * .1); }
+.room-person.has-walk[data-bed="1"][data-mode="sleep"][data-lie="0"]:not(.walking) { --tuck: 0px; }   /* seen from the foot end: covered up to the chin */
+.room-person.has-walk.player[data-mode="sleep"]:not(.walking)::before { top: calc(var(--ph, 90px) - 44px); animation: none; }   /* the marker, right over the pillow */
+.room-person.has-walk[data-mode="sleep"]:not(.walking) .cover::after {
+  content: ""; position: absolute; left: 0; top: 14%; width: 78%; height: 72%; border-radius: 12% 55% 55% 12% / 30% 50% 50% 30%;
+  background: linear-gradient(to bottom, rgba(255,235,215,.16), transparent 45%, rgba(45,10,20,.30)); filter: blur(1.5px);
+  box-shadow: 0 2px 4px rgba(35,10,15,.35); transform-origin: 50% 100%; animation: under-breathe 3.6s ease-in-out infinite;
+}
+.room-person.has-walk[data-mode="sleep"][data-lie="90"]:not(.walking) .cover::after { left: auto; right: 0; border-radius: 55% 12% 12% 55% / 50% 30% 30% 50%; }
+.room-person.has-walk[data-mode="sleep"][data-lie="0"]:not(.walking) .cover::after {
+  left: 18%; top: 0; width: 64%; height: 78%; border-radius: 50% / 25% 25% 45% 45%;
+  background: linear-gradient(to right, rgba(255,240,225,.26), rgba(255,240,225,.06) 50%, rgba(45,10,20,.32));
+}
+@keyframes under-breathe { 50% { transform: scaleY(1.05); } }
+/* asleep upstairs (the inn, a shop with rooms above): not in the picture, a line says so */
+.room-person.away:not(.walking) { visibility: hidden; pointer-events: none; }
+.room-away { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 2000; padding: 3px 12px;
+  border-radius: 12px; background: rgba(30,18,12,.78); color: #f6e7c8; font-size: 13px; white-space: nowrap; }
+.room-away[hidden] { display: none; }
+/* no bed here: a bedroll on the floor, pillow under the head, a blanket over the rest */
+.room-person.has-walk[data-mode="sleep"]:not([data-bed="1"]):not(.walking) .bedroll {
+  display: block; position: absolute; z-index: 0; left: calc(var(--ew) / 2 - var(--ph, 90px) * .25); top: calc(var(--ph, 90px) - var(--ew) * .45);
+  width: calc(var(--ph, 90px) * 1.4); height: calc(var(--ew) * .9); background: #c9b28a; border-radius: 5px;
+  box-shadow: 0 2px 3px rgba(0,0,0,.35);
+}
+.room-person.has-walk[data-mode="sleep"]:not([data-bed="1"]):not(.walking) .bedroll::before {
+  content: ""; position: absolute; left: 4%; top: 12%; width: 26%; height: 76%; background: #f3ead8; border-radius: 40%;
+}
+.room-person.has-walk[data-mode="sleep"]:not([data-bed="1"]):not(.walking) .cover {
+  width: calc(var(--ph, 90px) * 1.05); height: calc(var(--ew) * .78); top: calc(var(--ph, 90px) - var(--ew) * .39);
+  border-radius: 6px 4px 4px 10px; box-shadow: -2px 1px 2px rgba(0,0,0,.3);
+  background: repeating-linear-gradient(45deg, #b8574a 0 6px, #c96a5c 6px 12px);
+}
+.room-person.has-walk[data-mode="sleep"]:not(.walking) .label { opacity: 0; transition: opacity .2s; }   /* on hover only */
+.room-person.has-walk[data-mode="sleep"]:not(.walking):hover .label { opacity: .9; }
+.room-person.has-walk[data-mode="sleep"]:not(.walking) .prop { left: 30%; top: 55%; }
+@keyframes lift { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.98); } }
+@keyframes sway-dance { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes note-rise { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-140%); opacity: 0; } }
+body.time-paused .room-person .prop, body.time-paused .room-person .held, body.time-paused .room-person .held * { animation-play-state: paused !important; }
+
+/* ---- god mode: the same box, "⚡ God" picked (changes your own world only) ---- */
+.chat-mode { flex: none; width: auto; font-weight: 600; }
+.chat-bar.god { background: rgba(54,28,92,.95); box-shadow: 0 2px 16px rgba(60,0,120,.45); }
+.chat-bar.god .chat-input { background: #f6f0ff; }
+.chat-bar.god .chat-send { background: #ffe27a; color: #3a1d66; border-color: #ffe27a; font-weight: 700; }
+.log-god_command .log-tag, .log-god_command .log-text { color: #d4b8ff; }
+.log-god .log-tag, .log-god .log-text { color: #ffe27a; }
+
+/* collapsed buildings: a grey, broken-down picture */
+.location.ruined img {
+  filter: grayscale(1) brightness(.6) contrast(1.15) !important;
+  clip-path: polygon(0 38%, 12% 30%, 22% 44%, 35% 33%, 47% 47%, 60% 36%, 71% 48%, 84% 35%, 100% 45%, 100% 100%, 0 100%);
+}
+.location.ruined .label { background: rgba(60,60,60,.85); }
+
+/* roads grown in god mode (the others are painted into the pictures) */
+.added-roads { position: absolute; z-index: 2; pointer-events: none; overflow: visible; }
+.added-roads .creek-bank { stroke: #685434; }
+.added-roads .creek-shore { stroke: #968258; }
+.added-roads .creek-water { stroke: #4a86b2; }
+.added-roads .creek-deep { stroke: #6eaace; }
+.added-roads polyline { fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+.added-roads polyline[class^="bridge"] { stroke-linecap: butt; }
+.added-roads .bridge-rail { stroke: #5b3a20; }
+.added-roads .bridge-deck { stroke: #a8743f; }
+.added-roads .bridge-plank { stroke: #8a5a2e; stroke-dasharray: 2 8; }
+.added-roads .road-edge.dirt { stroke: #8a6a3e; }
+.added-roads .road-fill.dirt { stroke: #d2b07a; }
+.added-roads .road-rut { stroke: rgba(120,90,50,.35); stroke-dasharray: 10 14; stroke-linecap: round; }
+/* the path to a new front door */
+.added-roads .lane-shade { stroke: rgba(38,48,8,.16); }
+.added-roads .lane-edge { stroke: #6e5236; }
+.added-roads .lane-kerb { stroke: #a58a62; stroke-dasharray: 8 1; }
+.added-roads .lane-fill { stroke: url(#pave-cobble); }
+.added-roads .mouth { stroke: none; }
+.added-roads .lane-edge.mouth { fill: #6e5236; }
+.added-roads .lane-fill.mouth, .added-roads circle.lane-fill { fill: url(#pave-cobble); }
+.added-roads .lane-tuft { fill: none; stroke: #55701f; stroke-width: 1.8; stroke-linecap: round; }
+/* cobble: the same paving as the town's own roads; stone: grey slabs */
+.added-roads .road-edge.cobble { stroke: #6d4c2c; }
+.added-roads .road-fill.cobble { stroke: url(#pave-cobble); }
+.added-roads .road-edge.stone { stroke: #57534c; }
+.added-roads .road-fill.stone { stroke: url(#pave-stone); }
+.added-roads circle { stroke: none; }
+.added-roads circle.road-edge.cobble { fill: #6d4c2c; } .added-roads circle.road-fill.cobble { fill: url(#pave-cobble); }
+.added-roads circle.road-edge.stone { fill: #57534c; } .added-roads circle.road-fill.stone { fill: url(#pave-stone); }
+.added-roads circle.road-edge.dirt { fill: #8a6a3e; } .added-roads circle.road-fill.dirt { fill: #d2b07a; }
+.added-roads circle.road-edge.gravel { fill: #9a8a6a; } .added-roads circle.road-fill.gravel { fill: #d9cba8; }
+/* gravel: pale with dark specks */
+.added-roads .road-edge.gravel { stroke: #9a8a6a; }
+.added-roads .road-fill.gravel { stroke: #d9cba8; }
+.added-roads .road-grain.gravel { stroke-linecap: round; stroke: rgba(95,85,70,.45); stroke-dasharray: 1 7; }
+
+/* graves of people who died in god mode */
+.grave { position: absolute; width: 24px; height: 30px; text-align: center; pointer-events: auto; }
+.grave .stone { font-size: 22px; line-height: 30px; filter: drop-shadow(0 2px 1px rgba(0,0,0,.4)); }
+.grave .label { position: absolute; left: 50%; top: 30px; transform: translateX(-50%); white-space: nowrap; font-size: 11px;
+  background: rgba(40,40,40,.75); color: #fff; padding: 0 5px; border-radius: 6px; }
+
+/* ---- cut-out puppets (scripts/make_rigs.py): what people do with their hands in a room.
+   Every character is cut into the same parts with the same joints, so one set of motions works
+   for everyone. Joint turns are variables in the sense of the arm on the LEFT of the picture
+   (+ = the arm goes out / up, - = in front of the body); the right arm mirrors them. */
+@property --lu { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --ll { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --lh { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --ru { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --rl { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --rh { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --hd { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --breath { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+.puppet { display: none; position: absolute; top: 0; height: 100%; width: 150%; left: var(--px, -25%); pointer-events: none; }
+.puppet .pp { position: absolute; inset: 0; background-image: var(--strip); background-size: 1000% 100%;
+  background-repeat: no-repeat; image-rendering: auto; }
+.puppet .ub { position: absolute; inset: 0; transform: translateY(calc(var(--sit-drop, 0%) * var(--sitting, 0) + var(--breath))); }
+.puppet .a-hd { transform: rotate(var(--hd)); }
+.puppet .a-lu { transform: rotate(calc(var(--rest-l) + var(--lu))); }
+.puppet .a-ll { transform: rotate(var(--ll)); }
+.puppet .a-lh { transform: rotate(var(--lh)); }
+.puppet .a-ru { transform: rotate(calc(var(--rest-r) - var(--ru))); }
+.puppet .a-rl { transform: rotate(calc(-1 * var(--rl))); }
+.puppet .a-rh { transform: rotate(calc(-1 * var(--rh))); }
+/* what a hand holds stays upright however the arm turns */
+.puppet .grip { position: absolute; width: 0; height: 0; }
+.puppet .grip > * { position: absolute; left: 0; top: 0; translate: -50% -50%; line-height: 1; font-size: calc(var(--ph, 90px) * .15); }
+.puppet .gl > * { rotate: calc(-1 * (var(--rest-l) + var(--lu) + var(--ll) + var(--lh))); }
+.puppet .gr > * { rotate: calc(-1 * (var(--rest-r) - var(--ru) - var(--rl) - var(--rh))); }
+.puppet .dumbbell { width: calc(var(--ph, 90px) * .13); height: calc(var(--ph, 90px) * .045); border-radius: 2px;
+  background: linear-gradient(90deg, #3c3f46 0 26%, #9aa0a8 26% 74%, #3c3f46 74%); box-shadow: 0 0 0 1px rgba(0,0,0,.5); }
+
+/* the puppet takes over from the walk frame while someone does something facing you */
+.room-person.has-puppet:not([data-act=""]):not(.walking):not(.turned) .puppet { display: block; }
+.room-person.has-puppet:not([data-act=""]):not(.walking):not(.turned) .frames,
+.room-person.has-puppet:not([data-act=""]):not(.walking):not(.turned) .held { visibility: hidden; }
+.room-person.has-puppet:not([data-act=""]):not(.walking):not(.turned) .rig { animation: none !important; transform: none !important; }
+.room-person.has-puppet:not([data-act=""]):not(.walking):not(.turned) .sprite { clip-path: none; }
+.room-person[data-act] .puppet { animation: pp-breathe calc(3s / var(--tempo, 1)) ease-in-out infinite; }
+@keyframes pp-breathe { 50% { --breath: -.6%; } }
+
+/* eating: the food comes up to the mouth for a bite, the head dips to meet it */
+.room-person[data-act="eat"] .puppet { animation: pp-eat calc(3.2s / var(--tempo, 1)) ease-in-out infinite; --lu: -4deg; }
+@keyframes pp-eat {
+  0%, 35%, 100% { --ru: -38deg; --rl: -100deg; --rh: -15deg; --hd: 0deg; --breath: 0%; }
+  55%, 72% { --ru: -72deg; --rl: -98deg; --rh: -35deg; --hd: 3deg; --breath: -.4%; }
+  62% { --ru: -74deg; --rl: -101deg; --rh: -38deg; --hd: 4deg; }
+}
+/* reading: the book in both hands, a page turned now and then */
+.room-person[data-act="read"] .puppet { animation: pp-read calc(5s / var(--tempo, 1)) ease-in-out infinite; }
+@keyframes pp-read {
+  0%, 70%, 100% { --lu: -22deg; --ll: -95deg; --ru: -22deg; --rl: -95deg; --rh: 0deg; --hd: 3deg; }
+  78% { --ru: -26deg; --rl: -112deg; --rh: -25deg; --hd: 2deg; }
+  86% { --ru: -20deg; --rl: -88deg; --rh: 10deg; }
+}
+/* writing: the pad in one hand, the pencil moving in the other */
+.room-person[data-act="write"] .puppet { animation: pp-write calc(1.2s / var(--tempo, 1)) ease-in-out infinite; --lu: -15deg; --ll: -100deg; --hd: 4deg; }
+@keyframes pp-write {
+  0%, 100% { --ru: -30deg; --rl: -78deg; --rh: -10deg; }
+  25% { --ru: -33deg; --rl: -72deg; --rh: 8deg; }
+  50% { --ru: -29deg; --rl: -80deg; --rh: -4deg; }
+  75% { --ru: -34deg; --rl: -70deg; --rh: 12deg; }
+}
+/* lifting: dumbbell curls */
+.room-person[data-act="lift"] .puppet { animation: pp-lift calc(1.6s / var(--tempo, 1)) ease-in-out infinite; --lu: 6deg; --ru: 6deg; }
+@keyframes pp-lift {
+  0%, 100% { --ll: -5deg; --rl: -5deg; --breath: 0%; }
+  50% { --ll: -145deg; --rl: -145deg; --breath: -.8%; }
+}
+/* ---- the gym (village.js ROOM_SPOTS.gym.stations): something else at every piece of equipment */
+@property --sq { syntax: "<number>"; inherits: true; initial-value: 0; }      /* how deep in a squat */
+@property --bar { syntax: "<percentage>"; inherits: true; initial-value: 48.5%; }   /* how high the barbell is */
+@property --bend { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --star { syntax: "<number>"; inherits: true; initial-value: 1; }    /* legs apart */
+.puppet .barbell { display: none; position: absolute; left: 50%; top: var(--bar); translate: -50% -50%;
+  width: calc(var(--ph, 90px) * .86); height: calc(var(--ph, 90px) * .19); --w: calc(var(--ph, 90px) * .035);
+  background:
+    linear-gradient(90deg, #2c2e34 0 60%, #50545c 60%) 4% 50% / var(--w) 68% no-repeat, linear-gradient(90deg, #2c2e34 0 60%, #50545c 60%) 10% 50% / var(--w) 100% no-repeat,
+    linear-gradient(90deg, #50545c 0 40%, #2c2e34 40%) 90% 50% / var(--w) 100% no-repeat, linear-gradient(90deg, #50545c 0 40%, #2c2e34 40%) 96% 50% / var(--w) 68% no-repeat,
+    linear-gradient(#d6dae0, #7d838c) 50% 50% / 100% 14% no-repeat; }
+.room-person:is([data-act="squat"], [data-act="press"]):not(.walking) .barbell { display: block; }
+.puppet .glove { width: calc(var(--ph, 90px) * .115); height: calc(var(--ph, 90px) * .11); border-radius: 48% 48% 42% 42%;
+  background: radial-gradient(circle at 35% 30%, #f0705c, #c4281f 60%, #8f1a16); box-shadow: 0 0 0 1px #4a0d0c; }
+.puppet .sideface { display: none; position: absolute; top: 0; height: 100%; background: 0 0 / 100% 100% no-repeat; image-rendering: pixelated; }
+.room-person[data-act="squat"] .puppet { animation: pp-squat calc(2.6s / var(--tempo, 1)) ease-in-out infinite; --lu: 35deg; --ll: 130deg; --ru: 35deg; --rl: 130deg; }
+.room-person[data-act="squat"] .puppet .ub { transform: translateY(calc(var(--sit-drop, 0%) * var(--sq) * 1.1)); }
+.room-person[data-act="squat"] .puppet .p-legs_upper { transform: scale(calc(1 + .12 * var(--sq)), calc(1 - .77 * var(--sq))); transform-origin: var(--knee); }
+@keyframes pp-squat { 0%, 12%, 100% { --sq: 0; } 48%, 58% { --sq: 1; } }
+.room-person[data-act="press"] .puppet { animation: pp-press calc(2.4s / var(--tempo, 1)) ease-in-out infinite; }
+@keyframes pp-press {
+  0%, 15%, 100% { --lu: 35deg; --ll: 130deg; --ru: 35deg; --rl: 130deg; --bar: 48.5%; }
+  50%, 65% { --lu: 150deg; --ll: 10deg; --ru: 150deg; --rl: 10deg; --bar: 31.5%; }
+}
+/* one arm, then the other */
+.room-person[data-act="curl"] .puppet { animation: pp-curl calc(2.8s / var(--tempo, 1)) ease-in-out infinite; --lu: 14deg; --ru: 14deg; }
+@keyframes pp-curl { 0%, 50%, 100% { --ll: 4deg; --rl: 4deg; } 25% { --ll: 138deg; --rl: 4deg; } 75% { --ll: 4deg; --rl: 138deg; } }
+.room-person[data-act="raise"] .puppet { animation: pp-raise calc(2.4s / var(--tempo, 1)) ease-in-out infinite; }
+@keyframes pp-raise { 0%, 10%, 100% { --lu: 6deg; --ru: 6deg; } 50%, 60% { --lu: 88deg; --ru: 88deg; } }
+/* arms up, leaning to one side and the other */
+.room-person[data-act="stretch"] .puppet { animation: pp-stretch calc(5s / var(--tempo, 1)) ease-in-out infinite; --ll: 12deg; --rl: 12deg; }
+.room-person[data-act="stretch"] .puppet .ub { rotate: var(--bend); transform-origin: 50% 75%; }
+@keyframes pp-stretch {
+  0%, 100% { --lu: 150deg; --ru: 150deg; --bend: 0deg; }
+  20%, 35% { --lu: 20deg; --ru: 158deg; --bend: -11deg; }
+  50% { --lu: 150deg; --ru: 150deg; --bend: 0deg; }
+  70%, 85% { --lu: 158deg; --ru: 20deg; --bend: 11deg; }
+}
+.room-person[data-act="jacks"] .puppet { animation: pp-jacks calc(1s / var(--tempo, 1)) ease-in-out infinite; --ll: 8deg; --rl: 8deg; }
+.room-person[data-act="jacks"] .puppet :is(.p-legs_upper, .p-legs_lower) { transform: scaleX(var(--star)); }
+@keyframes pp-jacks {
+  0%, 100% { --lu: 8deg; --ru: 8deg; --star: 1; translate: 0 0; }
+  25%, 75% { translate: 0 -5%; }
+  50% { --lu: 145deg; --ru: 145deg; --star: 1.35; translate: 0 0; }
+}
+/* boxing: the head turned to the bag, a jab, a jab, then the other fist across */
+.room-person[data-act="box"] .puppet { animation: pp-box calc(2.4s / var(--tempo, 1)) ease-out infinite; }
+.room-person[data-act="box"] .puppet .p-head { background-image: none !important; }
+.room-person[data-act="box"] .puppet .sideface { display: block; }
+@keyframes pp-box {
+  0%, 18%, 38%, 58%, 100% { --lu: 28deg; --ll: 118deg; --ru: -14deg; --rl: -128deg; translate: 0 0; }
+  8%, 28% { --lu: 86deg; --ll: 2deg; --ru: -14deg; --rl: -128deg; translate: -3% 0; }
+  48% { --lu: 28deg; --ll: 118deg; --ru: -84deg; --rl: -6deg; translate: -9% 0; }
+  78% { --lu: 32deg; --ll: 112deg; --ru: -10deg; --rl: -132deg; translate: 1% -1%; }
+}
+/* running on the treadmill */
+.room-person[data-work="run"]:not(.walking) .rig { animation: gym-run calc(.25s / var(--tempo, 1)) ease-in-out infinite alternate !important; }
+@keyframes gym-run { from { transform: translateY(0); } to { transform: translateY(-3%); } }
+.gym-move { position: absolute; inset: 0; pointer-events: none; z-index: 1; filter: brightness(var(--room-light, 1)); }
+.gym-belt { background: repeating-linear-gradient(#4b4243 0 1.6%, #3a3234 1.6% 3.2%); background-size: 100% 3.2%; animation: gym-belt calc(.28s / var(--tempo, 1)) linear infinite; }
+@keyframes gym-belt { to { background-position: 0 calc(var(--sh, 600px) * .032); } }
+/* the bag: cut out of the room picture so it can swing; the floor beside it covers where it hung */
+.gym-bag i, .gym-bag b { position: absolute; inset: 0; background: var(--room) 0 0 / 100% 100%; }
+.gym-bag i { translate: -5.25% 0; clip-path: polygon(21.4% 43.5%, 26.8% 43.5%, 26.8% 61.4%, 21.4% 61.4%); }
+.gym-bag b { clip-path: polygon(18.6% 43%, 19.4% 43%, 20.9% 47.5%, 21.4% 48.5%, 21.4% 60%, 20.6% 61.3%, 17.2% 61.3%, 16.5% 60%, 16.5% 48.5%, 17% 47.5%);
+  transform-origin: 19% 43%; animation: gym-bag calc(2.4s / var(--tempo, 1)) ease-out infinite; }
+@keyframes gym-bag { 0%, 6%, 18%, 26%, 38%, 46%, 100% { rotate: 0deg; } 10%, 30% { rotate: 3deg; } 14%, 34% { rotate: -1deg; } 51% { rotate: 6deg; } 60% { rotate: -3deg; } 70% { rotate: 1.6deg; } 80% { rotate: -.7deg; } }
+body.time-paused .gym-move, body.time-paused .gym-move b { animation-play-state: paused !important; }
+/* ---- festival motions (village.js FEST_PLAN). --lag: nobody moves in step with their neighbour. Those
+   seen from the side (data-side-on) look to the left; data-mirror="1" turns them to the right. */
+.room-person[data-mirror="1"]:not(.walking) .puppet { scale: -1 1; }
+.room-person:is([data-side-on], [data-act="kneel"], [data-act="mourn"]):not(.walking):not([data-gest]) .puppet .p-head { background-image: none !important; }
+.room-person:is([data-side-on], [data-act="kneel"], [data-act="mourn"]):not(.walking):not([data-gest]) .puppet .sideface { display: block; }
+.room-person[data-act="hawk"] .puppet { animation: pp-hawk calc(3.2s / var(--tempo, 1)) ease-in-out var(--lag, 0s) infinite; }
+@keyframes pp-hawk {
+  0%, 100% { --ru: 28deg; --rl: 105deg; --lu: 20deg; --ll: 20deg; --hd: 0deg; }
+  25% { --ru: 120deg; --rl: 30deg; --lu: 40deg; --ll: 95deg; --hd: -4deg; }
+  40% { --ru: 128deg; --rl: 20deg; --lu: 40deg; --ll: 60deg; --hd: -4deg; }
+  55% { --ru: 120deg; --rl: 30deg; --lu: 40deg; --ll: 100deg; --hd: 4deg; }
+  75% { --ru: 28deg; --rl: 105deg; --lu: 75deg; --ll: 20deg; --hd: 4deg; }
+}
+.room-person[data-act="haggle"] .puppet { animation: pp-haggle calc(3.6s / var(--tempo, 1)) ease-in-out var(--lag, 0s) infinite; --ru: 6deg; --rl: -35deg; }
+@keyframes pp-haggle {
+  0%, 100% { --lu: 12deg; --ll: 10deg; --hd: 0deg; }
+  20%, 30% { --lu: 74deg; --ll: 4deg; --hd: -3deg; } 25% { --lu: 66deg; --ll: 18deg; }
+  50% { --lu: 34deg; --ll: 112deg; --hd: 5deg; } 62% { --hd: -4deg; } 74% { --lu: 34deg; --ll: 112deg; --hd: 5deg; }
+}
+.room-person[data-act="clap"] .puppet { animation: pp-clap calc(.52s / var(--tempo, 1)) ease-in-out var(--lag, 0s) infinite; }
+@keyframes pp-clap { 0%, 100% { --lu: 14deg; --ll: -92deg; --ru: 14deg; --rl: -92deg; --breath: 0%; } 50% { --lu: -16deg; --ll: -84deg; --ru: -16deg; --rl: -84deg; --breath: -1%; } }
+.room-person[data-act="cheer"] .puppet { animation: pp-cheer calc(1.3s / var(--tempo, 1)) ease-in-out var(--lag, 0s) infinite; }
+@keyframes pp-cheer { 0%, 100% { --lu: 40deg; --ll: 100deg; --ru: 40deg; --rl: 100deg; translate: 0 0; } 30% { --lu: 150deg; --ll: 12deg; --ru: 150deg; --rl: 12deg; translate: 0 -9%; } 60% { --lu: 146deg; --ll: 20deg; --ru: 138deg; --rl: 20deg; translate: 0 0; } }
+.room-person:is([data-act="twist"], [data-act="jig"], [data-act="stretch"]) .puppet .ub { rotate: var(--bend); transform-origin: 50% 75%; }
+.room-person[data-act="twist"] .puppet { animation: pp-twist calc(1.1s / var(--tempo, 1)) ease-in-out var(--lag, 0s) infinite; }
+@keyframes pp-twist {
+  0%, 100% { --lu: 95deg; --ll: 80deg; --ru: 20deg; --rl: -60deg; --bend: -7deg; --hd: 5deg; translate: -3% 0; }
+  25%, 75% { translate: 0 -4%; }
+  50% { --lu: 20deg; --ll: -60deg; --ru: 95deg; --rl: 80deg; --bend: 7deg; --hd: -5deg; translate: 3% 0; }
+}
+/* a jig: hopping, arms up, turning round every few beats */
+.room-person[data-act="jig"] .puppet { animation: pp-jig calc(.64s / var(--tempo, 1)) ease-in-out var(--lag, 0s) infinite, pp-turn calc(5.12s / var(--tempo, 1)) step-end var(--lag, 0s) infinite; }
+.room-person[data-act="jig"] .puppet .p-legs_lower { transform: scaleX(var(--star)); }
+@keyframes pp-jig {
+  0%, 100% { --lu: 135deg; --ll: 20deg; --ru: 60deg; --rl: -70deg; --bend: -5deg; --star: 1; translate: 0 0; }
+  25%, 75% { --star: 1.25; translate: 0 -8%; }
+  50% { --lu: 120deg; --ll: 40deg; --ru: 72deg; --rl: -80deg; --bend: 5deg; --star: 1; translate: 0 0; }
+}
+@keyframes pp-turn { 0% { scale: 1 1; } 50% { scale: -1 1; } }
+.room-person[data-act="guitar"] .puppet { animation: pp-guitar calc(.5s / var(--tempo, 1)) ease-in-out var(--lag, 0s) infinite alternate; --ru: 48deg; --rl: -98deg; }
+@keyframes pp-guitar { from { --lu: 16deg; --ll: -62deg; --hd: -4deg; --bend: -2deg; } to { --lu: 10deg; --ll: -86deg; --hd: 5deg; --bend: 2deg; } }
+.room-person[data-act="guitar"] .puppet.held-c .grip.gc > * { font-size: calc(var(--ph, 90px) * .42); rotate: 8deg; top: calc(var(--ph, 90px) * .06); }
+.room-person[data-act="fiddle"] .puppet { animation: pp-fiddle calc(.9s / var(--tempo, 1)) ease-in-out var(--lag, 0s) infinite alternate; --lu: 30deg; --ll: 112deg; --hd: -9deg; }
+@keyframes pp-fiddle { from { --ru: 34deg; --rl: -118deg; --bend: -2deg; } to { --ru: 58deg; --rl: -84deg; --bend: 2deg; } }
+.room-person[data-act="fiddle"] .puppet .gl > * { font-size: calc(var(--ph, 90px) * .26); }
+.room-person[data-act="sing"] .puppet { animation: pp-sing calc(3.4s / var(--tempo, 1)) ease-in-out var(--lag, 0s) infinite; --ru: -58deg; --rl: -92deg; --rh: -20deg; }
+@keyframes pp-sing { 0%, 100% { --lu: 20deg; --ll: 20deg; --hd: -3deg; } 30%, 50% { --lu: 96deg; --ll: 24deg; --hd: 6deg; --breath: -1.4%; } 75% { --lu: 50deg; --ll: -60deg; --hd: -6deg; } }
+.room-person[data-act="juggle"] .puppet { animation: pp-juggle calc(.66s / var(--tempo, 1)) ease-in-out infinite; --lu: 26deg; --ru: 26deg; --hd: 0deg; }
+@keyframes pp-juggle { 0%, 100% { --ll: 88deg; --rl: 112deg; } 50% { --ll: 112deg; --rl: 88deg; } }
+.puppet .balls { width: 0; height: 0; }
+.puppet .balls i { position: absolute; left: calc(var(--ph, 90px) * -.035); top: calc(var(--ph, 90px) * -.035); width: calc(var(--ph, 90px) * .07); height: calc(var(--ph, 90px) * .07); border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffb0a0, #d63a2a); box-shadow: 0 0 0 1px rgba(60, 10, 10, .6); animation: ball calc(1.98s / var(--tempo, 1)) linear infinite; }
+.puppet .balls i:nth-child(2) { background: radial-gradient(circle at 35% 30%, #ffeaa0, #e0a020); animation-delay: calc(-.66s / var(--tempo, 1)); }
+.puppet .balls i:nth-child(3) { background: radial-gradient(circle at 35% 30%, #b0e0ff, #2a78c8); animation-delay: calc(-1.32s / var(--tempo, 1)); }
+@keyframes ball {
+  0% { transform: translate(calc(var(--ph) * -.24), 0); } 12% { transform: translate(calc(var(--ph) * -.2), calc(var(--ph) * -.36)); } 25% { transform: translate(0, calc(var(--ph) * -.66)); }
+  38% { transform: translate(calc(var(--ph) * .2), calc(var(--ph) * -.36)); } 50% { transform: translate(calc(var(--ph) * .24), 0); } 62% { transform: translate(calc(var(--ph) * .2), calc(var(--ph) * -.3)); }
+  75% { transform: translate(0, calc(var(--ph) * -.56)); } 88% { transform: translate(calc(var(--ph) * -.2), calc(var(--ph) * -.3)); } 100% { transform: translate(calc(var(--ph) * -.24), 0); }
+}
+.room-person[data-act="toss"] .puppet, .puppet .coin { animation-duration: calc(4.4s / var(--tempo, 1)); animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-delay: var(--lag, 0s); }
+.room-person[data-act="toss"] .puppet { animation-name: pp-toss; --ru: -14deg; --rl: -70deg; }
+@keyframes pp-toss { 0%, 100% { --lu: 8deg; --ll: -20deg; --hd: 6deg; } 25% { --lu: -30deg; --ll: -90deg; --hd: 8deg; } 34% { --lu: 92deg; --ll: 10deg; --hd: -6deg; } 55% { --lu: 20deg; --ll: 0deg; --hd: -8deg; } 70%, 85% { --lu: -30deg; --ll: -96deg; --hd: 6deg; } }
+.puppet .coin, .puppet .floatlamp { display: block; line-height: 1; }
+.puppet .coin { font-size: calc(var(--ph, 90px) * .1) !important; animation-name: coin; opacity: 0; }
+@keyframes coin { 0%, 31% { opacity: 0; transform: translate(-200%, -100%); } 33% { opacity: 1; transform: translate(-300%, -200%); } 44% { opacity: 1; transform: translate(-620%, -520%) rotate(360deg); } 56% { opacity: 1; transform: translate(-900%, -80%) rotate(720deg); } 57%, 100% { opacity: 0; transform: translate(-900%, -80%); } }
+.room-person[data-act="snack"] .puppet { animation: pp-eat calc(3.2s / var(--tempo, 1)) ease-in-out var(--lag, 0s) infinite; --lu: -4deg; }
+.room-person[data-act="pie"] .puppet { animation: pp-pie calc(.7s / var(--tempo, 1)) ease-in-out var(--lag, 0s) infinite; }
+@keyframes pp-pie { 0%, 100% { --lu: -4deg; --ll: -92deg; --ru: -4deg; --rl: -92deg; --hd: 0deg; --nod: 0%; --pie: 0; } 50% { --lu: -8deg; --ll: -128deg; --ru: -8deg; --rl: -128deg; --hd: 3deg; --nod: 3%; --pie: 1; } }
+@property --pie { syntax: "<number>"; inherits: true; initial-value: 0; }
+.room-person[data-act="pie"] .puppet .gc > * { translate: -50% calc(-50% - var(--pie) * var(--ph, 90px) * .12) !important; }
+/* marshmallows over the fire, turned now and then */
+.room-person[data-act="roast"] .puppet { animation: pp-roast calc(3.8s / var(--tempo, 1)) ease-in-out var(--lag, 0s) infinite; --ru: -10deg; --rl: -60deg; }
+@keyframes pp-roast { 0%, 100% { --lu: 58deg; --ll: 6deg; --hd: 3deg; } 30% { --lu: 64deg; --ll: 0deg; } 55%, 70% { --lu: 66deg; --ll: 26deg; --hd: 6deg; } }
+.puppet .grip .skewer { width: calc(var(--ph, 90px) * .334); height: calc(var(--ph, 90px) * .334); translate: -56% -48%; overflow: visible; }
+.room-person[data-act="roast"]:not(.walking) .puppet .gl .fist { display: block; }
+.room-person[data-act="roast"]:not(.walking) .puppet .p-hand_l { background-image: none; }
+.room-person[data-act="wish"] .puppet { animation: pp-wish calc(4s / var(--tempo, 1)) ease-in-out var(--lag, 0s) infinite; --lu: -16deg; --ll: -112deg; --ru: -16deg; --rl: -112deg; }
+@keyframes pp-wish { 0%, 100% { --hd: -9deg; --nod: 2%; } 50% { --hd: -13deg; --nod: 3%; --breath: -.8%; } }
+/* a paper lantern let go: up over the head, then away into the sky, and another one */
+.room-person[data-act="release"] .puppet, .puppet .floatlamp { animation-duration: calc(9s / var(--tempo, 1)); animation-iteration-count: infinite; animation-delay: var(--lag, 0s); }
+.room-person[data-act="release"] .puppet { animation-name: pp-release; animation-timing-function: ease-in-out; }
+@keyframes pp-release { 0%, 24%, 96%, 100% { --lu: 2deg; --ll: -86deg; --ru: 2deg; --rl: -86deg; --hd: 3deg; } 38%, 60% { --lu: 146deg; --ll: 14deg; --ru: 146deg; --rl: 14deg; --hd: -3deg; } 78% { --lu: -10deg; --ll: -100deg; --ru: -10deg; --rl: -100deg; --hd: -4deg; } }
+.puppet .floatlamp { font-size: calc(var(--ph, 90px) * .24) !important; animation-name: floatlamp; animation-timing-function: ease-in-out; filter: drop-shadow(0 0 7px rgba(255, 150, 40, .95)); }
+@keyframes floatlamp { 0%, 24% { transform: none; opacity: 1; } 38%, 42% { transform: translateY(-290%); } 80% { transform: translate(60%, -950%) scale(.7); opacity: .9; } 88% { transform: translate(70%, -1100%) scale(.6); opacity: 0; } 89% { transform: none; opacity: 0; } 96%, 100% { transform: none; opacity: 1; } }
+/* tug of war: leaning back on the rope; both teams go to and fro with it (village.js drawRope) */
+.room-person[data-act="tug"] .puppet { animation: pp-tug calc(1.6s / var(--tempo, 1)) ease-in-out infinite; }
+.room-person[data-act="tug"] .puppet .ub { rotate: var(--bend); transform-origin: 50% 80%; }
+@keyframes pp-tug { 0%, 100% { --lu: 44deg; --ll: 14deg; --ru: -56deg; --rl: -26deg; --bend: 6deg; --hd: 0deg; --sq: .15; } 50% { --lu: 46deg; --ll: 14deg; --ru: -56deg; --rl: -26deg; --bend: 15deg; --hd: 5deg; --sq: .4; } }
+.room-person[data-act="tug"] .puppet .ub { transform: translateY(calc(var(--sit-drop, 0%) * var(--sq))); }
+.room-person[data-act="tug"] .puppet .p-legs_upper { transform: scaleY(calc(1 - .7 * var(--sq))); transform-origin: var(--knee); }
+.room-person[data-act="tug"]:not([data-idle="1"]):not(.walking) .sprite, .tug-rope { animation: tug-sway calc(6.4s / var(--tempo, 1)) ease-in-out infinite; }
+@keyframes tug-sway { 0%, 100% { translate: 0 0; } 18% { translate: 9px 0; } 30% { translate: 4px 0; } 48% { translate: -11px 0; } 62% { translate: -5px 0; } 80% { translate: 7px 0; } }
+.tug-rope { position: absolute; height: calc(var(--ph, 90px) * .045); pointer-events: none; border-radius: 3px; background: repeating-linear-gradient(60deg, #d8b27a 0 4px, #a87c44 4px 7px); box-shadow: 0 0 0 1px rgba(70, 40, 15, .7); }
+.tug-rope i { position: absolute; left: 50%; top: -40%; width: calc(var(--ph, 90px) * .07); height: 260%; background: #c8352a; border-radius: 1px 1px 40% 40%; box-shadow: 0 0 0 1px rgba(70, 10, 10, .6); }
+/* dancing in a ring: a hop on every step */
+.room-person.ringing .sprite { animation: ring-hop calc(.42s / var(--tempo, 1)) ease-in-out infinite alternate !important; }
+@keyframes ring-hop { from { translate: 0 0; rotate: -3deg; } to { translate: 0 -7%; rotate: 3deg; } }
+body.time-paused .room-person .puppet *, body.time-paused .tug-rope, body.time-paused .room-person .sprite { animation-play-state: paused !important; }
+/* ---- the funeral */
+.room-person[data-act="mourn"] .puppet { animation: pp-mourn calc(5s / var(--tempo, 1)) ease-in-out var(--lag, 0s) infinite; --lu: 6deg; --ll: -88deg; --ru: 0deg; --rl: -92deg; }
+@keyframes pp-mourn { 0%, 100% { --hd: -7deg; --nod: 1.4%; } 50% { --hd: -11deg; --nod: 2.4%; --breath: -.6%; } }
+.room-person[data-act="kneel"] .puppet { animation: pp-kneel calc(2.6s / var(--tempo, 1)) ease-in-out both; --ru: -8deg; --rl: -50deg; }
+.room-person[data-act="kneel"] .puppet .ub { transform: translateY(calc(var(--sit-drop, 0%) * var(--sq) * 1.1)); rotate: var(--bend); transform-origin: 50% 80%; }
+.room-person[data-act="kneel"] .puppet .p-legs_upper { transform: scale(calc(1 + .12 * var(--sq)), calc(1 - .77 * var(--sq))); transform-origin: var(--knee); }
+@keyframes pp-kneel { 0% { --sq: 0; --lu: 10deg; --ll: -80deg; --hd: 0deg; --bend: 0deg; } 40%, 72% { --sq: 1; --lu: 48deg; --ll: -6deg; --hd: -12deg; --bend: -9deg; } 100% { --sq: 0; --lu: 0deg; --ll: -80deg; --hd: -8deg; --bend: 0deg; } }
+.room-person:is([data-act="kneel"], [data-act="mourn"]):not(.walking):not([data-gest]) .puppet .sadface { display: none !important; }
+.npc.grieving:is([data-act="kneel"], [data-act="mourn"]) .puppet .sideface::after { content: ""; position: absolute; left: 34%; top: 39%; width: 3.2%; height: 3%; border-radius: 50% 50% 50% 50% / 70% 70% 40% 40%;
+  background: #8fd0ff; box-shadow: 0 0 0 .5px rgba(30, 80, 140, .7); animation: tear 3.4s ease-in var(--lag, 0s) infinite; }
+@keyframes tear { 0%, 30% { opacity: 0; translate: 0 0; } 40% { opacity: 1; } 85% { opacity: 1; translate: 0 190%; } 100% { opacity: 0; translate: 0 230%; } }
+/* the candle: in the hands of those you see from the side, a glow in front of those with their backs to you */
+.room-person.lit::before { content: "" !important; position: absolute !important; left: 50% !important; top: 62% !important; width: calc(var(--ph, 90px) * .62) !important; height: calc(var(--ph, 90px) * .62) !important; border: 0 !important; translate: -50% -50%; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 196, 92, .62), rgba(255, 160, 60, .22) 45%, transparent 70%); animation: candle 1.7s ease-in-out infinite alternate !important; }
+.room-person.lit[data-act="mourn"]:not(.walking) .puppet .gc::after { content: ""; position: absolute; left: calc(var(--ph, 90px) * -.02); top: calc(var(--ph, 90px) * -.05); width: calc(var(--ph, 90px) * .04); height: calc(var(--ph, 90px) * .13); border-radius: 2px 2px 1px 1px;
+  background: linear-gradient(#ffd35a 0 18%, #ff9a2e 18% 32%, #f6eeda 32%); box-shadow: 0 calc(var(--ph, 90px) * -.02) calc(var(--ph, 90px) * .08) rgba(255, 190, 80, .95); }
+@keyframes candle { from { opacity: .7; } to { opacity: 1; } }
+.room-stage::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity 5s; background: rgba(24, 20, 62, .5); }
+.room-stage.vigil::after { opacity: 1; }
+.room-stage.silence .room-person:not(.walking) .sprite { transform: translateY(1.5%); }
+.laid { position: absolute; transform: translate(-50%, -50%); font-size: calc(var(--ph, 90px) * .2); line-height: 1; pointer-events: none; animation: laid-in .6s ease-out; }
+.laid.lit { filter: drop-shadow(0 0 7px rgba(255, 180, 70, .95)); }
+@keyframes laid-in { from { opacity: 0; translate: 0 -10px; } }
+.goes-up { position: absolute; z-index: 1700; font-size: calc(var(--ph, 90px) * .3); pointer-events: none; animation: goes-up 9s ease-in both; }
+.goes-up.lamp { filter: drop-shadow(0 0 9px rgba(255, 160, 50, .95)); }
+.goes-up.dove { animation-duration: 6s; }
+@keyframes goes-up { 0% { opacity: 0; transform: none; } 10% { opacity: 1; } 80% { opacity: .95; } 100% { opacity: 0; transform: translate(var(--drift, 0), calc(var(--sh, 600px) * -.62)) scale(.6); } }
+.room-stage.vigil .headstone { z-index: 4 !important; }
+.room-rite { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 5; padding: 5px 14px; border-radius: 999px; background: rgba(28, 20, 40, .78); color: #fbeed2; font-size: 14px; white-space: nowrap; max-width: 94%; overflow: hidden; text-overflow: ellipsis;
+  pointer-events: none; animation: fade-in .8s ease-out; }
+/* hammering: up, then down hard */
+.room-person[data-act="hammer"] .puppet { animation: pp-hammer calc(.9s / var(--tempo, 1)) infinite; --lu: -18deg; --ll: -70deg; }
+@keyframes pp-hammer {
+  0% { --ru: 140deg; --rl: 35deg; animation-timing-function: ease-in; }
+  55% { --ru: -20deg; --rl: -30deg; animation-timing-function: ease-out; }
+  65% { --ru: -14deg; --rl: -25deg; }
+  100% { --ru: 140deg; --rl: 35deg; }
+}
+/* cutting hair: scissors working in front */
+.room-person[data-act="snip"] .puppet { animation: pp-snip calc(.6s / var(--tempo, 1)) ease-in-out infinite alternate; --lu: -20deg; --ll: -80deg; }
+@keyframes pp-snip { from { --ru: -32deg; --rl: -85deg; --rh: -12deg; } to { --ru: -28deg; --rl: -78deg; --rh: 14deg; } }
+/* holding something (a parcel, a cup, flowers) in both hands */
+.room-person[data-act="hold"] .puppet { animation: pp-hold calc(2.8s / var(--tempo, 1)) ease-in-out infinite; }
+@keyframes pp-hold {
+  0%, 100% { --lu: 2deg; --ll: -80deg; --ru: 2deg; --rl: -80deg; --hd: 2deg; }
+  50% { --lu: 5deg; --ll: -87deg; --ru: 5deg; --rl: -87deg; --hd: 0deg; --breath: -.5%; }
+}
+/* the hands cup it from both sides, so what it is can be seen */
+.puppet.held-c .grip.gc > * { font-size: calc(var(--ph, 90px) * .23); top: calc(var(--ph, 90px) * -.035); }
+/* music: swaying, arms swinging */
+.room-person[data-act="sway"] .puppet { animation: pp-sway calc(1.6s / var(--tempo, 1)) ease-in-out infinite alternate; }
+@keyframes pp-sway {
+  from { --lu: 25deg; --ll: -20deg; --ru: 8deg; --rl: -10deg; --hd: -4deg; }
+  to { --lu: 8deg; --ll: -10deg; --ru: 25deg; --rl: -20deg; --hd: 4deg; }
+}
+/* sitting facing you (on a bench, in a pew): thighs come towards you, hands on the knees */
+.room-person[data-act="sit"] .puppet { --sitting: 1; --lu: -8deg; --ll: -40deg; --ru: -8deg; --rl: -40deg; }
+.room-person[data-act="sit"] .puppet .p-legs_upper { transform: scaleY(.3); transform-origin: var(--knee); }
+.room-person[data-act="sit"] .puppet.held-c { --lu: 2deg; --ll: -82deg; --ru: 2deg; --rl: -82deg; }
+/* ---- the open-air facilities (facilities.js moves them: arms, seat, ball, line) */
+.fac-rope { position: absolute; width: 3px; translate: -50% 0; pointer-events: none; background: linear-gradient(90deg, #3a2a1e 0 1px, #b89668 1px 2px, #3a2a1e 2px); }
+.fac-seat { position: absolute; translate: -50% -50%; border-radius: 3px; pointer-events: none; background: linear-gradient(#a8683c 0 55%, #7a4526 55%); box-shadow: 0 0 0 1.5px #3a2012; }
+/* a hand closed round a rope or a rung, instead of the open one */
+.room-person:is([data-act="swing"], [data-act="climb"], [data-act="aim"], [data-act="pick"], [data-act="tyre"], [data-act="tug"]):not(.walking) .puppet :is(.p-hand_l, .p-hand_r) { background-image: none; }
+.puppet .fist { display: none; width: calc(var(--ph, 90px) * .075); height: calc(var(--ph, 90px) * .08); border-radius: 42%; background: var(--skin, #f0c090); box-shadow: 0 0 0 1px rgba(60, 25, 15, .9), inset 0 calc(var(--ph, 90px) * -.02) 0 rgba(120, 60, 30, .3); }
+.room-person:is([data-act="swing"], [data-act="climb"], [data-act="tyre"], [data-act="tug"]):not(.walking) .puppet .fist { display: block; }
+/* climbing: seen from behind (the walk sheet's back view without its arms), the puppet's arms reach up past the head */
+.puppet .backview { display: none; position: absolute; top: 0; height: 100%; background: var(--sheet) var(--step, 0%) 100% / 400% 400% no-repeat;
+  clip-path: polygon(0 0, 100% 0, 100% 46%, 74% 46%, 74% 53%, 67% 56%, 67% 66%, 70% 66%, 70% 100%, 30% 100%, 30% 66%, 33% 66%, 33% 56%, 26% 53%, 26% 46%, 0 46%); }
+.room-person:is([data-act="climb"], [data-act="aim"], [data-act="pick"]):not(.walking) .puppet .backview { display: block; }
+.room-person:is([data-act="climb"], [data-act="aim"], [data-act="pick"]):not(.walking) .puppet :is(.p-legs_lower, .p-legs_upper, .p-torso, .p-head) { visibility: hidden; }
+.fac-bit { position: absolute; pointer-events: none; background-image: var(--room); background-repeat: no-repeat; will-change: transform; }
+.room-person[data-act="swing"]:not(.walking) .sprite { scale: var(--sc, 1); }
+.room-person:is([data-act="sand"], [data-act="shoot"], [data-act="volley"]) .puppet .ub { transform: translateY(calc(var(--sit-drop, 0%) * var(--sq) * 1.1)); rotate: var(--bend); transform-origin: 50% 80%; }
+.room-person:is([data-act="sand"], [data-act="shoot"], [data-act="volley"]) .puppet .p-legs_upper { transform: scale(calc(1 + .12 * var(--sq)), calc(1 - .77 * var(--sq))); transform-origin: var(--knee); }
+.room-person[data-act="sand"]:not(.walking) .puppet .p-legs_lower { visibility: hidden; }
+.room-person[data-act="sand"]:not(.walking) .sprite { translate: 0 13%; }
+.room-person[data-act="sand"]:not(.walking) .label { bottom: calc(100% - 6px); }
+.fac-castle { position: absolute; transform-origin: 50% 100%; pointer-events: none; }
+.fac-castle svg { display: block; width: 100%; }
+.fac-castle path { fill: #e0b062; stroke: #6d4318; stroke-width: 1; }
+.fac-castle .d { fill: #8a5a24; stroke: none; }
+.fac-castle .f { fill: #d8392c; stroke-width: .7; opacity: 0; transition: opacity .6s; }
+.fac-castle.done .f { opacity: 1; }
+.fac-ball { position: absolute; width: var(--b, 14px); height: var(--b, 14px); translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: linear-gradient(90deg, transparent 46%, #6b2c0c 46% 54%, transparent 54%), linear-gradient(transparent 46%, #6b2c0c 46% 54%, transparent 54%), radial-gradient(circle at 35% 30%, #ffa45c, #d9641f 65%, #a8430f); box-shadow: 0 0 0 1px #4a1d07; }
+.fac-line, .fac-crumbs { position: absolute; inset: 0; pointer-events: none; }
+.fac-line svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fac-line path { fill: none; stroke: rgba(240, 240, 240, .85); stroke-width: .9; }
+.fac-line .rod { stroke: #a8763c; stroke-width: 2.2; stroke-linecap: round; }
+.fac-line .rod.o { stroke: #3a2412; stroke-width: 4.2; }
+.fac-line circle { fill: #e8452c; stroke: #fff; stroke-width: 1.4; }
+.fac-line b { position: absolute; translate: -50% 0; rotate: 90deg; line-height: 1; }
+.fac-crumbs i { position: absolute; width: 4px; height: 4px; border-radius: 1px; background: #f0d9a0; box-shadow: 0 0 0 1px rgba(90, 60, 20, .5); }
+.fac-chess { position: absolute; width: 1.45%; height: 1.45%; translate: -50% -50%; pointer-events: none; }
+.fac-chess i { position: absolute; width: 11%; height: 26%; translate: -50% -75%; border-radius: 50% 50% 20% 20%; background: #3b2a22; box-shadow: 0 0 0 1px #d9c8a6; transition: left .8s, top .8s; }
+.fac-chess i.w { background: #fff6e2; box-shadow: 0 0 0 1px #4b3a2c; }
+.fac-spot { position: absolute; z-index: 5; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 10px; }
+.fac-spot:hover { box-shadow: 0 0 0 2px rgba(255, 232, 160, .75), 0 0 16px rgba(255, 220, 130, .5); }
+.fac-spot:hover::after { content: attr(data-label); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); padding: 3px 10px; border-radius: 999px; background: #3b3024; color: #ffeccb; font-size: 13px; white-space: nowrap; z-index: 1900; }
+body.time-paused .room-person .puppet { animation-play-state: paused !important; }
+
+/* ---- temperament gait (app/temper.py, set per person in village.js): how high they bob on
+   every step and how far they lean while walking (shy ones stoop, dramatic ones walk tall) */
+.npc.has-walk.walking .sprite { rotate: var(--lean, 0deg); animation: gait-bob calc(.25s / var(--tempo)) ease-in-out infinite alternate; }
+@keyframes gait-bob { from { translate: 0 0; } to { translate: 0 calc(-1.6% * var(--bounce, 1)); } }
+
+/* ---- gestures: waves, nods, hugs... (the AI picks one for whoever answers; village.js gesture()).
+   The puppet takes over from the walk frame for a few seconds. Motions are written for the arm on
+   the LEFT of the picture; data-side="r" mirrors the puppet to reach towards someone on the right. */
+@property --nod { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+@property --hx { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+.puppet .a-hd { transform: translate(var(--hx), var(--nod)) rotate(var(--hd)); }
+.npc.has-puppet[data-gest]:not(.walking) .puppet { display: block; }
+.npc.has-puppet[data-gest]:not(.walking) .frames,
+.npc.has-puppet[data-gest]:not(.walking) .held { visibility: hidden; }
+.npc.has-puppet[data-gest]:not(.walking) .rig { animation: none !important; transform: none !important; }
+.npc.has-puppet[data-gest]:not(.walking) .sprite { clip-path: none; animation: none; }
+.npc.has-puppet[data-gest] .puppet {
+  --lu: 0deg; --ll: 0deg; --lh: 0deg; --ru: 0deg; --rl: 0deg; --rh: 0deg; --hd: 0deg; --breath: 0%; --sitting: 0;
+}
+.npc.has-puppet[data-gest] .puppet .grip { display: none; }
+.npc.has-puppet[data-gest][data-side="r"] .puppet { scale: -1 1; }
+/* no puppet yet (or no walk sheet): a little hop says something happened */
+.npc[data-gest]:not(.has-puppet):not(.walking) .rig { animation: gest-hop .5s ease-out 2 !important; }
+@keyframes gest-hop { 50% { transform: translateY(-6%); } }
+/* work you can see on the map: the farmer sowing (a hand into the seed bag at the hip, then a fling out) */
+.npc.has-puppet[data-anim="sow"]:not([data-gest]):not(.walking) .puppet { display: block;
+  --lu: -8deg; --ll: -55deg; --lh: 0deg; --rh: 0deg; --sitting: 0;
+  animation: pp-sow calc(1.8s / var(--tempo, 1)) ease-in-out infinite; }
+.npc.has-puppet[data-anim="sow"]:not([data-gest]):not(.walking) .puppet .grip { display: none; }
+.npc.has-puppet[data-anim="sow"]:not([data-gest]):not(.walking) .frames,
+.npc.has-puppet[data-anim="sow"]:not([data-gest]):not(.walking) .held { visibility: hidden; }
+.npc.has-puppet[data-anim="sow"]:not([data-gest]):not(.walking) .rig { animation: none !important; transform: none !important; }
+.npc.has-puppet[data-anim="sow"]:not([data-gest]):not(.walking) .sprite { clip-path: none; animation: none; }
+@keyframes pp-sow {
+  0%, 100% { --ru: -24deg; --rl: -82deg; --rh: -10deg; --hd: 5deg; --breath: 0%; }
+  30% { --ru: -20deg; --rl: -90deg; --rh: -18deg; --hd: 6deg; }
+  60% { --ru: 85deg; --rl: -12deg; --rh: 16deg; --hd: -2deg; --breath: -.6%; animation-timing-function: ease-in; }
+  75% { --ru: 76deg; --rl: -16deg; --rh: 8deg; }
+}
+/* the sign that pops up over their head */
+.npc .gest-fx { position: absolute; left: 50%; top: -6px; translate: -50% 0; font-size: 16px; line-height: 1; pointer-events: none; opacity: 0; z-index: 3; }
+.room-person .gest-fx { font-size: calc(var(--ph, 90px) * .2); top: -8%; }
+.npc[data-gest] .gest-fx.pop { animation: gest-pop 2.2s ease-out forwards; }
+@keyframes gest-pop { 0% { opacity: 0; translate: -50% 40%; scale: .4; } 15% { opacity: 1; translate: -50% 0; scale: 1.15; }
+  25% { scale: 1; } 80% { opacity: 1; translate: -50% -40%; } 100% { opacity: 0; translate: -50% -70%; } }
+/* side by side for a hug, a handshake, a high five */
+.npc[data-gest="hug"] .rig, .npc[data-gest="handshake"] .rig, .npc[data-gest="high_five"] .rig {
+  translate: calc(var(--toward, 0) * 14%) 0; transition: translate .4s ease-out; }
+.npc[data-gest="hug"] .rig { translate: calc(var(--toward, 0) * 24%) 0; }
+
+.npc.has-puppet[data-gest="wave"] .puppet { animation: g-wave .5s ease-in-out infinite alternate; --lu: 140deg; --hd: 4deg; }
+@keyframes g-wave { from { --ll: -25deg; --lh: -10deg; } to { --ll: 25deg; --lh: 10deg; } }
+.npc.has-puppet[data-gest="wave_small"] .puppet { animation: g-wave-small .4s ease-in-out infinite alternate; --lu: 30deg; --ll: -115deg; --hd: 6deg; --nod: 1.5%; }
+@keyframes g-wave-small { from { --lh: -22deg; } to { --lh: 22deg; } }
+.npc.has-puppet[data-gest="nod"] .puppet { animation: g-nod .45s ease-in-out 3; --lu: -6deg; --ru: -6deg; }
+@keyframes g-nod { 50% { --nod: 4%; --breath: .5%; } }
+.npc.has-puppet[data-gest="shake_head"] .puppet { animation: g-shake .3s ease-in-out 5 alternate; }
+@keyframes g-shake { from { --hx: -3%; --hd: -5deg; } to { --hx: 3%; --hd: 5deg; } }
+.npc.has-puppet[data-gest="bow"] .puppet { animation: g-bow 2.4s ease-in-out forwards; --lu: -12deg; --ll: -55deg; --ru: -12deg; --rl: -55deg; }
+@keyframes g-bow { 0%, 100% { --breath: 0%; --nod: 0%; } 30%, 70% { --breath: 4%; --nod: 5%; } }
+.npc.has-puppet[data-gest="laugh"] .puppet { animation: g-laugh .22s ease-in-out infinite alternate; --lu: -22deg; --ll: -75deg; --ru: -22deg; --rl: -75deg; }
+@keyframes g-laugh { from { --breath: 0%; --hd: -5deg; } to { --breath: -1.4%; --hd: 3deg; } }
+.npc.has-puppet[data-gest="shrug"] .puppet { animation: g-shrug 1.4s ease-in-out 2; }
+@keyframes g-shrug { 0%, 100% { --lu: 0deg; --ll: 0deg; --ru: 0deg; --rl: 0deg; --breath: 0%; --hd: 0deg; }
+  35%, 70% { --lu: 22deg; --ll: 70deg; --ru: 22deg; --rl: 70deg; --breath: -1.8%; --hd: 8deg; } }
+.npc.has-puppet[data-gest="think"] .puppet { animation: g-think 1.6s ease-in-out infinite alternate; --lu: -64deg; --ll: -102deg; --lh: -30deg; --ru: -30deg; --rl: -80deg; }
+@keyframes g-think { from { --hd: 4deg; } to { --hd: 8deg; --nod: 1%; } }
+.npc.has-puppet[data-gest="clap"] .puppet { animation: g-clap .26s ease-in-out infinite alternate; }
+@keyframes g-clap { from { --lu: -22deg; --ll: -95deg; --ru: -22deg; --rl: -95deg; } to { --lu: -36deg; --ll: -112deg; --ru: -36deg; --rl: -112deg; } }
+.npc.has-puppet[data-gest="cheer"] .puppet { animation: g-cheer .35s ease-in-out infinite alternate; }
+@keyframes g-cheer { from { --lu: 150deg; --ll: -12deg; --ru: 150deg; --rl: -12deg; --breath: 0%; }
+  to { --lu: 160deg; --ll: 12deg; --ru: 160deg; --rl: 12deg; --breath: -2.5%; } }
+.npc.has-puppet[data-gest="point"] .puppet { animation: g-point 1s ease-out forwards; --hd: -4deg; }
+@keyframes g-point { from { --lu: 0deg; } 30%, to { --lu: 88deg; --ll: 0deg; --lh: 4deg; } }
+.npc.has-puppet[data-gest="facepalm"] .puppet { animation: g-facepalm 2.4s ease-in-out forwards; }
+@keyframes g-facepalm { 0% { --lu: 0deg; --ll: 0deg; } 25%, 85% { --lu: -74deg; --ll: -118deg; --lh: -40deg; --hd: 8deg; --nod: 3%; } 100% { --lu: -40deg; --ll: -60deg; } }
+.npc.has-puppet[data-gest="cross_arms"] .puppet { animation: g-cross 2s ease-in-out infinite alternate; --lu: -34deg; --ll: -112deg; --ru: -30deg; --rl: -106deg; }
+@keyframes g-cross { from { --hd: -3deg; } to { --hd: -6deg; --breath: -.6%; } }
+.npc.has-puppet[data-gest="hands_on_hips"] .puppet { animation: g-hips 1.5s ease-in-out infinite alternate; --lu: 38deg; --ll: -108deg; --ru: 38deg; --rl: -108deg; }
+@keyframes g-hips { from { --hd: 0deg; } to { --hd: 5deg; --breath: -.8%; } }
+.npc.has-puppet[data-gest="surprised"] .puppet { animation: g-surprised 2.4s ease-out forwards; }
+@keyframes g-surprised { 0% { --lu: 0deg; --ru: 0deg; --breath: 0%; } 12% { --breath: -4%; --nod: -2%; }
+  20%, 85% { --lu: 72deg; --ll: 62deg; --ru: 72deg; --rl: 62deg; --breath: -1%; --nod: -1%; } 100% { --lu: 20deg; --ru: 20deg; } }
+.npc.has-puppet[data-gest="shy"] .puppet { animation: g-shy 1.2s ease-in-out infinite alternate; --lu: -18deg; --ll: -38deg; --ru: -18deg; --rl: -38deg; --nod: 2.5%; }
+@keyframes g-shy { from { --hd: 8deg; --hx: 0%; } to { --hd: 12deg; --hx: 1.5%; } }
+.npc.has-puppet[data-gest="cry"] .puppet { animation: g-cry .35s ease-in-out infinite alternate; --lu: -76deg; --ll: -118deg; --lh: -30deg; --ru: -76deg; --rl: -118deg; --rh: -30deg; --nod: 3%; }
+@keyframes g-cry { from { --breath: 0%; --hd: -2deg; } to { --breath: .8%; --hd: 2deg; } }
+.npc.has-puppet[data-gest="sigh"] .puppet { animation: g-sigh 2.4s ease-in-out forwards; }
+@keyframes g-sigh { 0% { --breath: 0%; } 35% { --breath: -1.6%; --hd: -2deg; } 70%, 100% { --breath: 1.4%; --hd: 7deg; --nod: 2%; --lu: -4deg; --ru: -4deg; } }
+.npc.has-puppet[data-gest="yawn"] .puppet { animation: g-yawn 2.8s ease-in-out forwards; }
+@keyframes g-yawn { 0%, 100% { --lu: 0deg; --ru: 0deg; } 30%, 70% { --lu: -70deg; --ll: -100deg; --lh: -35deg; --ru: 155deg; --rl: -20deg; --breath: -1.5%; --hd: -6deg; } }
+.npc.has-puppet[data-gest="scratch_head"] .puppet { animation: g-scratch .25s ease-in-out infinite alternate; --lu: 122deg; --ll: -132deg; --hd: -6deg; }
+@keyframes g-scratch { from { --lh: -18deg; } to { --lh: 14deg; } }
+.npc.has-puppet[data-gest="thumbs_up"] .puppet { animation: g-thumb 2s ease-out forwards; --hd: 5deg; }
+@keyframes g-thumb { from { --lu: 0deg; --ll: 0deg; } 25%, to { --lu: 22deg; --ll: -96deg; } 40% { --breath: -1%; } }
+.npc.has-puppet[data-gest="hand_on_heart"] .puppet { animation: g-heart 2.4s ease-in-out forwards; }
+@keyframes g-heart { from { --lu: 0deg; --ll: 0deg; } 30%, to { --lu: -24deg; --ll: -122deg; --lh: -10deg; --hd: 5deg; --nod: 1.5%; } }
+.npc.has-puppet[data-gest="dance"] .puppet { animation: g-dance .5s ease-in-out infinite alternate; }
+@keyframes g-dance { from { --lu: 125deg; --ll: -30deg; --ru: 30deg; --rl: -60deg; --hd: -7deg; --breath: 0%; }
+  to { --lu: 30deg; --ll: -60deg; --ru: 125deg; --rl: -30deg; --hd: 7deg; --breath: -2%; } }
+.npc.has-puppet[data-gest="stomp"] .puppet { animation: g-stomp .3s ease-in infinite alternate; --lu: 12deg; --ll: -15deg; --ru: 12deg; --rl: -15deg; }
+@keyframes g-stomp { from { --breath: -2.5%; --hx: -1%; } to { --breath: .5%; --hx: 1%; } }
+/* two people: the arm on the partner's side reaches over */
+.npc.has-puppet[data-gest="handshake"] .puppet { animation: g-shake-hands .32s ease-in-out .4s 5 alternate; --lu: 42deg; --ll: 28deg; --hd: 3deg; }
+@keyframes g-shake-hands { from { --lu: 36deg; } to { --lu: 50deg; } }
+.npc.has-puppet[data-gest="hug"] .puppet { animation: g-hug 3.2s ease-in-out forwards; }
+@keyframes g-hug { 0% { --lu: 0deg; --ll: 0deg; --ru: 0deg; } 20% { --lu: 95deg; --ll: 10deg; --ru: 40deg; --rl: -40deg; }
+  40%, 85% { --lu: 62deg; --ll: -70deg; --ru: 30deg; --rl: -85deg; --hd: 7deg; --breath: .6%; } 100% { --lu: 10deg; --ru: 0deg; } }
+.npc.has-puppet[data-gest="high_five"] .puppet { animation: g-high-five 1.8s ease-out forwards; }
+@keyframes g-high-five { 0% { --lu: 0deg; } 30% { --lu: 150deg; --ll: 0deg; --lh: 0deg; } 45% { --lu: 128deg; --lh: 15deg; --breath: -1.5%; } 100% { --lu: 120deg; --ll: 10deg; } }
+body.time-paused .npc[data-gest] .puppet { animation-play-state: running !important; }
+.temper-badge { background: #6c757d; color: #fff; margin-top: 2px; }
+.temper-badge.t-cheerful { background: #f0a020; } .temper-badge.t-shy { background: #d07aa8; }
+.temper-badge.t-grumpy { background: #8a5a44; } .temper-badge.t-calm { background: #4f8a8b; }
+.temper-badge.t-dramatic { background: #8e44ad; } .temper-badge.t-lazy { background: #7a9a5a; }
+
+/* ---- festivals: the chip by the clock, the venue dressed up, what people carry ---- */
+.time-fest { font-size: .8rem; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, .55); white-space: nowrap; }
+.time-fest.on { background: #ffd66b; font-weight: 600; animation: fest-pulse 2.4s ease-in-out infinite; }
+@keyframes fest-pulse { 50% { box-shadow: 0 0 0 4px rgba(255, 196, 0, .35); } }
+.location .fest-deco { position: absolute; left: -8%; right: -8%; top: calc(var(--fs, 20px) * -.7); display: flex;
+  justify-content: space-around; pointer-events: none; font-size: var(--fs, 20px); line-height: 1; z-index: 2; }
+.location .fest-deco::before { content: ""; position: absolute; left: 4%; right: 4%; top: calc(var(--fs, 20px) * .2); height: calc(var(--fs, 20px) * .5);
+  border-bottom: 2px solid rgba(120, 60, 20, .6); border-radius: 0 0 50% 50%; }
+.location .fest-deco i { font-style: normal; position: relative; animation: deco-sway 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -.37s); transform-origin: 50% 0; }
+@keyframes deco-sway { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg) translateY(2px); } }
+.location.fest-on[data-fest="lantern"] .fest-deco i { filter: drop-shadow(0 0 6px rgba(255, 140, 40, .95)) drop-shadow(0 0 14px rgba(255, 180, 60, .7)); }
+/* the venue glows warm while the festival is on (lanterns at night, bright stalls by day) */
+.location.fest-on::after { content: ""; position: absolute; inset: -18%; border-radius: 50%; pointer-events: none; z-index: -1;
+  background: radial-gradient(closest-side, rgba(255, 196, 90, .55), rgba(255, 160, 60, .18) 60%, transparent);
+  animation: fest-glow 3s ease-in-out infinite; }
+.location.fest-on[data-fest="market"]::after, .location.fest-on[data-fest="harvest"]::after {
+  background: radial-gradient(closest-side, rgba(255, 230, 150, .35), transparent); }
+.location.fest-on[data-fest="music"]::after { background: radial-gradient(closest-side, rgba(200, 140, 255, .45), rgba(120, 160, 255, .15) 60%, transparent); }
+@keyframes fest-glow { 50% { opacity: .65; transform: scale(1.04); } }
+.location.fest-on[data-fest="music"] .fest-deco i { animation-name: deco-bounce; animation-duration: .9s; }
+@keyframes deco-bounce { 50% { transform: translateY(-5px) scale(1.1); } }
+.location.fest-on > img { filter: saturate(1.25) brightness(1.05); }
+
+.npc .fest-hold { position: absolute; left: 60%; top: 44%; font-size: 18px; line-height: 1; pointer-events: none;
+  z-index: 3; animation: hold-bob 1.8s ease-in-out infinite; }
+.npc .fest-hold:empty { display: none; }
+@keyframes hold-bob { 50% { transform: translateY(-2px) rotate(4deg); } }
+.npc[data-anim="festival"] .fest-hold { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .35)); }
+.npc[data-anim="festival"] .fest-hold:is([data-glow]) { filter: drop-shadow(0 0 5px rgba(255, 150, 40, 1)) drop-shadow(0 0 12px rgba(255, 190, 80, .8)); }
+
+/* inside the venue: a line of decorations across the top of the room */
+.room-fest { position: absolute; left: 0; right: 0; top: 2%; display: flex; justify-content: space-around;
+  pointer-events: none; font-size: calc(var(--ph, 80px) * .28); z-index: 50; }
+.room-fest i { font-style: normal; animation: deco-sway 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * -.29s); transform-origin: 50% 0; }
+#room[data-fest="lantern"] .room-fest i { filter: drop-shadow(0 0 8px rgba(255, 140, 40, .95)); }
+
+/* a person's card: friends and rivals */
+.log-npc_chat .log-text { font-style: italic; }
+
+/* ---- open-air scenes (the square up close): sitting on a bench, standing and chatting ---- */
+.room-person[data-mode="rest"]:not([data-seat="1"]):not(.walking) .rig { animation: breathe 2.8s ease-in-out infinite; transform-origin: 50% 100%; }
+.room-person[data-mode="rest"]:not(.walking) .held { display: none; }
+.room-person:is([data-mode="chat"], [data-mode="shop"]):not(.walking) .rig { animation: chat-nod calc(2.2s / var(--tempo)) ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes chat-nod { 0%, 100% { transform: none; } 30% { transform: rotate(-1.5deg) translateY(-1%); } 60% { transform: rotate(1deg); } }
+
+/* festival things are carried while walking too (a lantern swings at their side, no drawn hands) */
+.room-person.walking .held.carry { display: block; }
+.room-person.walking .held.carry .hand { display: none; }
+.room-person.walking .held.carry .thing { animation: lantern-swing calc(.8s / var(--tempo)) ease-in-out infinite alternate; }
+/* it hangs from the hand: beside them seen from the front, half behind them from the back, by the leading hand from the side */
+.room-person.walking .held.carry .thing { left: 74%; top: 75%; }
+.room-person .held.carry.glow .thing { left: 74%; top: 67%; translate: -50% 0; transform-origin: 50% 0; }
+.room-person .held.carry.glow .hand { display: none; }
+.room-person.walking[data-way="up"] .held.carry { z-index: -1; }
+.room-person.walking[data-way="up"] .held.carry .thing { left: 26%; }
+.room-person.walking[data-way="right"] .held.carry .thing { left: 60%; }
+.room-person.walking[data-way="left"] .held.carry .thing { left: 40%; }
+@keyframes lantern-swing { from { rotate: -10deg; } to { rotate: 10deg; } }
+.room-person .held.glow .thing { filter: drop-shadow(0 0 4px rgba(255, 150, 40, .9)); }
+
+/* facing you: their lap, over the body and under the hands (npcs/sit/, the fourth picture) */
+.puppet .lap { display: none; position: absolute; top: 0; height: 100%; background-size: 400% 100%; background-position: 100% 0; image-rendering: auto; }
+.room-person[data-seat="1"][data-face="viewer"]:not(.walking) .puppet .lap { display: block; }
+.room-person[data-seat="1"][data-face="viewer"]:not(.walking) .puppet .p-legs_upper { visibility: hidden; }
+/* a gesture while sitting: they stay seated (legs bent, body lowered) and the furniture in front of
+   them still hides what it hides; only the arms and head move */
+.npc.room-person.has-puppet[data-seat="1"][data-face="viewer"][data-gest]:not(.walking) .puppet { --sitting: 1; }
+.npc.room-person.has-puppet[data-seat="1"][data-gest]:not(.walking) .sprite { clip-path: inset(0 0 calc(var(--clip, 0) * 100%) 0); }
+
+/* ---- sitting side-on (a chair seen from the side, village.js seatPlace): the side walk frame is
+   cut at the hips and the knees (--hip-y / --knee-y, from the rig's joints, so it fits everyone).
+   The body stays upright with the hips on the seat; the thigh turns 90 degrees about the hip to lie
+   along the seat towards what they face; the shin hangs from the knee to the floor. A table in front
+   hides only what reaches past the chair's front edge (--fwd from their middle). */
+.room-person .seg { display: none; }
+.room-person.has-walk[data-seat="1"]:is([data-face="left"], [data-face="right"]):not(.walking) {
+  --hy: var(--hip-y, .75); --ky: var(--knee-y, .87); --dir: 1; --thigh: calc((var(--ky) - var(--hy)) * var(--ph, 90px));
+}
+.room-person.has-walk[data-seat="1"][data-face="left"]:not(.walking) { --dir: -1; }
+.room-person.has-walk[data-seat="1"]:is([data-face="left"], [data-face="right"]):not(.walking) .frames {
+  clip-path: inset(0 0 calc((1 - var(--hy)) * 100% - 1px) 0);
+}
+.room-person.has-walk[data-seat="1"]:is([data-face="left"], [data-face="right"]):not(.walking) .seg {
+  display: block; position: absolute; inset: 0; pointer-events: none;
+  background-image: var(--walk-img); background-size: 400% 400%; background-repeat: no-repeat; background-position: var(--bgpos);
+}
+.room-person.has-walk[data-seat="1"]:is([data-face="left"], [data-face="right"]):not(.walking) .thigh {
+  clip-path: inset(calc(var(--hy) * 100%) 0 calc((1 - var(--ky)) * 100% - 1px) 0);
+  transform-origin: 50% calc(var(--hy) * 100%); rotate: calc(var(--dir) * -90deg);
+}
+.room-person.has-walk[data-seat="1"]:is([data-face="left"], [data-face="right"]):not(.walking) .shin {
+  clip-path: inset(calc(var(--ky) * 100%) 0 0 0);
+  translate: calc(var(--dir) * var(--thigh)) calc(-1 * var(--thigh));
+}
+.room-person.has-walk[data-seat="1"][data-face="right"]:not(.walking) .sprite { clip-path: inset(-50% calc(50% - var(--fwd)) -10% -50%); }
+.room-person.has-walk[data-seat="1"][data-face="left"]:not(.walking) .sprite { clip-path: inset(-50% -50% -10% calc(50% - var(--fwd))); }
+
+/* with a sitting picture (npcs/sit/, all but brand-new faces have one) the cut-up walk frame above is not used */
+.npc.room-person.has-sit[data-seat="1"]:not(.walking):not([data-mode="sleep"]) .frames {
+  background-image: var(--sit) !important; background-size: 400% 100% !important; background-position: var(--sitpos) !important;
+  clip-path: none !important; visibility: visible !important; opacity: 1 !important;
+}
+.npc.room-person.has-sit[data-seat="1"]:not(.walking) .rig .seg { display: none; }
+.npc.room-person.has-sit[data-seat="1"]:not(.walking) .puppet { display: none; }
+
+/* ---- sitting with their back to you: the chair's own backrest (cut from the room picture, the
+   same way as a bed's blanket) lies over them; only what is above its top edge shows */
+.npc.room-person.behind-back[data-seat="1"]:not(.walking) .sprite {   /* a narrow chair: no elbows or hands peeping out beside it */
+  clip-path: polygon(-50% -50%, 150% -50%, 150% var(--bt), calc(var(--bl) + var(--bw) - var(--ph, 90px) * .045) var(--bt), calc(var(--bl) + var(--bw) - var(--ph, 90px) * .045) calc(100% - var(--clip, 0) * 100%),
+    calc(var(--bl) + var(--ph, 90px) * .045) calc(100% - var(--clip, 0) * 100%), calc(var(--bl) + var(--ph, 90px) * .045) var(--bt), -50% var(--bt)) !important;
+}
+.room-person.behind-back[data-seat="1"]:not(.walking) .cover {
+  display: block; position: absolute; z-index: 3; pointer-events: none; border-radius: 0;
+  left: var(--bl); top: var(--bt); width: var(--bw); height: var(--bh);
+  background: var(--room) var(--bx) var(--by) / var(--sw) var(--sh) no-repeat;
+}
+
+/* turned to talk to someone (a customer at the counter, a friend): the cut-out puppet only has a
+   front, so they show their own walk frame facing that person and put the work down meanwhile */
+.room-person.turned:not(.walking) .held { visibility: hidden; }
+/* seated facing you behind a table: the table in the picture hides them from the waist down. (The
+   puppet rule above turns the clip off for anyone doing something; sitting needs it back.) */
+.room-person.has-puppet[data-seat="1"]:not([data-act=""]):not(.walking) .sprite { clip-path: inset(0 0 calc(var(--clip, 0) * 100%) 0); }
+/* eating side-on at a table (village.js syncRoom): the food in front of them at hand height, lifted
+   to the mouth now and then */
+.room-person.has-walk[data-seat="1"]:is([data-face="left"], [data-face="right"])[data-mode="eat"]:not(.walking) .prop {
+  left: calc(50% + var(--dir) * 20%); top: 50%; translate: -50% 0; font-size: calc(var(--ph, 90px) * .12);
+  animation: side-eat calc(3.4s / var(--tempo, 1)) ease-in-out infinite;
+}
+/* ...in the hand of the far arm, drawn behind them (village.js eatArm) */
+@property --eu { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --el { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+.eatarm { display: none; position: absolute; top: 0; height: 100%; pointer-events: none; }
+.eatarm .pp { position: absolute; inset: 0; background-image: var(--strip); background-size: 1000% 100%; background-repeat: no-repeat; }
+.eatarm .grip { position: absolute; width: 0; height: 0; }
+.eatarm .bite { position: absolute; left: 0; top: 0; translate: -50% -50%; line-height: 1; }
+body.time-paused .eatarm { animation-play-state: paused !important; }
+.npc.room-person.has-eat[data-seat="1"][data-mode="eat"][data-face="right"]:not(.walking):not([data-gest]) .eatarm.ear,
+.npc.room-person.has-eat[data-seat="1"][data-mode="eat"][data-face="left"]:not(.walking):not([data-gest]) .eatarm.eal {
+  display: block; animation: side-bite calc(3.6s / var(--tempo, 1)) ease-in-out infinite; }
+.room-person.has-eat.has-puppet[data-seat="1"][data-mode="eat"] .prop { display: none; }
+.npc.room-person.has-sit.has-eat[data-seat="1"][data-mode="eat"]:not(.walking):not([data-gest]) .frames {
+  background-image: var(--eat) !important; background-size: 200% 100% !important; background-position: 100% 0 !important; }
+.npc.room-person.has-sit.has-eat[data-seat="1"][data-mode="eat"][data-face="left"]:not(.walking):not([data-gest]) .frames { background-position: 0 0 !important; }
+.eatarm.ear { --way: -1; }
+.eatarm.eal { --way: 1; }
+.eatarm .eu { transform: rotate(calc(var(--rest) + var(--way) * var(--eu))); }
+.eatarm .pp.el { transform: rotate(calc(var(--way) * var(--el))); }
+.eatarm .bite { rotate: calc(-1 * var(--rest) - var(--way) * (var(--eu) + var(--el))); font-weight: 400; font-size: calc(var(--ph, 90px) * .13); }
+@keyframes side-bite {
+  0%, 45%, 100% { --eu: 52deg; --el: 38deg; }
+  62%, 80% { --eu: 70deg; --el: 92deg; }
+  71% { --eu: 68deg; --el: 88deg; }
+}
+/* a chair at a table: the shins are under it (village.js seatPlace, "tucked") */
+.npc.room-person.has-sit[data-tucked][data-seat="1"]:not(.walking) .frames { clip-path: inset(-10% -10% 17.5% -10%) !important; }
+/* the food comes once they sit down: not floating by their head on the way to the table */
+.room-person[data-seat="1"][data-mode="eat"].walking .prop { visibility: hidden; }
+@keyframes side-eat {
+  0%, 55%, 100% { transform: none; }
+  68%, 82% { transform: translate(calc(var(--dir) * -25%), calc(var(--ph, 90px) * -.13)) rotate(calc(var(--dir) * -15deg)); }
+}
+
+/* behind a counter (village.js behindClip): the counter in the picture hides them below its top
+   edge, walking or standing, whatever else they are doing */
+.npc.room-person[data-behind="1"] .sprite { clip-path: inset(-50% -50% calc(var(--bclip, 0) * 100%) -50%) !important; }
+.room-person[data-behind="1"] .label { bottom: auto; top: -22%; opacity: .75; }   /* over their head, as a sitter's */
+
+/* swimming (the pool, village.js loadWater): in the water to the chest, bobbing, rings round them */
+.npc.room-person.swimming .sprite { translate: 0 46%; clip-path: inset(-50% -50% 46% -50%) !important;
+  animation: swim-bob 1.8s ease-in-out infinite !important; }
+.npc.room-person.swimming .sprite::before { display: none; }
+.npc.room-person.swimming::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 95%; height: 16%;
+  border: 2px solid rgba(235, 252, 255, .75); border-radius: 50%; translate: -50% 50%; pointer-events: none;
+  animation: swim-ring 1.8s ease-out infinite; }
+.npc.room-person.swimming .label { bottom: -26px; }
+@keyframes swim-bob { 0%, 100% { translate: 0 46%; } 50% { translate: 0 41%; } }
+@keyframes swim-ring { 0% { scale: .7; opacity: .9; } 100% { scale: 1.35; opacity: 0; } }
+.splash { position: absolute; width: calc(var(--ph, 90px) * .9); height: calc(var(--ph, 90px) * .5); pointer-events: none;
+  translate: -50% -70%; background: radial-gradient(circle at 50% 80%, rgba(255,255,255,.95) 0 18%, rgba(200,245,255,.7) 19% 34%, transparent 35%),
+  radial-gradient(circle at 25% 55%, #fff 0 7%, transparent 8%), radial-gradient(circle at 75% 50%, #fff 0 7%, transparent 8%),
+  radial-gradient(circle at 50% 30%, #e8fbff 0 6%, transparent 7%); animation: splash .9s ease-out forwards; }
+@keyframes splash { 0% { scale: .3; opacity: 1; } 60% { scale: 1.1; opacity: .9; } 100% { scale: 1.3; opacity: 0; } }
+
+/* ---------------------------------------------------------------- backpack, shops, love */
+.time-bag.changed { animation: purse .6s ease-out; }
+@keyframes purse { 40% { background: #ffe39a; transform: scale(1.08); } }
+.time-busy em { font-style: normal; opacity: .75; }
+.auto-toggle { display: block; font-size: 12.5px; margin-top: 6px; }
+.location .lock { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); font-size: 20px; pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .7)); }
+.location .lock[hidden] { display: none; }
+.bag { display: grid; gap: 6px; }
+.bag-item { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 8px; background: #f7f0e0; }
+.bag-icon { font-size: 24px; line-height: 1; }
+.bag-name { flex: 1; min-width: 0; line-height: 1.2; }
+.bag-name small { display: block; color: #8a6d4f; font-size: 11.5px; }
+.shop-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.shop-title small { font-weight: 400; color: #8a6d4f; }
+.shop-list { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.shop-item { border: 1px solid #c9b894; }
+.room-fn small { opacity: .8; }
+.tie { font-size: 13px; }
+.hearts { font-size: 11px; letter-spacing: -1px; }
+/* the card opens over a room too (shopping, the backpack) */
+body:has(.room-window:not([hidden])) .hud-info { z-index: 950; }
+.confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1040; }
+.confetti i { position: absolute; top: -40px; font-style: normal; opacity: 0; animation: petals 5s linear forwards; }
+@keyframes petals { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: .9; transform: translate(60px, 110vh) rotate(540deg); } }
+.hud-info { top: var(--bar, 64px); max-height: calc(100% - var(--bar, 64px) - 90px); }
+/* digging in the beds: the pick goes up slowly and comes down hard, the back bends with it */
+.room-person[data-act="dig"] .puppet { animation: pp-dig calc(2s / var(--tempo, 1)) ease-in-out infinite; }
+@keyframes pp-dig {
+  0%, 100% { --lu: -12deg; --ll: -55deg; --ru: -8deg; --rl: -22deg; --hd: 7deg; }
+  50% { --lu: 4deg; --ll: -95deg; --ru: 145deg; --rl: 30deg; --hd: -5deg; animation-timing-function: ease-in; }
+  66%, 80% { --lu: -16deg; --ll: -50deg; --ru: -16deg; --rl: -26deg; --hd: 9deg; }
+}
+.room-person[data-act="dig"] .puppet .grip > * { font-size: calc(var(--ph, 90px) * .22); }
+/* under the shower: washing their hair, steam, bubbles rising */
+.room-person[data-act="wash"] .puppet { animation: pp-wash calc(1.4s / var(--tempo, 1)) ease-in-out infinite alternate; }
+@keyframes pp-wash {
+  from { --lu: 140deg; --ll: 55deg; --ru: 152deg; --rl: 72deg; --hd: -5deg; }
+  to { --lu: 152deg; --ll: 72deg; --ru: 140deg; --rl: 55deg; --hd: 5deg; }
+}
+.room-person[data-work="wash"]:not(.walking) .prop { animation: note-rise calc(2s / var(--tempo)) ease-out infinite; }
+.room-person[data-work="wash"]:not(.walking) .rig::after { content: ""; position: absolute; inset: -6% -18% 0; border-radius: 45%; pointer-events: none;
+  background: radial-gradient(circle at 30% 70%, rgba(255,255,255,.55), transparent 32%), radial-gradient(circle at 70% 45%, rgba(255,255,255,.5), transparent 30%),
+    radial-gradient(circle at 50% 85%, rgba(220,240,255,.6), transparent 40%); animation: steam calc(3s / var(--tempo)) ease-in-out infinite alternate; }
+@keyframes steam { from { opacity: .55; transform: translateY(4%); } to { opacity: .95; transform: translateY(-6%); } }
+/* the bath: a wooden tub (behind them its far rim and the water, in front the foam and the staves) */
+.room-person.has-walk[data-work="wash"]:not(.walking):not(.away) :is(.bedroll, .cover) { display: block; position: absolute; left: 50%; translate: -50% 0; bottom: -5%;
+  width: calc(var(--ph, 90px) * 1.02); pointer-events: none; border-radius: 0; box-shadow: none; }
+.room-person.has-walk[data-work="wash"]:not(.walking) .bedroll { z-index: 0; height: calc(var(--ph, 90px) * .571); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 56'%3E%3Cellipse cx='50' cy='52' rx='42' ry='4' fill='%23000' opacity='.3'/%3E%3Cellipse cx='50' cy='15' rx='48' ry='13' fill='%234a2a18'/%3E%3Cellipse cx='50' cy='15' rx='44' ry='10.5' fill='%238fc4d6'/%3E%3C/svg%3E") 0 100% / 100% auto no-repeat; }
+.room-person.has-walk[data-work="wash"]:not(.walking) .cover { z-index: 3; height: calc(var(--ph, 90px) * .653); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8 100 64'%3E%3Ccircle cx='10.9' cy='12.7' r='6.0' fill='%23fff' stroke='%23cfe3ee' stroke-width='.7'/%3E%3Ccircle cx='15.6' cy='12.9' r='6.0' fill='%23f3fafe' stroke='%23cfe3ee' stroke-width='.7'/%3E%3Ccircle cx='23.7' cy='20.0' r='6.9' fill='%23fff' stroke='%23cfe3ee' stroke-width='.7'/%3E%3Ccircle cx='25.9' cy='18.0' r='5.7' fill='%23e8f4fb' stroke='%23cfe3ee' stroke-width='.7'/%3E%3Ccircle cx='30.7' cy='14.5' r='5.5' fill='%23fff' stroke='%23cfe3ee' stroke-width='.7'/%3E%3Ccircle cx='38.7' cy='21.2' r='7.0' fill='%23f3fafe' stroke='%23cfe3ee' stroke-width='.7'/%3E%3Ccircle cx='43.2' cy='15.6' r='5.8' fill='%23fff' stroke='%23cfe3ee' stroke-width='.7'/%3E%3Ccircle cx='47.5' cy='20.6' r='7.1' fill='%23e8f4fb' stroke='%23cfe3ee' stroke-width='.7'/%3E%3Ccircle cx='53.5' cy='14.8' r='6.5' fill='%23fff' stroke='%23cfe3ee' stroke-width='.7'/%3E%3Ccircle cx='57.7' cy='18.5' r='5.4' fill='%23f3fafe' stroke='%23cfe3ee' stroke-width='.7'/%3E%3Ccircle cx='61.9' cy='14.6' r='7.3' fill='%23fff' stroke='%23cfe3ee' stroke-width='.7'/%3E%3Ccircle cx='68.5' cy='18.5' r='5.8' fill='%23e8f4fb' stroke='%23cfe3ee' stroke-width='.7'/%3E%3Ccircle cx='73.6' cy='18.4' r='7.2' fill='%23fff' stroke='%23cfe3ee' stroke-width='.7'/%3E%3Ccircle cx='78.4' cy='17.4' r='6.0' fill='%23f3fafe' stroke='%23cfe3ee' stroke-width='.7'/%3E%3Ccircle cx='82.4' cy='16.3' r='5.4' fill='%23fff' stroke='%23cfe3ee' stroke-width='.7'/%3E%3Ccircle cx='86.2' cy='19.2' r='5.1' fill='%23e8f4fb' stroke='%23cfe3ee' stroke-width='.7'/%3E%3Cpath d='M2 15A48 13 0 0 0 98 15L91 46A41 8 0 0 1 9 46Z' fill='%238a5530'/%3E%3Cpath d='M2 15A48 13 0 0 0 98 15L97 19A47 13 0 0 1 3 19Z' fill='%23b0713f'/%3E%3Cpath d='M10 21.9L15.6 49.9' stroke='%235b341d' stroke-width='1.2'/%3E%3Cpath d='M20 24.8L24.2 51.5' stroke='%235b341d' stroke-width='1.2'/%3E%3Cpath d='M30 26.4L32.8 52.4' stroke='%235b341d' stroke-width='1.2'/%3E%3Cpath d='M40 27.2L41.4 52.8' stroke='%235b341d' stroke-width='1.2'/%3E%3Cpath d='M50 27.5L50.0 53.0' stroke='%235b341d' stroke-width='1.2'/%3E%3Cpath d='M60 27.2L58.6 52.8' stroke='%235b341d' stroke-width='1.2'/%3E%3Cpath d='M70 26.4L67.2 52.4' stroke='%235b341d' stroke-width='1.2'/%3E%3Cpath d='M80 24.8L75.8 51.5' stroke='%235b341d' stroke-width='1.2'/%3E%3Cpath d='M90 21.9L84.4 49.9' stroke='%235b341d' stroke-width='1.2'/%3E%3Cpath d='M4 24A46 13 0 0 0 96 24M8 41A42 10 0 0 0 92 41' fill='none' stroke='%236f7378' stroke-width='2.6'/%3E%3C/svg%3E") 0 100% / 100% auto no-repeat; }
+.room-person.has-walk[data-work="wash"]:not(.walking) .sprite { translate: 0 9%; clip-path: inset(-50% -50% 14% -50%) !important; }
+.room-person.has-walk[data-work="wash"]:not(.walking) .sprite::before { display: none; }
+/* the cinema's screen while a film runs: slow scenes in silvery light, a little flicker */
+.room-film { position: absolute; left: 27.1%; top: 6.9%; width: 45.8%; height: 20.4%; overflow: hidden; z-index: 1; border-radius: 3px;
+  animation: film-scenes 24s linear infinite; box-shadow: 0 0 40px 12px rgba(200,215,240,.22); }
+.room-film i { position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(20,20,35,.55) 56%); animation: film-flicker 2.3s steps(5) infinite; }
+.room-film b { position: absolute; bottom: 24%; left: 0; font-size: 34px; line-height: 1; filter: grayscale(1) contrast(1.2) brightness(.8); opacity: 0; animation: film-actor 24s linear infinite; }
+.room-film b:nth-of-type(2) { animation-delay: -16s; }
+.room-film b:nth-of-type(3) { animation-delay: -8s; bottom: 50%; }
+@keyframes film-scenes { 0%, 30% { background: #b9c2cf; } 34%, 63% { background: #8f97a8; } 67%, 96% { background: #cfcabb; } 100% { background: #b9c2cf; } }
+@keyframes film-flicker { 50% { opacity: .82; } }
+@keyframes film-actor { 0% { opacity: 0; transform: translateX(-40px); } 2%, 30% { opacity: 1; } 33% { opacity: 0; transform: translateX(300px); } 100% { opacity: 0; transform: translateX(300px); } }
+
+/* ---- funerals: sad faces (scripts/make_sad_faces.py) over the puppet's head, and names on the stones */
+.puppet .sadface { display: none; position: absolute; inset: 0; background-size: 100% 100%; image-rendering: pixelated; }
+.npc.grieving .puppet .sadface, .npc[data-gest="cry"] .puppet .sadface { display: block; }
+.npc.has-puppet.grieving:not(.walking):not(.turned):not(.lying) .puppet { display: block; }
+.npc.has-puppet.grieving:not(.walking):not(.turned) .frames,
+.npc.has-puppet.grieving:not(.walking):not(.turned) .held { visibility: hidden; }
+.npc.has-puppet.grieving:not(.walking):not(.turned) .sprite { clip-path: none; animation: none; }
+.npc.grieving:not([data-gest]) .puppet { --hd: 4deg; --nod: 1.2%; --lu: -14deg; --ll: -58deg; --ru: -14deg; --rl: -58deg; }
+.headstone { position: absolute; z-index: 5; transform: translate(-50%, -50%); width: 1.9%; min-width: 34px; padding: 1px 0 2px; text-align: center;
+  background: linear-gradient(#a5a59c, #8d8d85); border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(60,60,55,.35); color: #2b2b27; line-height: 1.1; cursor: help; }
+.headstone b { display: block; font-size: 12px; font-weight: 800; letter-spacing: -.2px; text-shadow: 0 1px 0 rgba(255,255,255,.4); white-space: nowrap; }
+.headstone i { display: block; font-size: 10px; font-style: normal; opacity: .8; }
+.headstone u { position: absolute; left: 50%; top: 135%; transform: translateX(-50%); font-size: 15px; text-decoration: none; }
+.headstone.small { width: 1.7%; min-width: 26px; } .headstone.small b { font-size: 10px; } .headstone.small i, .headstone.small u { display: none; }
+.grave-words { font-style: italic; margin-top: 4px; }
+.tombstone { width: 150px; margin: 0 auto 10px; padding: 20px 10px 12px; border-radius: 75px 75px 8px 8px; color: #33332f;
+  background: linear-gradient(#b9b9b0, #8f8f86); box-shadow: inset 0 0 0 3px rgba(60,60,55,.35), 0 6px 14px rgba(0,0,0,.35); }
+.tombstone span { display: block; font-size: 12px; letter-spacing: .2em; } .tombstone b { display: block; font-size: 20px; overflow-wrap: anywhere; }
+.tombstone i { display: block; font-style: normal; font-size: 12px; } .tombstone u { display: block; margin-top: 6px; text-decoration: none; }
+body.dead .room-person.player, body.dead .town .player { visibility: hidden; }
+
+/* on a cushion on the floor: the shins are folded under them */
+.room-person[data-floor][data-seat="1"]:not(.walking) .seg.shin { display: none !important; }
+.npc.room-person.has-walk.has-sit[data-floor][data-seat="1"]:not(.walking) .sprite { clip-path: inset(-50% -50% 14% -50%); }
+
+/* the music: a small card beside the button under the zoom */
+.music-btn { top: 64px; }
+.music-panel { top: 64px; left: 64px; width: 240px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 252, 240, .96); border: 1px solid #c9b894; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.music-panel input[type="range"] { flex: 1; min-width: 0; accent-color: #b5541c; }
+#music-btn.off { opacity: .45; }
+#hud-panel:not([hidden]) ~ .music-btn, #hud-panel:not([hidden]) ~ .music-panel { display: none; }
+
+/* ---- the card table in the tavern (cards.js) */
+.card-spot { position: absolute; z-index: 5; padding: 0; border: 2px solid #1d4a34; border-radius: 4px; background: #2f7a55; cursor: pointer;
+  box-shadow: inset 0 0 0 2px #4b9a70, 0 1px 0 #00000055; filter: brightness(calc(.4 + .6 * var(--room-light, 1))); }
+.card-spot .pc { position: absolute; width: 15px; height: 21px; font-size: 0; border-radius: 2px; border-width: 1px; margin: 0; }
+.card-spot .pc:nth-child(1) { left: 14%; top: 14%; transform: rotate(-14deg); }
+.card-spot .pc:nth-child(2) { left: 42%; top: 20%; transform: rotate(10deg); }
+.card-spot .pc:nth-child(3) { left: 26%; bottom: 12%; transform: rotate(4deg); }
+.card-tag { position: absolute; z-index: 1500; transform: translate(-50%, 0); padding: 2px 8px; border-radius: 9px; border: 1px solid #c99a5b;
+  background: #fff3d6; color: #3b2a1a; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.at-cards .card-tag { display: none; }
+.card-tag:hover, .card-spot:hover + .card-tag { background: #ffc83d; }
+.card-table { position: absolute; inset: 0; z-index: 2000; display: flex; flex-direction: column; background: #3a2416; color: #f6e7c8; animation: fade-in .2s; }
+.card-table[hidden] { display: none; }
+/* from your own chair: an 800 x 540 stage, scaled to the room (fit() in cards.js) */
+.fp { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #2a1a10; }
+.fp::before { content: ""; position: absolute; inset: -12px; background: var(--room) 50% 13% / 210% auto; filter: blur(2px) brightness(.62); }
+.ct-wait { display: grid; place-items: center; }
+.fp-stage { position: absolute; left: 50%; top: 0; width: 800px; height: 540px; transform-origin: 50% 0; }
+.fp-person { position: absolute; padding: 0; border: 0; background: none; color: inherit; }
+.fp-pose { position: absolute; inset: 0; transform-origin: 50% 85%; filter: drop-shadow(0 3px 4px #0007); animation: fp-breathe 3.6s ease-in-out var(--d, 0s) infinite; }
+.fp-pose i, .fp-hand i { position: absolute; inset: 0; background-size: 600% 100%; animation: fp-in .13s linear; }
+/* someone without a sheet: their portrait down to the waist, behind the table's edge */
+.fp-bust { position: absolute; inset: 16% 0 14%; overflow: hidden; } .fp-bust img { position: absolute; left: 50%; top: 0; height: 172%; transform: translateX(-50%); }
+.fp-person.looks .fp-pose { top: -14%; bottom: 14%; filter: brightness(.55); }
+.fp-person.talks .fp-pose { animation: fp-talk .55s ease-in-out 3; }
+.fp-person.tap .fp-pose { animation: fp-lean .26s ease-in-out .14s 2; }
+.fp-person.wave .fp-pose { animation: fp-wave .3s ease-in-out .12s 2; }
+.fp-person.won .fp-pose { animation: fp-hop .4s ease-out 2; }
+.fp-person.dealer.busy .fp-pose { animation: fp-reach .24s ease-out; }
+.fp-person.lost .fp-pose { animation: fp-sink .5s ease-out both; }
+.fp-person.goes { animation: fp-go 1.25s ease-in-out both; }
+.fp-person.comes { animation: fp-go 1.25s ease-in-out reverse both; }
+@keyframes fp-go { 25% { transform: translateY(-30px) scale(.96); filter: brightness(.85); opacity: 1; } 45% { transform: translate(calc(var(--go) * .25), -34px) scale(.88); }
+  60% { transform: translate(calc(var(--go) * .5), -30px) scale(.85); filter: brightness(.6); } 80% { transform: translate(calc(var(--go) * .8), -34px) scale(.82); opacity: 1; }
+  100% { transform: translate(var(--go), -30px) scale(.8); filter: brightness(.55); opacity: 0; } }
+@keyframes fp-in { from { opacity: 0; } }
+@keyframes fp-breathe { 50% { transform: scaleY(1.008); } }
+@keyframes fp-talk { 50% { transform: translateY(-1.5px) rotate(-.5deg); } }
+@keyframes fp-lean { 50% { transform: translateY(3px) scale(1.012); } }
+@keyframes fp-wave { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@keyframes fp-hop { 40% { transform: translateY(-5px); } }
+@keyframes fp-reach { from { transform: translateY(-3px) scale(.985); } }
+@keyframes fp-sink { to { transform: scaleY(.975); filter: brightness(.86); } }
+.fp-person:not(:disabled) { cursor: pointer; } .fp-person:not(:disabled):hover .fp-pose { filter: brightness(1.12) drop-shadow(0 0 5px #ffd257); }
+.fp-person:disabled { color: inherit; } .fp-person:disabled q { display: none; }
+.fp-person q { position: absolute; z-index: 3; right: 20%; top: 6%; width: 24px; height: 24px; border-radius: 50%; background: #ffd257; color: #3b2a1a; font: 700 16px/24px sans-serif; text-align: center; quotes: none; }
+.fp-hat { position: absolute; inset: auto 0 20%; font-size: 80px; text-align: center; }
+.ct-say { position: absolute; z-index: 4; left: 50%; bottom: calc(100% - 6px); transform: translateX(-50%); width: max-content; max-width: 300px; max-height: 88px; overflow-y: auto; padding: 5px 9px; background: #fff; color: #222;
+  border: 2px solid #3b3024; border-radius: 10px; font-size: 13px; line-height: 1.28; text-align: left; }
+.fp-person.leftmost .ct-say { left: 42px; transform: none; } .fp-person.rightmost .ct-say { left: auto; right: 42px; transform: none; }
+.fp-table { position: absolute; left: -170px; width: 1140px; top: 252px; height: 620px; border-radius: 50% 50% 0 0 / 88px 88px 0 0; border: 24px solid #7a5230; border-bottom: 0;
+  background: radial-gradient(ellipse 60% 55% at 50% 12%, #3a9166, #256246 80%); box-shadow: inset 0 0 0 4px #1a3f2d, inset 0 14px 26px #0005, 0 -4px 0 #a87846, 0 -10px 22px #0008; }
+.fp-name { position: absolute; z-index: 2; transform: translateX(-50%); padding: 1px 9px; border-radius: 9px; background: #2a1a10d9; font-size: 13px; white-space: nowrap; text-align: center; line-height: 1.35; }
+.fp-name small { display: block; font-size: 11px; font-style: italic; color: #cfe8d6; }
+.fp .up { color: #ffe08a; } .fp .down { color: #ffb3a7; }
+.fp-spot { position: absolute; display: flex; gap: 4px; transform: translateX(-50%); }
+.fp-spot.aside { left: 17%; top: 432px; }
+.ct-hand { position: relative; display: flex; flex-direction: column; align-items: center; }
+.ct-cards { display: flex; padding-left: 20px; min-height: 50px; transform: perspective(300px) rotateX(28deg); transform-origin: 50% 100%; }
+.ct-sum { display: flex; align-items: center; gap: 6px; height: 22px; margin-top: 2px; font-size: 13px; white-space: nowrap; }
+.ct-sum b, .fp-info > b { min-width: 24px; padding: 0 5px; border-radius: 8px; background: #10241ad0; font-size: 14px; text-align: center; }
+.fp-chips { display: inline-flex; align-items: center; padding-left: 9px; }
+.fp-chips i { width: 15px; height: 15px; margin-left: -9px; border: 2px dashed #ffe9b8; border-radius: 50%; background: #d29a22; box-shadow: 0 0 0 1px #5e4210; }
+.fp-chips b { margin-left: 4px; background: none; min-width: 0; padding: 0; font-size: 13px; }
+.fp em { position: absolute; z-index: 5; top: 14px; left: 50%; transform: translateX(-50%) rotate(-4deg); padding: 1px 9px; border-radius: 6px; background: #4a5568; color: #fff;
+  font-style: normal; font-size: 13px; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 4px #0007; }
+.fp .win em, .fp .blackjack em { background: #d98e04; } .fp .bust em, .fp .lose em { background: #9b2c2c; } .fp em.act { background: #1f4e79; } .fp em.over { background: #9b2c2c; }
+.pc { position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 42px; height: 58px; margin-left: -20px; flex: none;
+  background: #fffdf6; color: #23211e; border: 2px solid #2b2119; border-radius: 6px; box-shadow: 1px 2px 3px #0005; font-style: normal; line-height: 1; }
+.pc b { font-size: 19px; } .pc u { font-size: 18px; text-decoration: none; margin-top: 1px; }
+.pc s { text-decoration: none; letter-spacing: -.14em; margin-left: -.06em; }
+.pc.red { color: #c22f2f; }
+.pc.back { background: repeating-linear-gradient(45deg, #8c2f2f 0 4px, #a94442 4px 8px); box-shadow: inset 0 0 0 3px #fffdf6, 1px 2px 3px #0005; }
+.fp-spot .pc { align-items: flex-start; justify-content: flex-start; padding: 3px 0 0 4px; }
+.fp-spot .pc b { font-size: 16px; } .fp-spot .pc u { font-size: 16px; }
+.fp-spot .pc:last-child u { align-self: flex-end; margin: 4px 5px 0 0; font-size: 22px; }
+.pc.new { animation: fp-deal .34s cubic-bezier(.2,.7,.3,1); }
+@keyframes fp-deal { from { translate: var(--dx, 0) var(--dy, -90px); rotate: 160deg; scale: .7; } }
+.pc.flip { animation: fp-flip .32s ease-out; }
+@keyframes fp-flip { from { scale: .05 1.12; } }
+.fp-print { position: absolute; left: 0; top: 350px; width: 800px; height: 90px; opacity: .5; pointer-events: none; }
+.fp-print text { fill: #cdebd8; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+.ct-shoe { position: absolute; right: 24px; bottom: 20px; display: flex; flex-direction: column; align-items: center; font-size: 12px; opacity: .9; }
+.ct-shoe .pc { margin: 0; } .ct-shoe .pc + .pc { margin: -52px 0 2px 6px; }
+.fp-you { position: absolute; left: 24px; bottom: 20px; padding: 2px 10px; border-radius: 9px; background: #2a1a10d9; font-size: 14px; font-weight: 700; }
+/* your own hands: the left one holds your cards (they are under its thumb), the right one plays */
+.fp-hand { position: absolute; width: 250px; height: 250px; filter: drop-shadow(0 5px 6px #0006); pointer-events: none; }
+.fp-hand.left { left: 233px; top: 373px; } .fp-hand.right { left: 500px; top: 346px; }
+/* a second copy of the left hand, cut down to the thumb and the ball of the hand: over the cards */
+.fp-hand.thumb { filter: drop-shadow(0 1px 1px #0005); clip-path: polygon(46% 46.8%, 50.5% 44.3%, 53.5% 43.3%, 58% 39%, 62% 34.5%, 72% 34%, 72% 43%, 65% 47%, 60% 47.6%, 57.7% 49%, 56.4% 52%, 56% 57%, 53% 62%, 49% 66%, 36% 68%, 36% 57%); }
+.fp-mine.empty .fp-hand.left { translate: -40px 150px; } .fp-hand.left { transition: translate .3s ease-out; }
+.fp-hand.right.tap { animation: fp-tap .2s ease-in-out .1s 2; } .fp-hand.right.wave { animation: fp-hold .28s ease-in-out .06s 2; }
+.fp-hand.right.chips { animation: fp-push .42s ease-out; } .fp-hand.right.take { animation: fp-take .34s ease-out; }
+@keyframes fp-tap { 50% { translate: -3px 9px; rotate: -2deg; } }
+@keyframes fp-hold { 25% { translate: -16px 0; rotate: -4deg; } 75% { translate: 14px 0; rotate: 3deg; } }
+@keyframes fp-push { from { translate: 26px 40px; } }
+@keyframes fp-take { from { translate: -30px -34px; } }
+.fp-held { position: absolute; left: 387px; top: 500px; }                    /* the point the cards fan out from */
+.fp-cards .pc { position: absolute; left: -33px; top: -92px; width: 66px; height: 92px; margin: 0; border-width: 3px; border-radius: 8px; align-items: flex-start; justify-content: flex-start; padding: 4px 0 0 6px;
+  transform: rotate(var(--r)); transform-origin: 50% 100%; box-shadow: -2px 2px 5px #0006; }
+.fp-cards .pc b { font-size: 24px; } .fp-cards .pc u { font-size: 20px; }
+.fp-info { position: absolute; z-index: 6; left: 58px; top: -98px; display: flex; align-items: center; gap: 8px; }
+.fp-info > b { min-width: 34px; font-size: 20px; border: 2px solid #ffd257; }
+.fp-held em { left: 0; top: -128px; font-size: 17px; padding: 2px 13px; }
+.ct-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 8px 14px; min-height: 50px; }
+.ct-line { font-size: 14px; } .ct-btns { display: flex; align-items: center; gap: 7px; margin-left: auto; }
+.ct-chip { width: 34px; height: 34px; border-radius: 50%; border: 4px dashed #fff; background: #8a5a2b; color: #fff; font-weight: 700; font-size: 13px; line-height: 1; padding: 0; }
+.ct-chip[data-bet="2"] { background: #2f6fa8; } .ct-chip[data-bet="4"] { background: #a83a3a; } .ct-chip[data-bet="10"] { background: #333; }
+.ct-chip.on { outline: 3px solid #ffd257; } .ct-chip:disabled { opacity: .35; }
+@media (max-width: 640px) { .card-table { position: fixed; z-index: 3000; } }
+@media (prefers-reduced-motion: reduce) { .fp-pose, .pc.new, .pc.flip, .fp-hand { animation: none !important; } }
+
+/* stretched out in the sun (a lounger, a towel): eyes closed, nothing in the hands. Across the picture:
+   hands behind the head. Feet towards you: hands on the belly, a towel over the legs, the feet sticking out */
+.room-person[data-act="sun"]:not(.walking) .puppet { --lu: 128deg; --ll: 112deg; --ru: 128deg; --rl: 112deg; animation: sun-breathe 4.5s ease-in-out infinite; }
+.room-person[data-act="sun"][data-lying="down"]:not(.walking) .puppet { --lu: -4deg; --ll: -78deg; --ru: -4deg; --rl: -78deg; }
+.room-person[data-act="sun"]:not(.walking) .sprite { rotate: var(--turn, 0deg); transform-origin: 50% 50%; }
+.room-person[data-act="sun"][data-lying="along"]:not(.walking) .puppet .p-head { z-index: 3; }
+.room-person[data-act="sun"][data-lying="along"]:not(.walking) .puppet :is(.p-hand_l, .p-hand_r) { background-image: none; }
+.room-person[data-act="sun"]:not(.walking) .puppet .grip { display: none; }
+.puppet .towel { display: none; position: absolute; translate: -50% 0; }
+.puppet .shuteyes { display: none; position: absolute; top: 0; height: 100%; background: var(--sleep-img) 0 0 / 100% 100% no-repeat; image-rendering: pixelated; }
+.room-person.bare-head[data-act="sun"]:not(.walking) .puppet .p-head { background-image: none; }
+.room-person.bare-head[data-act="sun"]:not(.walking) .puppet .shuteyes { display: block; }
+.puppet .towel { width: 43%; height: 20.5%; border-radius: 9% 9% 5% 5% / 14% 14% 6% 6%; box-shadow: 0 0 0 1.5px #3d2a3a;
+  background: linear-gradient(90deg, rgba(40, 20, 50, .28), transparent 22% 42%, rgba(40, 20, 50, .16) 50%, transparent 58% 78%, rgba(40, 20, 50, .28)), linear-gradient(#fff6e4 0 14%, transparent 14%), repeating-linear-gradient(#e2625a 0 16%, #fff6e4 16% 32%); }
+.room-person[data-act="sun"][data-lying="down"]:not(.walking) .puppet .towel { display: block; }
+@keyframes sun-breathe { 0%, 100% { --hd: -2deg; } 50% { --hd: 2deg; } }
+
+/* ---- the rides, the stalls, the orchard, the pool's own things (facilities.js) */
+.fac-turn { position: absolute; pointer-events: none; }
+.fac-turn svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fac-turn.patch { background: 0 0 / 100% 100% no-repeat; }
+.fac-turn.post { background-repeat: no-repeat; }
+.fac-turn.rim g, .fac-turn.legs g { fill: none; stroke-linecap: round; }
+.fac-turn.rim .o { stroke: #2b2b33; stroke-width: 10; } .fac-turn.rim .i { stroke: #a9a8ac; stroke-width: 5; }
+.fac-turn.rim.far .i { stroke: #6f707c; }
+.fac-turn.legs .o { stroke: #2b2b33; stroke-width: 17; } .fac-turn.legs .i { stroke: #8b8b93; stroke-width: 11; }
+.fac-turn.cabin { width: 2.7%; aspect-ratio: 80 / 116; translate: -50% -14%; }
+.fac-turn.horse { translate: -50% -94%; }
+.fac-turn.horse i { position: absolute; inset: 0; background: url(/static/assets/interiors/parts/horse.webp) 0 0 / 100% 100% no-repeat; }
+.fac-turn.horse b { position: absolute; left: 47%; top: -62%; bottom: -12%; width: 4px; border-radius: 2px; background: linear-gradient(90deg, #3a2412 0 1px, #f1d38a 1px 2.4px, #b98436 2.4px 3px, #3a2412 3px); }
+.room-person[data-act="wheel"]:not(.walking) .sprite { clip-path: inset(-50% -50% 12% -50%) !important; }
+.room-person[data-act="wheel"]:not(.walking) .sprite::before { display: none; }
+.fac-aim { position: absolute; inset: 0; pointer-events: none; }
+.fac-aim > * { position: absolute; translate: -50% -50%; }
+.fac-aim.arrow svg { width: calc(var(--b) * .42); aspect-ratio: 12 / 50; overflow: visible; }
+.fac-aim.hoop i { width: calc(var(--b) * 1.05); height: calc(var(--b) * .5); border: 3px solid #e8562f; border-radius: 50%; box-shadow: 0 0 0 1px #3a1a12, inset 0 0 0 1px #3a1a12; }
+.fac-aim.cork i { width: calc(var(--b) * .34); height: calc(var(--b) * .42); border-radius: 30%; background: linear-gradient(#e2b57a 55%, #b9824a); box-shadow: 0 0 0 1.5px #3a2412; }
+.fac-aim b { width: calc(var(--b) * .85); aspect-ratio: 1; background: #fff3c4; clip-path: polygon(50% 0, 60% 32%, 90% 14%, 72% 44%, 100% 56%, 68% 62%, 76% 96%, 50% 72%, 24% 96%, 32% 62%, 0 56%, 28% 44%, 10% 14%, 40% 32%); }
+/* their arms when you see them from behind, with what they hold (backArms) */
+.fac-arms { position: absolute; aspect-ratio: 96 / 144; translate: -50% -100%; pointer-events: none; }
+.fac-arms svg, .fac-lying svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* the ladder behind the water slide: two rails and its rungs */
+.fac-ladder { position: absolute; width: calc(var(--ph, 74px) * .47); translate: -50% -100%; transform-origin: 50% 100%; pointer-events: none; border: solid #2b3038; border-width: 0 1px; box-sizing: border-box;
+  background: linear-gradient(90deg, #dfe5ea 0 1.5px, #8f98a3 1.5px 3px, #2b3038 3px 4px, transparent 4px calc(100% - 4px), #2b3038 calc(100% - 4px) calc(100% - 3px), #dfe5ea calc(100% - 3px) calc(100% - 1.5px), #8f98a3 calc(100% - 1.5px)),
+    repeating-linear-gradient(0deg, transparent 0 calc(var(--ph, 74px) * .09), #2b3038 calc(var(--ph, 74px) * .09) calc(var(--ph, 74px) * .1), #c3cbd3 calc(var(--ph, 74px) * .1) calc(var(--ph, 74px) * .13), #2b3038 calc(var(--ph, 74px) * .13) calc(var(--ph, 74px) * .14)); }
+.fac-tyre { position: absolute; translate: -50% 0; transform-origin: 50% 0; pointer-events: none; }
+.fac-tyre i { position: absolute; top: 0; bottom: 6%; width: 4px; border-radius: 2px; background: linear-gradient(90deg, #3a2a1e 0 1px, #c79a6a 1px 3px, #3a2a1e 3px); }
+.fac-tyre i:first-child { left: -2px; } .fac-tyre i:nth-child(2) { right: -2px; }
+.fac-tyre svg { position: absolute; left: 50%; bottom: 0; width: calc(var(--ph, 74px) * .56); aspect-ratio: 60 / 24; translate: -50% 42%; }
+.room-person[data-act="tyre"]:not(.walking) .label { display: none; }
+.fac-lying { position: absolute; width: 2.1%; aspect-ratio: 96 / 28; translate: -50% -50%; pointer-events: none; }
+.room-person:is([data-act="aim"], [data-act="pick"]):not(.walking) .puppet :is(.p-arm_l_upper, .p-arm_r_upper) { display: none; }
+.room-person[data-riding] .label { display: none; }
+.room-person[data-riding] .sprite { scale: .82; transform-origin: 50% 100%; }
+.fac-ball.volley { background: radial-gradient(circle at 34% 30%, #fff 0 30%, transparent 31%), conic-gradient(from 20deg, #fdfaf0 0 60deg, #3f7fd0 60deg 120deg, #fdfaf0 120deg 180deg, #f2c53d 180deg 240deg, #fdfaf0 240deg 300deg, #3f7fd0 300deg); box-shadow: 0 0 0 1.5px #2a2030; }
+.fac-ball.volley::before, .fac-ball.volley::after { display: none; }

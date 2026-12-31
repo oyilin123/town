@@ -39,12 +39,22 @@ def load_seed(asset_base: str, path: Path = SEED_FILE):
     for loc in data["locations"]:
         loc = dict(loc)
         loc["image_url"] = asset_url(base, loc.pop("image"))
+        own = loc.get("room") or loc["id"]                 # (a house with the rooms of a ready-made one: data/building_variants.json)
+        inside = f"interiors/{own}.jpg"                    # scripts/make_interiors_ai.py
+        if (ASSET_DIR / inside).exists():
+            loc["interior_url"] = asset_url(base, inside)
+        floor = f"interiors/{own}_walk.png"
+        if (ASSET_DIR / floor).exists():
+            loc["floor_url"] = asset_url(base, floor)
         locations.append(Location(**loc))
 
     npcs = []
     for npc in data["npcs"]:
         npc = dict(npc)
         npc["avatar_url"] = asset_url(base, npc.pop("avatar"))
+        walk = f"npcs/walk/{npc['id']}.png"              # scripts/make_sprites_ai.py
+        if (ASSET_DIR / walk).exists():
+            npc["walk_url"] = asset_url(base, walk)
         npcs.append(NPC(**npc))
 
     relationships = [Relationship(**r) for r in data["relationships"]]
@@ -53,9 +63,17 @@ def load_seed(asset_base: str, path: Path = SEED_FILE):
         "town_name": data["town"]["name"],
         "town_background": data["town"]["background"],
         "roads": m["roads"],
+        "junctions": m.get("junctions", {}),
+        "water": m.get("water", []),
+        "districts": m.get("districts", []),
+        "lots": m.get("lots", []),
+        "decorations": m.get("decorations", []),
         "plaza": m["plaza"],
         "background_url": asset_url(base, m["background"]),
+        "outskirts_url": asset_url(base, m["outskirts"]) if m.get("outskirts") else None,
+        "wilds_url": asset_url(base, m["wilds"]) if m.get("wilds") else None,
         "player_avatar_url": asset_url(base, m["player_avatar"]),
+        "player_walk_url": asset_url(base, "npcs/walk/player.png") if (ASSET_DIR / "npcs/walk/player.png").exists() else None,
         "width": m["width"],
         "height": m["height"],
     }

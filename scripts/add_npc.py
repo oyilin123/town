@@ -8,8 +8,12 @@ What it does:
      relationships point to existing NPCs);
   2. if --avatar is given, cuts out the background, resizes to 64x96 and saves
      app/static/assets/npcs/<id>.png, then uploads it to the bucket;
-  3. writes the NPC and its relationships to Firestore;
-  4. appends it to data/world_seed.json so it survives a re-seed.
+  3. draws the walk animation from that picture with the shared template
+     (scripts/make_sprites_ai.py, Gemini on Vertex AI) -> npcs/walk/<id>.png, uploaded too;
+     skip it with --no-walk (the NPC then slides without steps until you run that script);
+     then the cut-out puppet used for hand actions (scripts/make_rigs.py) -> npcs/rig/<id>.png/.json;
+  4. writes the NPC and its relationships to Firestore;
+  5. appends it to data/world_seed.json so it survives a re-seed.
 
 JSON format (see data/new_npcs/example.json):
 {
@@ -69,6 +73,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("json_file")
     ap.add_argument("--avatar", help="image downloaded from Flow")
+    ap.add_argument("--no-walk", action="store_true",
+                    help="do not draw the walk animation now")
     ap.add_argument("--local-only", action="store_true",
                     help="only update world_seed.json (no upload, no Firestore)")
     args = ap.parse_args()
@@ -96,6 +102,17 @@ def main():
         person(npc["id"], npc)
         print("no --avatar given, drew a placeholder:", avatar_file)
 
+    walk_file = ROOT / "app" / "static" / "assets" / "npcs" / "walk" / f"{npc['id']}.png"
+    if not args.no_walk:
+        from make_sprites_ai import generate
+        result = generate(npc["id"])
+        print("walk animation:", result)
+        if result.startswith("FAIL"):
+            print("  run `python scripts/make_sprites_ai.py", npc["id"], "` again later")
+        elif walk_file.exists():
+            from make_rigs import make
+            print("puppet:", make(npc["id"]))
+
     # keep world_seed.json as the source of truth
     seed["npcs"] = [n for n in seed["npcs"] if n["id"] != npc["id"]] + [npc]
     pairs = []
@@ -118,11 +135,25 @@ def main():
     blob = storage.Client(project=project).bucket(bucket).blob(npc["avatar"])
     blob.cache_control = "public, max-age=300"
     blob.upload_from_filename(str(avatar_file), content_type="image/png")
+    walk = f"npcs/walk/{npc['id']}.png"
+    if walk_file.exists():
+        blob = storage.Client(project=project).bucket(bucket).blob(walk)
+        blob.cache_control = "public, max-age=300"
+        blob.upload_from_filename(str(walk_file), content_type="image/png")
+
+    for ext, kind in (("png", "image/png"), ("json", "application/json")):
+        rig_file = ROOT / "app" / "static" / "assets" / "npcs" / "rig" / f"{npc['id']}.{ext}"
+        if rig_file.exists():          # found next to the walk sheet: /walk/ -> /rig/
+            blob = storage.Client(project=project).bucket(bucket).blob(f"npcs/rig/{npc['id']}.{ext}")
+            blob.cache_control = "public, max-age=300"
+            blob.upload_from_filename(str(rig_file), content_type=kind)
 
     from app.repository.firestore_repo import FirestoreRepository
     repo = FirestoreRepository(project, os.environ.get("FIRESTORE_DATABASE") or None)
     data = dict(npc)
     data["avatar_url"] = asset_url(gcs_base(bucket), data.pop("avatar"))
+    if walk_file.exists():
+        data["walk_url"] = asset_url(gcs_base(bucket), walk)
     repo.save_npc(NPC(**data))
     for p in pairs:
         repo.save_relationship(Relationship(**p))

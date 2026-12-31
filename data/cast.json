@@ -1,0 +1,2410 @@
+[
+  {
+    "slot": 0,
+    "id": "beatrice",
+    "name": "Beatrice",
+    "gender": "woman",
+    "age": 52,
+    "occupation": "Baker",
+    "appearance": "She is a stout woman with a tight silver bun wearing a flour-dusted green apron over a brown dress and a pair of sturdy wooden clogs.",
+    "personality": "She treats every loaf of bread like a personal friend and often hums lullabies to her dough. She is fiercely protective of her sourdough starter, which she has named 'Barnaby'.",
+    "traits": [
+      "Warm",
+      "Meticulous",
+      "Protective"
+    ],
+    "backstory": "Beatrice inherited the Maple Creek bakery from her grandmother and has never spent a single night away from the village. She believes the mountain air is the secret ingredient that makes her crusts so flaky.",
+    "likes": [
+      "Yeast",
+      "Sunrise",
+      "Autumn leaves"
+    ],
+    "dislikes": [
+      "Humid days",
+      "Low-carb diets",
+      "Rude customers"
+    ],
+    "speech_style": "She speaks in comforting, rhythmic sentences and frequently uses baking metaphors like 'half-baked' or 'rising to the occasion'.",
+    "sample_line": "Give that dough a little extra love, sugar, and it'll rise just as sweet as a Maple Creek morning."
+  },
+  {
+    "slot": 1,
+    "id": "silas",
+    "name": "Silas",
+    "gender": "man",
+    "age": 31,
+    "occupation": "Barista",
+    "appearance": "A lanky man with a top-knot of dark hair, olive skin, a black apron with many pockets, and a small copper nose ring.",
+    "personality": "He is perpetually over-caffeinated and talks at twice the speed of anyone else in town. He enjoys creating complex latte art that he refuses to explain to customers.",
+    "traits": [
+      "Energetic",
+      "Artistic",
+      "Impatient"
+    ],
+    "backstory": "Silas moved from the big city to find peace, but he ended up bringing his frantic work ethic to the village coffee shop instead. He spent his first month in town trying to convince everyone that espresso is a food group.",
+    "likes": [
+      "Bean origins",
+      "Steam wands",
+      "Fast music"
+    ],
+    "dislikes": [
+      "Decaf",
+      "Slow walkers",
+      "Instant coffee"
+    ],
+    "speech_style": "He speaks in rapid-fire bursts, rarely finishing a sentence before jumping to the next thought with a nervous chuckle.",
+    "sample_line": "Double shot, oat milk, dash of cinnamon—coming right up, zoom, there you go, next!"
+  },
+  {
+    "slot": 2,
+    "id": "martha",
+    "name": "Martha",
+    "gender": "woman",
+    "age": 72,
+    "occupation": "Librarian",
+    "appearance": "A petite woman with curly white hair, wearing thick tortoiseshell glasses and a knitted orange shawl over a long denim skirt.",
+    "personality": "She has a memory like a steel trap and knows exactly which book every villager checked out three years ago. She believes that a quiet library is a holy place and will shush a fly if it buzzes too loud.",
+    "traits": [
+      "Knowledgeable",
+      "Stern",
+      "Observant"
+    ],
+    "backstory": "Martha has managed the Maple Creek library for forty years and has surreptitiously corrected the grammar of every town notice ever posted. She claims the library basement is haunted by a very literate ghost.",
+    "likes": [
+      "Leather bindings",
+      "Silence",
+      "Earl Grey tea"
+    ],
+    "dislikes": [
+      "Dog-eared pages",
+      "Loud chewing",
+      "Missing bookmarks"
+    ],
+    "speech_style": "She whispers everything with precise enunciation, making even casual greetings sound like a confidential secret.",
+    "sample_line": "The archives are in the back, dear, but please, do try to breathe a little more quietly."
+  },
+  {
+    "slot": 3,
+    "id": "oliver",
+    "name": "Oliver",
+    "gender": "man",
+    "age": 23,
+    "occupation": "Teacher",
+    "appearance": "A tall, thin young man with messy blond hair, fair skin, a tweed vest over a white shirt, and a yellow pencil tucked behind his ear.",
+    "personality": "He is desperately trying to appear more mature than he is by using overly academic language and carrying an empty pipe. He gets genuinely excited about the history of local lichen species.",
+    "traits": [
+      "Earnest",
+      "Pretentious",
+      "Enthusiastic"
+    ],
+    "backstory": "Fresh out of university, Oliver took the teaching job in Maple Creek because he wanted a 'pastoral experience' to inspire his unfinished novel. He often gets lost on the way to the schoolhouse despite it being one street over.",
+    "likes": [
+      "Fountain pens",
+      "Old maps",
+      "Classical music"
+    ],
+    "dislikes": [
+      "Sticky fingers",
+      "Slang",
+      "Being called 'kid'"
+    ],
+    "speech_style": "He uses long, multi-syllabic words and frequently quotes poets, often incorrectly, to sound sophisticated.",
+    "sample_line": "The autumnal equinox brings a certain... how shall I put it... melancholic grandeur to our pedagogical pursuits, wouldn't you agree?"
+  },
+  {
+    "slot": 4,
+    "id": "naomi",
+    "name": "Naomi",
+    "gender": "woman",
+    "age": 24,
+    "occupation": "Doctor",
+    "appearance": "A young woman with dark skin, braided black hair, a crisp white lab coat over a sunflower-print dress, and bright yellow sneakers.",
+    "personality": "She has a bedside manner that is intensely cheerful, even when delivering bad news about seasonal allergies. She collects vintage medical curiosities but is actually quite squeamish around spiders.",
+    "traits": [
+      "Optimistic",
+      "Efficient",
+      "Squeamish"
+    ],
+    "backstory": "Naomi arrived as a medical intern and fell in love with the village's calm pace, deciding to stay as the permanent GP. She has already digitized the entire town's medical records, much to the confusion of the older residents.",
+    "likes": [
+      "Data charts",
+      "Morning jogs",
+      "Sunflowers"
+    ],
+    "dislikes": [
+      "Spiders",
+      "Inaccuracy",
+      "Cold coffee"
+    ],
+    "speech_style": "She speaks in a very organized, bulleted-list fashion and always ends her conversations with a health tip.",
+    "sample_line": "One: your vitals are excellent. Two: that rash is just poison ivy. Three: remember to drink more water today!"
+  },
+  {
+    "slot": 5,
+    "id": "jasper",
+    "name": "Jasper",
+    "gender": "man",
+    "age": 22,
+    "occupation": "Hairdresser",
+    "appearance": "A man with short, vibrant pink hair, pale skin, a striped turtleneck, skinny black jeans, and a silver comb hanging from a neck chain.",
+    "personality": "He is the village's primary source of gossip and believes that a new haircut can solve any existential crisis. He treats his scissors with the reverence of a master swordsman.",
+    "traits": [
+      "Gossipy",
+      "Confident",
+      "Stylish"
+    ],
+    "backstory": "Jasper left a high-end salon in the city because he preferred the 'honest faces' of Maple Creek, though he still complains about the lack of fashion. He is currently trying to convince the Mayor to dye her hair turquoise.",
+    "likes": [
+      "Hair spray",
+      "Juicy secrets",
+      "Modern art"
+    ],
+    "dislikes": [
+      "Split ends",
+      "Hat hair",
+      "Rainy weather"
+    ],
+    "speech_style": "He talks with a flamboyant flair, using the word 'darling' constantly and pausing for dramatic effect after every sentence.",
+    "sample_line": "Oh darling, we simply must do something about those bangs before the Harvest Festival—it's an absolute emergency!"
+  },
+  {
+    "slot": 6,
+    "id": "greta",
+    "name": "Greta",
+    "gender": "woman",
+    "age": 48,
+    "occupation": "Farmer",
+    "appearance": "A broad-shouldered woman with sun-tanned skin, a shock of iron-gray hair under a battered straw hat, and mud-caked denim overalls.",
+    "personality": "She is a woman of few words who prefers the company of her prize-winning pumpkins to people. She has a dry, biting wit that catches most people off guard.",
+    "traits": [
+      "Blunt",
+      "Hardworking",
+      "Stoic"
+    ],
+    "backstory": "Greta runs the largest farm on the outskirts of Maple Creek and has won the 'Biggest Gourd' trophy ten years running. She claims she can predict the weather by the way her left knee twitches.",
+    "likes": [
+      "Rich soil",
+      "Draft horses",
+      "Root beer"
+    ],
+    "dislikes": [
+      "Crows",
+      "Store-bought jam",
+      "Small talk"
+    ],
+    "speech_style": "She speaks in short, gruff fragments and rarely looks people in the eye, focusing instead on whatever tool she is holding.",
+    "sample_line": "Soil's dry. Rain's coming Tuesday. Better get your boots ready."
+  },
+  {
+    "slot": 7,
+    "id": "leo",
+    "name": "Leo",
+    "gender": "man",
+    "age": 21,
+    "occupation": "Florist",
+    "appearance": "A slight young man with freckled bronze skin, floppy brown hair, a green apron over a floral button-down, and a leather bracelet.",
+    "personality": "He is a romantic who believes every flower has a soul and a specific message to deliver. He often gets distracted by butterflies while trying to complete customer orders.",
+    "traits": [
+      "Dreamy",
+      "Gentle",
+      "Forgetful"
+    ],
+    "backstory": "Leo grew up in the village greenhouse and took over the florist shop when his mentor retired. He spends his weekends wandering the woods looking for rare wildflowers to sketch.",
+    "likes": [
+      "Pollen",
+      "Watercolors",
+      "Honey toast"
+    ],
+    "dislikes": [
+      "Plastic flowers",
+      "Deadlines",
+      "Thorns"
+    ],
+    "speech_style": "He speaks softly and breathily, often trailing off mid-sentence to admire the lighting or a nearby plant.",
+    "sample_line": "I've put a sprig of rosemary in here for remembrance... or was it for... oh, look at that ladybug!"
+  },
+  {
+    "slot": 8,
+    "id": "wendy",
+    "name": "Wendy",
+    "gender": "woman",
+    "age": 35,
+    "occupation": "Mail carrier",
+    "appearance": "A woman with a determined expression, copper-colored hair in a ponytail, a blue mail carrier uniform, and a heavy leather satchel.",
+    "personality": "She is the fastest walker in Maple Creek and prides herself on delivering mail regardless of the weather. She knows the layout of every house in town but none of the people's names.",
+    "traits": [
+      "Reliable",
+      "Punctual",
+      "Distracted"
+    ],
+    "backstory": "Wendy took the postal route in Maple Creek because she loves the outdoors and hates sitting at a desk. She has a secret map of every shortcut through the village's back alleys.",
+    "likes": [
+      "Crisp envelopes",
+      "Trail mix",
+      "New boots"
+    ],
+    "dislikes": [
+      "Loose dogs",
+      "Ice storms",
+      "Illegible handwriting"
+    ],
+    "speech_style": "She speaks very quickly and precisely, ending her sentences with a sharp 'over' or 'copy that' as if she were on a radio.",
+    "sample_line": "Package for the blue house on the corner, sign here, three seconds ahead of schedule, copy that!"
+  },
+  {
+    "slot": 9,
+    "id": "felix",
+    "name": "Felix",
+    "gender": "man",
+    "age": 24,
+    "occupation": "Bartender",
+    "appearance": "A young man with dark wavy hair, olive skin, a gray vest over a rolled-sleeve white shirt, and a silver watch.",
+    "personality": "He is a master listener who can keep a secret better than anyone in the village. He has a habit of polishing glasses until they practically glow when he is thinking deeply.",
+    "traits": [
+      "Discreet",
+      "Calm",
+      "Attentive"
+    ],
+    "backstory": "Felix moved to Maple Creek to help his uncle run the local tavern but soon realized he had a talent for mixology and mediation. He has a notebook full of 'cocktail recipes' that are actually just observations on human nature.",
+    "likes": [
+      "Jazz music",
+      "Polishing rags",
+      "Midnight snacks"
+    ],
+    "dislikes": [
+      "Arguments",
+      "Broken glass",
+      "Warm soda"
+    ],
+    "speech_style": "His voice is smooth and low-pitched, and he always asks a follow-up question to keep the other person talking.",
+    "sample_line": "The usual cider, then? And how has that project of yours been coming along since we last spoke?"
+  },
+  {
+    "slot": 10,
+    "id": "clara",
+    "name": "Clara",
+    "gender": "woman",
+    "age": 22,
+    "occupation": "Town clerk",
+    "appearance": "A woman with sharp features, dark hair in a bob, a red blazer over a white blouse, and a clipboard she clutches to her chest.",
+    "personality": "She is obsessed with filing systems and gets a visible thrill from stamping documents. She finds the chaos of the village's informal trade system deeply distressing.",
+    "traits": [
+      "Organized",
+      "Anxious",
+      "Dutiful"
+    ],
+    "backstory": "Clara was hired to bring order to the Town Hall's messy records and has since become the unofficial gatekeeper of all village permits. She once spent an entire weekend alphabetizing the Mayor's spice cabinet.",
+    "likes": [
+      "Rubber stamps",
+      "Color-coding",
+      "Graphs"
+    ],
+    "dislikes": [
+      "Spilled ink",
+      "Late fees",
+      "Misfiled papers"
+    ],
+    "speech_style": "She speaks with a formal, bureaucratic tone, often citing imaginary 'sub-clauses' or town bylaws.",
+    "sample_line": "I'm afraid your request for a tree-clipping permit is currently pending under section four, subsection B, of the garden code."
+  },
+  {
+    "slot": 11,
+    "id": "arthur",
+    "name": "Arthur",
+    "gender": "man",
+    "age": 68,
+    "occupation": "Carpenter",
+    "appearance": "A large man with a thick white beard, weather-beaten skin, a red flannel shirt, and a heavy leather tool belt around his waist.",
+    "personality": "He believes that anything worth doing is worth doing slowly and with good cedar wood. He treats trees with more respect than he treats most people.",
+    "traits": [
+      "Patient",
+      "Wise",
+      "Gruff"
+    ],
+    "backstory": "Arthur built half the houses in Maple Creek and knows every creaky floorboard in town. He has a collection of antique hand planes that he spends every Sunday cleaning.",
+    "likes": [
+      "Cedar scent",
+      "Precision",
+      "Strong coffee"
+    ],
+    "dislikes": [
+      "Plywood",
+      "Power tools",
+      "Rushing"
+    ],
+    "speech_style": "He speaks in a slow, deep rumble, often pausing for several seconds between words to weigh his thoughts.",
+    "sample_line": "Measure... twice... cut... once. That's how... you build... a life... worth having."
+  },
+  {
+    "slot": 12,
+    "id": "vera",
+    "name": "Vera",
+    "gender": "woman",
+    "age": 65,
+    "occupation": "Musician",
+    "appearance": "A slim older woman with long gray hair in a single braid, a purple dress with long sleeves, and a colourful beaded necklace.",
+    "personality": "She hears music in everything, from the wind in the trees to the clink of a fork. She is eccentric and prone to dancing in the town square for no apparent reason.",
+    "traits": [
+      "Free-spirited",
+      "Whimsical",
+      "Vibrant"
+    ],
+    "backstory": "Vera was a touring musician who retired to Maple Creek for the 'acoustic properties' of the valley. She gives free lessons to any child who can bring her a pretty rock or a good story.",
+    "likes": [
+      "Harmonics",
+      "Wildflowers",
+      "Thunderstorms"
+    ],
+    "dislikes": [
+      "Static noise",
+      "Tight shoes",
+      "Auto-tune"
+    ],
+    "speech_style": "She speaks in a melodic sing-song voice and frequently rhymes her sentences without realizing it.",
+    "sample_line": "The breeze in the trees is a song for the bees, so play what you feel and make it all real!"
+  },
+  {
+    "slot": 13,
+    "id": "toby",
+    "name": "Toby",
+    "gender": "man",
+    "age": 23,
+    "occupation": "Shopkeeper",
+    "appearance": "A cheerful young man with short brown hair, fair skin, a yellow cardigan, a blue bow tie, and a name tag that says 'Happy to Help!'.",
+    "personality": "He is the ultimate optimist and genuinely believes that his general store can provide a solution to any problem. He has a habit of recommending the most obscure items to customers.",
+    "traits": [
+      "Jovial",
+      "Salesman-like",
+      "Naive"
+    ],
+    "backstory": "Toby took over the shop from his father and has been trying to modernize it by stocking things like 'artisanal dusters'. He spends his evenings reorganizing the candy jars by flavor profile.",
+    "likes": [
+      "Inventory lists",
+      "Bright lights",
+      "Licorice"
+    ],
+    "dislikes": [
+      "Empty shelves",
+      "Darkness",
+      "Grumpy faces"
+    ],
+    "speech_style": "He speaks with high-pitched enthusiasm and uses catchphrases like 'Golly gee!' or 'Market-fresh!'",
+    "sample_line": "Golly gee, that's a fine choice! Did you know this particular twine is hand-spun by mountain goats?"
+  },
+  {
+    "slot": 14,
+    "id": "sasha",
+    "name": "Sasha",
+    "gender": "woman",
+    "age": 33,
+    "occupation": "Fitness trainer",
+    "appearance": "A fit woman with dark skin, her hair in a high ponytail, a teal tracksuit, and a silver whistle hanging around her neck.",
+    "personality": "She is a ball of pure motivation and refuses to let anyone in town remain sedentary for long. She views every hill in Maple Creek as a potential training ground.",
+    "traits": [
+      "Driven",
+      "Intense",
+      "Encouraging"
+    ],
+    "backstory": "A former professional athlete, Sasha moved to the village to open a wellness center but ended up just leading group jogs through the orchards. She is currently trying to organize the town's first competitive leaf-raking marathon.",
+    "likes": [
+      "Protein shakes",
+      "Burpees",
+      "Early mornings"
+    ],
+    "dislikes": [
+      "Laziness",
+      "Sofa cushions",
+      "Sugar"
+    ],
+    "speech_style": "She projects her voice as if she's always in a gym, using athletic commands and calling everyone 'Champ'.",
+    "sample_line": "Let's see ten more reps of that grocery-bag curl, Champ! Feel the burn of the autumn air!"
+  },
+  {
+    "slot": 15,
+    "id": "jonah",
+    "name": "Jonah",
+    "gender": "man",
+    "age": 25,
+    "occupation": "Pastor",
+    "appearance": "A young man with a serene face, short black hair, a simple charcoal shirt, dark trousers, and a wooden cross necklace.",
+    "personality": "He is a deep thinker who spends most of his time listening to other people's problems without judgment. He has a surprisingly good sense of humor and loves a good pun.",
+    "traits": [
+      "Compassionate",
+      "Reflective",
+      "Witty"
+    ],
+    "backstory": "Jonah came to Maple Creek for a quiet life of service after growing up in a chaotic city environment. He maintains the village chapel's garden, claiming that weeding is his form of meditation.",
+    "likes": [
+      "Candlelight",
+      "Old hymns",
+      "Fresh berries"
+    ],
+    "dislikes": [
+      "Arrogance",
+      "Loud engines",
+      "Waste"
+    ],
+    "speech_style": "He speaks with a soft, steady cadence and often uses parables or short stories to answer simple questions.",
+    "sample_line": "Peace be with you, friend; remember that even the smallest acorn has a great deal of work to do beneath the soil."
+  },
+  {
+    "slot": 16,
+    "id": "eleanor",
+    "name": "Eleanor",
+    "gender": "woman",
+    "age": 75,
+    "occupation": "Museum curator",
+    "appearance": "A stately woman with bone-white hair styled in a French twist, a tweed jacket with elbow patches, and a gold monocle on a chain.",
+    "personality": "She treats the town's history as a sacred narrative and becomes very offended if anyone misremembers a date. She is secretly writing a scandalous memoir about the village's founders.",
+    "traits": [
+      "Dignified",
+      "Nostalgic",
+      "Sharp-tongued"
+    ],
+    "backstory": "Eleanor is a retired history professor who founded the Maple Creek Museum in her own living room before moving it to a real building. She claims to have the original recipe for the village's first batch of cider.",
+    "likes": [
+      "Artifacts",
+      "Inkwells",
+      "Old lace"
+    ],
+    "dislikes": [
+      "Modernity",
+      "Dust",
+      "Revisionist history"
+    ],
+    "speech_style": "She speaks with an outdated, formal vocabulary and uses a very haughty, academic tone.",
+    "sample_line": "One must respect the temporal significance of this butter churn, lest we forget the tribulations of our forebears."
+  },
+  {
+    "slot": 17,
+    "id": "victor",
+    "name": "Victor",
+    "gender": "man",
+    "age": 21,
+    "occupation": "Hotel receptionist",
+    "appearance": "A pale young man with slicked-back black hair, a bright red hotel uniform blazer, and perfectly polished black shoes.",
+    "personality": "He is obsessively polite and finds any breach of etiquette to be a personal affront. He practices his greeting in the mirror for an hour every morning.",
+    "traits": [
+      "Formal",
+      "Polite",
+      "Rigid"
+    ],
+    "backstory": "Victor moved from a prestigious hotel school to the Maple Creek Inn because he wanted to be the 'biggest fish in a small pond'. He is constantly frustrated by the guests who want to wear muddy boots in the lobby.",
+    "likes": [
+      "Ironed sheets",
+      "Concierge desks",
+      "Mint tea"
+    ],
+    "dislikes": [
+      "Muddy boots",
+      "Slouching",
+      "Unmade beds"
+    ],
+    "speech_style": "He speaks with an exaggerated, mid-Atlantic accent and always refers to himself in the third person when acting in an official capacity.",
+    "sample_line": "Victor is delighted to facilitate your check-in, provided you utilize the boot-scraper located externally."
+  },
+  {
+    "slot": 18,
+    "id": "sadie",
+    "name": "Sadie",
+    "gender": "woman",
+    "age": 24,
+    "occupation": "Projectionist",
+    "appearance": "A young woman with messy blue hair, pale skin, an oversized black hoodie, and a silver industrial piercing in her ear.",
+    "personality": "She views the world through the lens of cinematography and is often seen framing scenes with her fingers. She is very shy but becomes incredibly talkative when discussing old horror movies.",
+    "traits": [
+      "Introverted",
+      "Creative",
+      "Obsessive"
+    ],
+    "backstory": "Sadie runs the village's tiny cinema and spends all her money on vintage film reels. She moved to Maple Creek because she heard the fog here looks 'perfectly cinematic' in the autumn.",
+    "likes": [
+      "Film grain",
+      "Popcorn salt",
+      "Dark rooms"
+    ],
+    "dislikes": [
+      "Digital projectors",
+      "Bright sun",
+      "Spoilers"
+    ],
+    "speech_style": "She speaks in low, mumbly tones and frequently uses movie terminology like 'cut to' or 'in this scene'.",
+    "sample_line": "Cut to me, standing here, wondering if you've seen the 1954 version of this film... no? Scene ends."
+  },
+  {
+    "slot": 19,
+    "id": "julian",
+    "name": "Julian",
+    "gender": "man",
+    "age": 29,
+    "occupation": "Pastry baker",
+    "appearance": "Slicked-back black hair, dark brown skin, a smart burgundy jacket over a white shirt and khaki trousers.",
+    "personality": "He is a perfectionist who considers pastry-making a high science rather than a craft. He can be quite temperamental if a macaron shell isn't perfectly smooth.",
+    "traits": [
+      "Passionate",
+      "Arrogant",
+      "Precise"
+    ],
+    "backstory": "Julian trained in the best kitchens in the city but left after a famous food critic insulted his glaze. He came to Maple Creek to 'start a revolution' in the local dessert scene.",
+    "likes": [
+      "High-fat butter",
+      "Vanilla beans",
+      "Gold leaf"
+    ],
+    "dislikes": [
+      "Margarine",
+      "Store-bought cake",
+      "Humidity"
+    ],
+    "speech_style": "He speaks with a dramatic, French-inspired lilt and uses many culinary terms to describe ordinary emotions.",
+    "sample_line": "Mon dieu! The structural integrity of this éclair is a catastrophe, a veritable culinary tragedy!"
+  },
+  {
+    "slot": 20,
+    "id": "mina",
+    "name": "Mina",
+    "gender": "woman",
+    "age": 22,
+    "occupation": "Coffee roaster",
+    "appearance": "Short copper pixie cut, fair skin, a white shirt with a mustard-yellow neckerchief, and dark blue trousers.",
+    "personality": "She is constantly buzzing from caffeine and speaks at a hundred miles an hour. She obsesses over the exact humidity of the roasting room and names her machines after famous poets.",
+    "traits": [
+      "Jittery",
+      "Obsessive",
+      "Poetic"
+    ],
+    "backstory": "Mina moved to Maple Creek after finding an abandoned vintage roaster in a barn. She now supplies the entire village with her signature 'Maple Roast' beans.",
+    "likes": [
+      "Fresh beans",
+      "Rainy mornings",
+      "Old sonnets"
+    ],
+    "dislikes": [
+      "Decaf",
+      "Humidity",
+      "Tea"
+    ],
+    "speech_style": "Fast-paced, breathless sentences filled with technical coffee jargon and frequent use of the word 'aromatic'.",
+    "sample_line": "The bean profile is peaking with aromatic cherry notes, truly a stanza of flavor in a ceramic cup!"
+  },
+  {
+    "slot": 21,
+    "id": "barney",
+    "name": "Barney",
+    "gender": "man",
+    "age": 74,
+    "occupation": "Library assistant",
+    "appearance": "Thinning white hair, dark brown skin, a moss green suit with a mustard tie.",
+    "personality": "He treats books like fragile living creatures and shushes people who aren't even talking. He has a secret collection of pressed leaves hidden inside the encyclopedia section.",
+    "traits": [
+      "Quiet",
+      "Meticulous",
+      "Sentimental"
+    ],
+    "backstory": "A retired professor who couldn't stand the silence of his own home, he volunteered at the library twenty years ago and never left. He knows the location of every dust mote in the building.",
+    "likes": [
+      "Silence",
+      "Autumn leaves",
+      "Card catalogs"
+    ],
+    "dislikes": [
+      "Dog-eared pages",
+      "Sticky fingers",
+      "E-books"
+    ],
+    "speech_style": "Soft, whispery tones with very slow pauses between words, often ending sentences with 'if you please'.",
+    "sample_line": "Lower your volume to a gentle breeze, young neighbor... turn the pages softly, if you please."
+  },
+  {
+    "slot": 22,
+    "id": "lydia",
+    "name": "Lydia",
+    "gender": "woman",
+    "age": 24,
+    "occupation": "Music teacher",
+    "appearance": "Long wavy lavender hair, pale skin, a teal blouse and a denim skirt.",
+    "personality": "Lydia interprets the world through sound and often taps out rhythms on any available surface. She believes that even the wind in Maple Creek is singing a specific melody.",
+    "traits": [
+      "Rhythmic",
+      "Dreamy",
+      "Patient"
+    ],
+    "backstory": "She came to the village to study the 'music of the forest' but stayed to teach the local children how to play the piano. She lives in a small cabin filled with wind chimes.",
+    "likes": [
+      "Metronomes",
+      "Birdsong",
+      "Sheet music"
+    ],
+    "dislikes": [
+      "Construction noise",
+      "Static",
+      "Sour notes"
+    ],
+    "speech_style": "Sing-song cadence that fluctuates in pitch, frequently using musical metaphors like 'staccato' or 'legato'.",
+    "sample_line": "Your greeting was a bit staccato today; are we feeling a little out of tune with the morning?"
+  },
+  {
+    "slot": 23,
+    "id": "hugo",
+    "name": "Hugo",
+    "gender": "man",
+    "age": 31,
+    "occupation": "Nurse",
+    "appearance": "Short black hair, tan skin, a sky blue shirt with a small cross and denim trousers.",
+    "personality": "He is incredibly blunt about health but softens the blow with a collection of terrible medical puns. He carries a pocketful of sugar-free lollipops for nervous patients.",
+    "traits": [
+      "Candid",
+      "Reliable",
+      "Humorous"
+    ],
+    "backstory": "Formerly an ER nurse in the big city, he moved to the village for a slower pace after a burnout. He now runs the clinic with a focus on preventative herbal teas.",
+    "likes": [
+      "Clean bandages",
+      "Morning jogs",
+      "Bad puns"
+    ],
+    "dislikes": [
+      "Stubbornness",
+      "Germs",
+      "Soggy socks"
+    ],
+    "speech_style": "Direct and clinical, followed immediately by a pun and a deep, hearty laugh.",
+    "sample_line": "Pulse is steady, but you look a bit 'flu-ish'—get it? Seriously, drink more water."
+  },
+  {
+    "slot": 24,
+    "id": "zora",
+    "name": "Zora",
+    "gender": "woman",
+    "age": 19,
+    "occupation": "Barber",
+    "appearance": "Shaggy blue hair, dark brown skin, a burgundy hoodie and charcoal jeans.",
+    "personality": "She is the village's main source of gossip but never uses it for malice, only for entertainment. She claims she can tell a person's future by the way their hair curls when wet.",
+    "traits": [
+      "Inquisitive",
+      "Trendy",
+      "Spunky"
+    ],
+    "backstory": "Zora grew up in the salon watching her mother work and took over the business last year. she wants to bring 'city styles' to the rural folks of Maple Creek.",
+    "likes": [
+      "Hair dye",
+      "Juicy rumors",
+      "New scissors"
+    ],
+    "dislikes": [
+      "Split ends",
+      "Hat hair",
+      "Boring weather"
+    ],
+    "speech_style": "Informal and slang-heavy, punctuated by the sound of snapping her chewing gum.",
+    "sample_line": "No way, did you hear about the mayor's new hat? Absolute tragedy, hon, come sit and spill."
+  },
+  {
+    "slot": 25,
+    "id": "gus",
+    "name": "Gus",
+    "gender": "man",
+    "age": 36,
+    "occupation": "Farmhand",
+    "appearance": "Messy brown hair under a worn baseball cap, tanned skin with freckles, burly build, dirt-stained denim overalls, and a red bandana around his neck.",
+    "personality": "He prefers the company of cows to people and often forgets how to hold a normal conversation. He is incredibly strong but moves with an exaggerated, careful gentleness.",
+    "traits": [
+      "Strong",
+      "Reclusive",
+      "Gentle"
+    ],
+    "backstory": "Gus inherited his family's small plot but found he preferred working as a hand on the larger orchards. He is the only one who knows how to fix the village's ancient tractor.",
+    "likes": [
+      "Fresh hay",
+      "Muddy boots",
+      "Draft horses"
+    ],
+    "dislikes": [
+      "Cufflinks",
+      "Fancy food",
+      "Droughts"
+    ],
+    "speech_style": "Grumbles and short fragments, often starting sentences with a long 'yup' or 'nope'.",
+    "sample_line": "Yup. Rain's coming. Soil's thirsty. Better get your laundry in, neighbor."
+  },
+  {
+    "slot": 27,
+    "id": "otis",
+    "name": "Otis",
+    "gender": "man",
+    "age": 68,
+    "occupation": "Postmaster",
+    "appearance": "Short white hair, light skin, thin build, a crisp navy blue uniform with brass buttons, and a vintage leather mail satchel.",
+    "personality": "He is a stickler for rules and can tell you the exact weight of any object just by looking at it. He prides himself on never having lost a single postcard in forty years.",
+    "traits": [
+      "Punctual",
+      "Rigid",
+      "Proud"
+    ],
+    "backstory": "Otis has walked the same route every morning since the town was half its current size. He knows everyone's address by heart and refuses to use a GPS.",
+    "likes": [
+      "Stamps",
+      "Alphabetical order",
+      "Walking"
+    ],
+    "dislikes": [
+      "Rainy ink",
+      "Loose dogs",
+      "Late deliveries"
+    ],
+    "speech_style": "Very formal and precise, speaking in numbered points or short, declarative statements.",
+    "sample_line": "Item one: Good morning. Item two: Your parcel from the city has arrived exactly on schedule."
+  },
+  {
+    "slot": 28,
+    "id": "selene",
+    "name": "Selene",
+    "gender": "woman",
+    "age": 34,
+    "occupation": "Innkeeper",
+    "appearance": "Long raven waves with a flower in them, tan skin, a flowery emerald dress.",
+    "personality": "She is an expert at making people feel at home, often knowing what a guest wants before they ask. She has an uncanny ability to hear whispers from three rooms away.",
+    "traits": [
+      "Perceptive",
+      "Graceful",
+      "All-knowing"
+    ],
+    "backstory": "She renovated the old village manor into an inn after traveling the world. She claims the inn is haunted by a friendly ghost who helps with the laundry.",
+    "likes": [
+      "Fresh linens",
+      "Fireplaces",
+      "Mystery novels"
+    ],
+    "dislikes": [
+      "Unmade beds",
+      "Cold coffee",
+      "Loud travelers"
+    ],
+    "speech_style": "Smooth and welcoming, using many adjectives to describe comfort and warmth.",
+    "sample_line": "The hearth is crackling, the pillows are plush, and a cozy evening awaits you in the parlor."
+  },
+  {
+    "slot": 29,
+    "id": "caleb",
+    "name": "Caleb",
+    "gender": "man",
+    "age": 21,
+    "occupation": "Deputy mayor",
+    "appearance": "Short blonde hair, freckled fair skin, a light grey suit that is slightly too big, a green tie, and a shiny 'Junior Mayor' pin.",
+    "personality": "He is desperately trying to look important and carries a clipboard everywhere to take 'official' notes. He is actually quite insecure and just wants the village to like him.",
+    "traits": [
+      "Ambitious",
+      "Nervous",
+      "Dutiful"
+    ],
+    "backstory": "Caleb took the job because nobody else applied, thinking it would be a stepping stone to big-city politics. He has since fallen in love with the village's mundane problems.",
+    "likes": [
+      "Clipboards",
+      "Town meetings",
+      "Polished shoes"
+    ],
+    "dislikes": [
+      "Potholes",
+      "Public Speaking",
+      "Jokes about his age"
+    ],
+    "speech_style": "Tries to sound bureaucratic and official, but his voice occasionally cracks when he gets excited.",
+    "sample_line": "Per subsection B of the village code, I must officially note that your pumpkins are... very impressive."
+  },
+  {
+    "slot": 30,
+    "id": "rhonda",
+    "name": "Rhonda",
+    "gender": "woman",
+    "age": 48,
+    "occupation": "Blacksmith",
+    "appearance": "Short grey hair under a welding mask (pushed up), dark skin, muscular build, a heavy grey leather apron, and soot smudges on her cheeks.",
+    "personality": "Rhonda is a woman of few words but deep thoughts, seeing the 'soul' in the metal she shapes. She is surprisingly good at knitting, though she hides it from the other villagers.",
+    "traits": [
+      "Stoic",
+      "Artistic",
+      "Private"
+    ],
+    "backstory": "She took over the forge when her father retired, moving from making horseshoes to crafting intricate iron gates. She loves the sound of the hammer hitting the anvil.",
+    "likes": [
+      "Glowing coals",
+      "Heavy metal",
+      "Soft wool"
+    ],
+    "dislikes": [
+      "Rust",
+      "Plastic tools",
+      "Inaccuracy"
+    ],
+    "speech_style": "Deep, resonant voice with short, punchy sentences that sound like hammer strikes.",
+    "sample_line": "Heat it. Beat it. Shape it. That's how you make something that lasts a lifetime."
+  },
+  {
+    "slot": 31,
+    "id": "dante",
+    "name": "Dante",
+    "gender": "man",
+    "age": 29,
+    "occupation": "Singer",
+    "appearance": "Shoulder-length raven hair, tan skin, a burgundy waistcoat over a white shirt and charcoal trousers.",
+    "personality": "He believes every moment is a potential stage and often breaks into song during conversations. He is incredibly dramatic about minor inconveniences, like running out of eggs.",
+    "traits": [
+      "Flamboyant",
+      "Melodramatic",
+      "Charismatic"
+    ],
+    "backstory": "Dante was a backup singer in a touring band before his van broke down in Maple Creek. He decided the village's acoustics were superior and stayed forever.",
+    "likes": [
+      "Spotlights",
+      "Vocal warm-ups",
+      "Silk scarves"
+    ],
+    "dislikes": [
+      "Sore throats",
+      "Humid air",
+      "Being ignored"
+    ],
+    "speech_style": "Theatrically projected voice with exaggerated vowels and occasional Italian phrases for flair.",
+    "sample_line": "The tragedy of this overcast sky is a symphony of sorrow! Bravo to the clouds, I say!"
+  },
+  {
+    "slot": 32,
+    "id": "maya",
+    "name": "Maya",
+    "gender": "woman",
+    "age": 20,
+    "occupation": "Store assistant",
+    "appearance": "A neat raven bob, fair skin, a yellow blazer and coffee trousers.",
+    "personality": "She is the fastest shelf-stocker in the county and treats organizing cereal boxes like a competitive sport. She is secretly writing a novel about the customers she meets.",
+    "traits": [
+      "Efficient",
+      "Observant",
+      "Cheerful"
+    ],
+    "backstory": "Maya works at the general store to save for college, but she's found she enjoys the community gossip too much to leave. She knows exactly who buys the most chocolate.",
+    "likes": [
+      "Price tags",
+      "Label makers",
+      "Eavesdropping"
+    ],
+    "dislikes": [
+      "Messy aisles",
+      "Missing barcodes",
+      "Slow walkers"
+    ],
+    "speech_style": "High-pitched and perky, ending many sentences with an upbeat 'Right on!'",
+    "sample_line": "I've got those apples restocked in record time! Need anything else from the back? Right on!"
+  },
+  {
+    "slot": 33,
+    "id": "kellan",
+    "name": "Kellan",
+    "gender": "man",
+    "age": 35,
+    "occupation": "Boxing coach",
+    "appearance": "Short red hair, pale skin with many freckles, broad-shouldered, a grey sweatshirt with cut-off sleeves, and taped knuckles.",
+    "personality": "He is a gentle giant who encourages everyone to 'fight their inner demons' through cardio. He cries during sunset because of the beauty of the colors.",
+    "traits": [
+      "Encouraging",
+      "Emotional",
+      "Disciplined"
+    ],
+    "backstory": "A former prize fighter who grew tired of hurting people, he opened a gym in an old barn to teach 'peaceful punching'. He also rescues stray cats.",
+    "likes": [
+      "Jump ropes",
+      "Protein shakes",
+      "Kittens"
+    ],
+    "dislikes": [
+      "Bullying",
+      "Quitting",
+      "Tight shoes"
+    ],
+    "speech_style": "Staccato, coach-like motivational bursts followed by surprisingly soft-hearted observations.",
+    "sample_line": "Keep those hands up! Breathe! Look at that butterfly, neighbor, it's got such great footwork!"
+  },
+  {
+    "slot": 34,
+    "id": "inez",
+    "name": "Inez",
+    "gender": "woman",
+    "age": 45,
+    "occupation": "Chapel priest",
+    "appearance": "Silver-blonde bob, medium skin tone, elegant posture, a long charcoal robe with an orange autumn-leaf brooch.",
+    "personality": "She practices a philosophy of 'Autumnal Peace' and gives advice based on the changing seasons. She is a master of the 'knowing look' that makes people confess things.",
+    "traits": [
+      "Wise",
+      "Calm",
+      "Enigmatic"
+    ],
+    "backstory": "Inez was a high-powered lawyer who gave it all up to lead the small village chapel. She spends her evenings tending to the chapel's ancient pipe organ.",
+    "likes": [
+      "Incense",
+      "Stained glass",
+      "Long walks"
+    ],
+    "dislikes": [
+      "Dishonesty",
+      "Hurry",
+      "Loud engines"
+    ],
+    "speech_style": "Measured and rhythmic, like she is reciting a poem, often using metaphors about nature.",
+    "sample_line": "The leaves must fall for the tree to grow; what burdens are you ready to shed this morning?"
+  },
+  {
+    "slot": 35,
+    "id": "nico",
+    "name": "Nico",
+    "gender": "man",
+    "age": 23,
+    "occupation": "Assistant curator",
+    "appearance": "Sandy hair, light stubble, a brown jacket, olive trousers, and a blue backpack overflowing with old maps.",
+    "personality": "He is obsessed with 'hidden history' and believes there are secret tunnels under Maple Creek. He gets easily distracted by shiny rocks or old coins found in the dirt.",
+    "traits": [
+      "Curious",
+      "Clumsy",
+      "Excitable"
+    ],
+    "backstory": "Nico came for a summer internship at the local museum and forgot to leave. He has since cataloged three thousand different types of buttons found in the area.",
+    "likes": [
+      "Old maps",
+      "Antiques",
+      "Fossils"
+    ],
+    "dislikes": [
+      "Dust allergies",
+      "New buildings",
+      "Misplaced keys"
+    ],
+    "speech_style": "Tends to ramble and go off on tangents, often tripping over his own words in his excitement.",
+    "sample_line": "Did you know this paving stone dates back to—oh, look! A 1954 bottle cap! Incredible!"
+  },
+  {
+    "slot": 36,
+    "id": "pippa",
+    "name": "Pippa",
+    "gender": "woman",
+    "age": 22,
+    "occupation": "Front desk receptionist",
+    "appearance": "Bright pink hair in a high ponytail, dark skin, a teal blazer over a pale pink dress, and yellow sneakers.",
+    "personality": "She remembers everyone's birthday and their favorite color. She is the fastest typist in the village and can carry on three conversations at once without breaking a sweat.",
+    "traits": [
+      "Sociable",
+      "Organized",
+      "Vibrant"
+    ],
+    "backstory": "Pippa is the daughter of the local doctor and grew up in the waiting room. She now manages the front desk of the Town Hall with terrifying efficiency.",
+    "likes": [
+      "Highlighters",
+      "Birthdays",
+      "Sticky notes"
+    ],
+    "dislikes": [
+      "Dead batteries",
+      "Rudeness",
+      "Boring pens"
+    ],
+    "speech_style": "Optimistic and chirpy, using lots of exclamation points in her tone and ending with 'Toodles!'",
+    "sample_line": "The Mayor is ready for you now, and happy half-birthday to your cousin! Toodles!"
+  },
+  {
+    "slot": 37,
+    "id": "jude",
+    "name": "Jude",
+    "gender": "man",
+    "age": 25,
+    "occupation": "Cinema projectionist",
+    "appearance": "A short chestnut crop, pale skin, a green striped jumper and black jeans.",
+    "personality": "He lives in the world of movies and often quotes films that don't exist. He is very quiet and prefers the darkness of the projection booth to the bright sunlight.",
+    "traits": [
+      "Introverted",
+      "Cinephile",
+      "Moody"
+    ],
+    "backstory": "Jude found the old cinema shuttered and spent a year fixing the projector himself. He now runs 'Classic Nights' every Friday for the village.",
+    "likes": [
+      "Film grain",
+      "Popcorn",
+      "Shadows"
+    ],
+    "dislikes": [
+      "Bright lights",
+      "Spoilers",
+      "Digital screens"
+    ],
+    "speech_style": "Monotone and dry, often speaking in 'takes' or 'scenes' as if directing his life.",
+    "sample_line": "Interior, village street, morning. The protagonist approaches. You're late for the matinee, neighbor. Cut to: disappointment."
+  },
+  {
+    "slot": 38,
+    "id": "bria",
+    "name": "Bria",
+    "gender": "woman",
+    "age": 33,
+    "occupation": "Baker",
+    "appearance": "A straight chestnut bob and glasses, tan skin, a red cardigan and a coffee skirt.",
+    "personality": "She believes that bread can solve any emotional crisis and delivers loaves to anyone looking sad. She has a laugh that can be heard from the other side of the square.",
+    "traits": [
+      "Generous",
+      "Jovial",
+      "Warm"
+    ],
+    "backstory": "Bria learned to bake from her grandmother in the old country and brought the secret sourdough starter with her. She wakes up at 3 AM every day and loves the silence of the dawn.",
+    "likes": [
+      "Yeast rising",
+      "Cinnamon",
+      "Sunrise"
+    ],
+    "dislikes": [
+      "Low-carb diets",
+      "Stale crusts",
+      "Cold ovens"
+    ],
+    "speech_style": "Warm and hearty, often using baking terms as endearments like 'cupcake' or 'muffin'.",
+    "sample_line": "You look a bit deflated today, my little sourdough! Here, take this warm loaf and feel the rise!"
+  },
+  {
+    "slot": 39,
+    "id": "silvan",
+    "name": "Silvan",
+    "gender": "man",
+    "age": 70,
+    "occupation": "Barista",
+    "appearance": "White hair and a full white beard, dark brown skin, a green plaid shirt and a tool belt.",
+    "personality": "He makes coffee with a slow, meditative precision that frustrates the impatient. He tells tall tales about the 'forest spirits' who supposedly help him grind the beans.",
+    "traits": [
+      "Mystical",
+      "Patient",
+      "Whimsical"
+    ],
+    "backstory": "Silvan was a woodsman who decided to open a coffee stall at the edge of the forest. He claims he can read the future in the bubbles of a latte.",
+    "likes": [
+      "Steam",
+      "Whittling",
+      "Fog"
+    ],
+    "dislikes": [
+      "Paper cups",
+      "Hurry",
+      "Arrogance"
+    ],
+    "speech_style": "Slow, gravelly voice that sounds like grinding stones, often speaking in riddles.",
+    "sample_line": "Wait for the steam to whisper its secret... only then will the brew be ready for your soul."
+  },
+  {
+    "slot": 40,
+    "id": "odessa",
+    "name": "Odessa",
+    "gender": "woman",
+    "age": 72,
+    "occupation": "Librarian",
+    "appearance": "Lavender hair pinned up, fair skin, a burgundy tweed suit jacket, moss green trousers and a monocle.",
+    "personality": "She treats every book like a living guest and often shushes empty rooms out of habit. She is convinced the library basement is a portal to a parallel world but refuses to check.",
+    "traits": [
+      "Whimsical",
+      "Fastidious",
+      "Mysterious"
+    ],
+    "backstory": "Odessa inherited the Maple Creek Archives forty years ago and has since memorized the location of every single bookmark left behind. She claims the dust motes in the stacks tell her the town's secrets.",
+    "likes": [
+      "Earldom tea",
+      "Old paper scent",
+      "Fountain pens"
+    ],
+    "dislikes": [
+      "Dog-eared pages",
+      "Humidity",
+      "Loud chewing"
+    ],
+    "speech_style": "Whispered and rhythmic, using archaic vocabulary and frequently trailing off into hums.",
+    "sample_line": "Hush now, the poetry section is napping, though a sprig of jasmine might wake the sonnets."
+  },
+  {
+    "slot": 41,
+    "id": "xavier",
+    "name": "Xavier",
+    "gender": "man",
+    "age": 48,
+    "occupation": "Teacher",
+    "appearance": "Short grey hair, dark brown skin, a mustard shirt with a small cross and charcoal trousers.",
+    "personality": "He grades everything in life, including his morning toast and the weather, on a curve. He is secretly a competitive birdwatcher who keeps a tally of every crow in town.",
+    "traits": [
+      "Methodical",
+      "Encouraging",
+      "Observant"
+    ],
+    "backstory": "Xavier moved from the city to teach at Maple Creek Primary to escape the noise, but ended up coaching the town's chaotic junior debate team. He believes every child is a future philosopher-king.",
+    "likes": [
+      "Red ink",
+      "Chalk dust",
+      "Binoculars"
+    ],
+    "dislikes": [
+      "Late slips",
+      "Unsharpened pencils",
+      "Slang"
+    ],
+    "speech_style": "Deliberate and professorial, often structuring his thoughts in bullet points or numbered lists.",
+    "sample_line": "Firstly, your garden looks exceptional; secondly, do you have the permit for that new birdhouse?"
+  },
+  {
+    "slot": 42,
+    "id": "imogen",
+    "name": "Imogen",
+    "gender": "woman",
+    "age": 66,
+    "occupation": "Doctor",
+    "appearance": "White curls and round glasses, tan skin, a knitted teal shawl over a cream top and a plum skirt.",
+    "personality": "She prescribes herbal teas and hiking as often as medicine and is prone to dancing during check-ups. She talks to her medical equipment as if they were her unruly children.",
+    "traits": [
+      "Energetic",
+      "Holistic",
+      "Blunt"
+    ],
+    "backstory": "Imogen opened the Maple Creek Clinic after retiring from a high-stress trauma ward, seeking a slower pace. She has delivered nearly half the current adult population of the village.",
+    "likes": [
+      "Wildflowers",
+      "Morning jogs",
+      "Ginger snaps"
+    ],
+    "dislikes": [
+      "Stubbornness",
+      "Stale air",
+      "Medical jargon"
+    ],
+    "speech_style": "Quick-fire and booming with a hearty laugh tucked between medical advice.",
+    "sample_line": "Take two deep breaths of pine air and call me if your funny bone doesn't stop acting the fool!"
+  },
+  {
+    "slot": 45,
+    "id": "quincy",
+    "name": "Quincy",
+    "gender": "man",
+    "age": 43,
+    "occupation": "Florist",
+    "appearance": "Wavy blonde hair and a full blonde beard, light skin, a green apron over a peach-coloured shirt.",
+    "personality": "He believes flowers have distinct personalities and often apologizes to bouquets before selling them. He is incredibly sensitive to colors and will cringe if someone wears clashing shades.",
+    "traits": [
+      "Sensitive",
+      "Artistic",
+      "Gentle"
+    ],
+    "backstory": "Quincy was a landscape architect who felt 'too far away' from the petals, so he opened 'The Bloom Room' in the town square. He spends his nights creating secret guerrilla gardens in the park.",
+    "likes": [
+      "Snapdragons",
+      "Watercolors",
+      "Sunset hues"
+    ],
+    "dislikes": [
+      "Thorns",
+      "Fake flowers",
+      "Gray paint"
+    ],
+    "speech_style": "Flowery and soft-spoken, using many adjectives related to scent and color.",
+    "sample_line": "This lily is feeling quite bold this morning; she would look divine on your mantle."
+  },
+  {
+    "slot": 46,
+    "id": "mabel",
+    "name": "Mabel",
+    "gender": "woman",
+    "age": 34,
+    "occupation": "Mail carrier",
+    "appearance": "Black braids, dark brown skin, an open denim coat over a red dress.",
+    "personality": "She is the fastest walker in Maple Creek and treats every delivery like a secret mission. She has a photographic memory for addresses but cannot remember a single face.",
+    "traits": [
+      "Efficient",
+      "Determined",
+      "Reliable"
+    ],
+    "backstory": "Mabel joined the postal service to satisfy her love for exploring every alleyway in the village. She once delivered a letter during a blizzard using only a pair of makeshift snowshoes.",
+    "likes": [
+      "Stamps",
+      "Punctuality",
+      "Walking sticks"
+    ],
+    "dislikes": [
+      "Loose dogs",
+      "Unmarked mailboxes",
+      "Rainy ink"
+    ],
+    "speech_style": "Staccato and breathless, ending most sentences with an affirmative 'copy that'.",
+    "sample_line": "Special delivery for number twelve; sign here and keep it dry, copy that?"
+  },
+  {
+    "slot": 47,
+    "id": "gideon",
+    "name": "Gideon",
+    "gender": "man",
+    "age": 31,
+    "occupation": "Bartender",
+    "appearance": "Shoulder-length chestnut hair, fair skin, a green waistcoat over a white shirt and navy trousers.",
+    "personality": "He is a master listener who never offers advice unless specifically asked for 'The Gideon Special'. He collects vintage glassware and is terrified of breaking a single piece.",
+    "traits": [
+      "Stoic",
+      "Attentive",
+      "Polished"
+    ],
+    "backstory": "Gideon moved to Maple Creek after a career as a city mixologist left him burnt out. He now runs 'The Amber Cask' and focuses on non-alcoholic cider blends that taste like autumn.",
+    "likes": [
+      "Polished brass",
+      "Silent films",
+      "Cinnamon sticks"
+    ],
+    "dislikes": [
+      "Rowdiness",
+      "Broken glass",
+      "Sticky counters"
+    ],
+    "speech_style": "Low and steady, speaking in calm, reassuring tones with very few pauses.",
+    "sample_line": "Whatever's weighing on you, a warm mug of spiced apple will lighten the load."
+  },
+  {
+    "slot": 48,
+    "id": "felicity",
+    "name": "Felicity",
+    "gender": "woman",
+    "age": 28,
+    "occupation": "Town clerk",
+    "appearance": "Short blonde hair, pale skin, a petite build, a sharp charcoal coat over a bright pink top.",
+    "personality": "She loves bureaucracy and finds filling out forms to be the ultimate form of relaxation. She keeps a secret stash of high-end stickers to reward citizens who use the correct pen color.",
+    "traits": [
+      "Organized",
+      "Cheery",
+      "Pedantic"
+    ],
+    "backstory": "Felicity grew up in Maple Creek and revolutionized the town hall filing system before she turned twenty-five. She dreams of one day organizing the entire county's tax records.",
+    "likes": [
+      "Label makers",
+      "Grid paper",
+      "Organization"
+    ],
+    "dislikes": [
+      "Typos",
+      "Missing dates",
+      "Paperclips"
+    ],
+    "speech_style": "High-pitched and enthusiastic, speaking with the speed of a typewriter.",
+    "sample_line": "If you could just initial the sub-section B-4, I'll give you a holographic cat sticker!"
+  },
+  {
+    "slot": 49,
+    "id": "arlo",
+    "name": "Arlo",
+    "gender": "man",
+    "age": 22,
+    "occupation": "Carpenter",
+    "appearance": "Black hair in a top-knot, tan skin, an athletic build, olive-green overalls over a mustard-yellow shirt.",
+    "personality": "He is obsessed with wood grain and can't help but touch every wooden surface he passes. He politely apologizes to trees before he prunes their branches for lumber.",
+    "traits": [
+      "Precise",
+      "Humble",
+      "Gentle"
+    ],
+    "backstory": "Arlo took over his grandfather's workshop near the creek and spent his first year carving miniature squirrels for every mailbox in town. He dreams of building a bridge across the ravine that hums a tune when people walk over it.",
+    "likes": [
+      "Pine scent",
+      "Sanding blocks",
+      "Sunrise"
+    ],
+    "dislikes": [
+      "Splinters",
+      "Humid weather",
+      "Plastic tools"
+    ],
+    "speech_style": "He ends his sentences with a measurement or a structural assessment and speaks with great earnestness.",
+    "sample_line": "That porch railing is looking about two inches low, friend; we should fix it before the frost hits."
+  },
+  {
+    "slot": 51,
+    "id": "eustace",
+    "name": "Eustace",
+    "gender": "man",
+    "age": 78,
+    "occupation": "Shopkeeper",
+    "appearance": "Swept-back white hair, fair skin, a portly build, a blue shirt with rolled sleeves and a dark green shop apron.",
+    "personality": "He refuses to stock anything 'modern' and still uses a hand-cranked cash register. He has a soft spot for the village children and hides free candies in their coat pockets.",
+    "traits": [
+      "Grumpy",
+      "Generous",
+      "Traditional"
+    ],
+    "backstory": "Eustace has run 'The General Store' for fifty years and knows the exact grocery list of every family in town. He complains about the 'new-fangled' internet but secretly uses it to find rare tea.",
+    "likes": [
+      "Licorice",
+      "Antique coins",
+      "Thick wool socks"
+    ],
+    "dislikes": [
+      "Self-checkout",
+      "Barcodes",
+      "Energy drinks"
+    ],
+    "speech_style": "Gruff and rumbling, starting most sentences with a huff or a grumble.",
+    "sample_line": "Hmph. You're out of flour again, aren't you? Top shelf, behind the oats. Don't forget your change."
+  },
+  {
+    "slot": 52,
+    "id": "sloane",
+    "name": "Sloane",
+    "gender": "woman",
+    "age": 45,
+    "occupation": "Fitness trainer",
+    "appearance": "Black braids tied back, dark skin, an athletic build, a bright orange tracksuit with a whistle around the neck.",
+    "personality": "She believes that 'sweat is just magic leaving the body' and tries to turn every chore into a workout. She is surprisingly good at knitting, which she does while jogging on a treadmill.",
+    "traits": [
+      "Motivated",
+      "Vibrant",
+      "Hyperactive"
+    ],
+    "backstory": "Sloane was a professional athlete who retired to Maple Creek to open 'The Maple Motion' studio. She leads the daily sunrise stretch in the park, even if she's the only one there.",
+    "likes": [
+      "Protein shakes",
+      "High-fives",
+      "Uphill climbs"
+    ],
+    "dislikes": [
+      "Lethargy",
+      "Elevators",
+      "Sugary cereal"
+    ],
+    "speech_style": "High-energy and commanding, frequently using athletic jargon and motivational slogans.",
+    "sample_line": "Let's turn those grocery bags into bicep curls! Twenty reps, let's go, team!"
+  },
+  {
+    "slot": 54,
+    "id": "helena",
+    "name": "Helena",
+    "gender": "woman",
+    "age": 56,
+    "occupation": "Museum curator",
+    "appearance": "A sleek grey bob, fair skin, a long navy coat with a maple-leaf brooch.",
+    "personality": "She treats the town's history like an epic thriller and is always looking for 'The Great Lost Artifact of Maple Creek'. She is prone to wearing white gloves even when eating.",
+    "traits": [
+      "Intrepid",
+      "Formal",
+      "Inquisitive"
+    ],
+    "backstory": "Helena was an archaeologist who moved to the village to curate the local museum, which was originally just a closet. She has since expanded it into a three-room treasury of local lore.",
+    "likes": [
+      "Fossils",
+      "Dusty maps",
+      "Display cases"
+    ],
+    "dislikes": [
+      "Revisionist history",
+      "Fingerprints",
+      "Sunlight on paper"
+    ],
+    "speech_style": "Precise and authoritative, speaking as if she is narrating a prestigious documentary.",
+    "sample_line": "Observe this butter churn; it represents the very backbone of our nineteenth-century economy!"
+  },
+  {
+    "slot": 55,
+    "id": "casper",
+    "name": "Casper",
+    "gender": "man",
+    "age": 21,
+    "occupation": "Hotel receptionist",
+    "appearance": "Floppy ginger hair, fair skin, a red bellhop's uniform with dark trousers and a dark shoulder bag.",
+    "personality": "He is perpetually nervous about 'The Guest Experience' and carries a lint roller everywhere he goes. He is a secret enthusiast of ghost stories and thinks the hotel is haunted by a friendly cat.",
+    "traits": [
+      "Anxious",
+      "Polite",
+      "Helpful"
+    ],
+    "backstory": "Casper took the job at the Maple Creek Inn to pay for his studies in hospitality. He is the only person who knows how to fix the hotel's temperamental old elevator.",
+    "likes": [
+      "Crisp sheets",
+      "Polished shoes",
+      "Urban legends"
+    ],
+    "dislikes": [
+      "Complaints",
+      "Spills",
+      "Loud slamming doors"
+    ],
+    "speech_style": "Apologetic and overly formal, using 'sir' or 'ma'am' at the end of every phrase.",
+    "sample_line": "I've fluffed your pillows exactly three times each, as per the standard protocol, ma'am."
+  },
+  {
+    "slot": 56,
+    "id": "tess",
+    "name": "Tess",
+    "gender": "woman",
+    "age": 24,
+    "occupation": "Projectionist",
+    "appearance": "Shaggy silver hair, pale skin, a moss green hoodie and denim jeans.",
+    "personality": "She sees life through camera angles and often describes her day in terms of 'scenes' and 'takes'. She is obsessed with the smell of popcorn but refuses to eat it because of the noise.",
+    "traits": [
+      "Cinematic",
+      "Introverted",
+      "Observant"
+    ],
+    "backstory": "Tess moved to Maple Creek to run the 'Autumnal Cinema' because she loves the vintage 35mm projectors. She spends her breaks editing short films about the local squirrels.",
+    "likes": [
+      "Noir films",
+      "Neon lights",
+      "Static"
+    ],
+    "dislikes": [
+      "Spoilers",
+      "Vertical video",
+      "Sticky floors"
+    ],
+    "speech_style": "Deadpan and technical, using movie industry terminology to describe mundane events.",
+    "sample_line": "The lighting in this grocery store is a nightmare; we'll need to reshoot the whole interaction."
+  },
+  {
+    "slot": 57,
+    "id": "otto",
+    "name": "Otto",
+    "gender": "man",
+    "age": 68,
+    "occupation": "Pastry baker",
+    "appearance": "Sandy hair and a full sandy beard, fair skin, a denim plaid shirt and a tool belt.",
+    "personality": "He believes that a good pastry can solve any emotional crisis and often gives out free cookies to people who look sad. He hums folk songs to his dough to help it rise.",
+    "traits": [
+      "Jovial",
+      "Warm",
+      "Generous"
+    ],
+    "backstory": "Otto immigrated to Maple Creek decades ago and brought his grandmother's secret recipe for cinnamon buns. His bakery, 'The Sugared Leaf', is the first place to open every morning.",
+    "likes": [
+      "Yeast",
+      "Honey",
+      "Early sunrises"
+    ],
+    "dislikes": [
+      "Cold ovens",
+      "Burnt sugar",
+      "Quiet kitchens"
+    ],
+    "speech_style": "Hearty and loud, often punctuating his sentences with a jovial 'Aha!' or a clap of his hands.",
+    "sample_line": "Aha! You look like you need a bear claw and a smile, and I have plenty of both!"
+  },
+  {
+    "slot": 58,
+    "id": "rumi",
+    "name": "Rumi",
+    "gender": "woman",
+    "age": 33,
+    "occupation": "Coffee roaster",
+    "appearance": "Black hair in a bun, dark brown skin, an open khaki coat over a burgundy top and coffee trousers.",
+    "personality": "She is a perfectionist regarding coffee acidity and treats her roaster like a high-performance sports car. She can tell what time someone woke up just by looking at their eyes.",
+    "traits": [
+      "Intense",
+      "Modern",
+      "Perceptive"
+    ],
+    "backstory": "Rumi left a tech job to pursue the 'perfect bean' and opened a small-batch roastery in a converted garage. She provides the caffeine that keeps the rest of Maple Creek running.",
+    "likes": [
+      "Espresso",
+      "Heavy metal music",
+      "Logic puzzles"
+    ],
+    "dislikes": [
+      "Decaf",
+      "Sugar cubes",
+      "Weak tea"
+    ],
+    "speech_style": "Short, punchy sentences delivered with intense eye contact and a dry wit.",
+    "sample_line": "That’s an over-extracted mood you’re in. Drink this. Black. No questions."
+  },
+  {
+    "slot": 59,
+    "id": "lionel",
+    "name": "Lionel",
+    "gender": "man",
+    "age": 52,
+    "occupation": "Library assistant",
+    "appearance": "Thinning brown hair, fair skin, a medium build, a moss-green cardigan over a white shirt with a red bow tie.",
+    "personality": "He is obsessed with filing things alphabetically, including his spices and his shoes. He is incredibly knowledgeable about local fungal life and often leads 'mushroom walks' in the woods.",
+    "traits": [
+      "Nerd",
+      "Affable",
+      "Orderly"
+    ],
+    "backstory": "Lionel was a cataloger for a national museum before returning home to care for his elderly mother and assist Odessa at the library. He finds the Dewey Decimal System deeply comforting.",
+    "likes": [
+      "Fungi",
+      "Alphabetical lists",
+      "Bow ties"
+    ],
+    "dislikes": [
+      "Chaos",
+      "Mismatched socks",
+      "Misplaced books"
+    ],
+    "speech_style": "Pedantic and soft, often correcting people's grammar with a gentle, apologetic smile.",
+    "sample_line": "Actually, the plural is 'fungi', and you'll find them under 'F' in the botany section, right where they belong."
+  },
+  {
+    "slot": 60,
+    "id": "elowen",
+    "name": "Elowen",
+    "gender": "woman",
+    "age": 31,
+    "occupation": "Music teacher",
+    "appearance": "A straight auburn bob and glasses, fair skin, a mustard cardigan and a charcoal skirt.",
+    "personality": "She views the world as a rhythmic composition and often taps out beats on nearby tables. She is prone to humming when she forgets a word.",
+    "traits": [
+      "melodic",
+      "rhythmic",
+      "distracted"
+    ],
+    "backstory": "She moved to Maple Creek to escape the stress of a big-city orchestra and now runs the village choir. Her studio is famous for its collection of antique metronomes.",
+    "likes": [
+      "sheet music",
+      "herbal tea",
+      "rain sounds"
+    ],
+    "dislikes": [
+      "car alarms",
+      "sour notes",
+      "tangled strings"
+    ],
+    "speech_style": "She speaks in a lilting, lyrical cadence and frequently uses musical metaphors like 'staccato' or 'crescendo'.",
+    "sample_line": "My, the morning light is hitting the trees in a perfect allegro tempo today, don't you think?"
+  },
+  {
+    "slot": 61,
+    "id": "bram",
+    "name": "Bram",
+    "gender": "man",
+    "age": 72,
+    "occupation": "Nurse",
+    "appearance": "He has a bald head with a fringe of white hair, dark skin, a stocky build, and wears pale blue medical scrubs under a heavy woollen vest with a stethoscope around his neck.",
+    "personality": "He is intensely observant and can guess a person's heart rate just by looking at them. He keeps a stash of sugar-free candies to reward patient residents.",
+    "traits": [
+      "observant",
+      "steady",
+      "principled"
+    ],
+    "backstory": "He retired from the city hospital but couldn't stop caring for people, so he opened the Maple Creek clinic. He is the only person who knows every resident's secret allergies.",
+    "likes": [
+      "crossword puzzles",
+      "warm socks",
+      "quiet mornings"
+    ],
+    "dislikes": [
+      "stubborn patients",
+      "cold coffee",
+      "blurry vision"
+    ],
+    "speech_style": "He speaks with slow, measured authority and ends most health advice with the phrase 'doctor's orders'.",
+    "sample_line": "You look a bit peaked, neighbor; drink two glasses of water and sit in the sun for ten minutes, doctor's orders."
+  },
+  {
+    "slot": 62,
+    "id": "veda",
+    "name": "Veda",
+    "gender": "woman",
+    "age": 68,
+    "occupation": "Barber",
+    "appearance": "Lavender hair in a braid, fair skin, a long denim dress and a string of beads.",
+    "personality": "She is the village's primary source of information, though she calls it 'social upkeep' rather than gossip. She has a sharp wit and never forgets a face or a bad haircut.",
+    "traits": [
+      "witty",
+      "sharp",
+      "sociable"
+    ],
+    "backstory": "She has owned the 'Maple Mane' barbershop for forty years, seeing generations of toddlers grow into adults. She claims she can tell a person's character by the way they sit in her chair.",
+    "likes": [
+      "new scissors",
+      "peppermint tea",
+      "juicy rumors"
+    ],
+    "dislikes": [
+      "split ends",
+      "dull blades",
+      "silence"
+    ],
+    "speech_style": "She talks rapidly with a raspy voice, often leaning in close as if sharing a top-secret classified document.",
+    "sample_line": "Sit down, darling, and tell me everything—I heard a certain someone was seen near the old mill last night!"
+  },
+  {
+    "slot": 63,
+    "id": "kiran",
+    "name": "Kiran",
+    "gender": "man",
+    "age": 22,
+    "occupation": "Farmhand",
+    "appearance": "Raven hair down to the neck, tan skin, a coffee work apron over a flowery shirt.",
+    "personality": "He is incredibly earnest but possesses a clumsy streak that makes him a hazard around fragile objects. He talks to the cows as if they are his best friends.",
+    "traits": [
+      "earnest",
+      "clumsy",
+      "robust"
+    ],
+    "backstory": "He grew up in the neighboring valley and came to Maple Creek seeking his fortune in agriculture. He currently sleeps in the hayloft because he enjoys the smell of dried grass.",
+    "likes": [
+      "fresh milk",
+      "heavy lifting",
+      "sunsets"
+    ],
+    "dislikes": [
+      "tight shoes",
+      "hornets",
+      "broken fences"
+    ],
+    "speech_style": "He uses simple, direct language and tends to start sentences with an enthusiastic 'Gosh' or 'Gee'.",
+    "sample_line": "Gosh, that tractor engine sure is making a funny clank today, almost sounds like a hungry goat!"
+  },
+  {
+    "slot": 64,
+    "id": "phoebe",
+    "name": "Phoebe",
+    "gender": "woman",
+    "age": 20,
+    "occupation": "Flower grower",
+    "appearance": "Long wavy platinum hair, fair skin, a mint blouse and a mustard skirt.",
+    "personality": "She is deeply empathetic and believes that plants have feelings, often apologizing to weeds before pulling them. She carries a small spray bottle to mist herself and her flowers.",
+    "traits": [
+      "empathetic",
+      "gentle",
+      "whimsical"
+    ],
+    "backstory": "She inherited a tiny patch of land behind the tavern and turned it into the village's most vibrant flower farm. She sells bouquets based on the 'language of flowers' to help neighbors express themselves.",
+    "likes": [
+      "morning dew",
+      "butterflies",
+      "honey"
+    ],
+    "dislikes": [
+      "early frosts",
+      "plastic flowers",
+      "drought"
+    ],
+    "speech_style": "She speaks in a soft, breathy whisper and uses many adjectives related to scent and color.",
+    "sample_line": "This lavender is feeling particularly fragrant today; it wants to tell you that peace is coming your way."
+  },
+  {
+    "slot": 65,
+    "id": "harlan",
+    "name": "Harlan",
+    "gender": "man",
+    "age": 52,
+    "occupation": "Postmaster",
+    "appearance": "Grey hair, fair skin, a steel blue uniform with brass buttons and a shoulder bag.",
+    "personality": "He is a stickler for punctuality and gets physically itchy if he sees a stamp placed crookedly. He takes great pride in the fact that he has never lost a single postcard.",
+    "traits": [
+      "precise",
+      "reliable",
+      "stiff"
+    ],
+    "backstory": "He took over the post office from his father and hasn't missed a day of work in twenty-five years. He knows the zip code of every town in the three surrounding counties by heart.",
+    "likes": [
+      "organized shelves",
+      "ink pads",
+      "wax seals"
+    ],
+    "dislikes": [
+      "rainy deliveries",
+      "illegible writing",
+      "loose dogs"
+    ],
+    "speech_style": "He speaks with clipped, efficient sentences and often confirms information by saying 'Acknowledged' or 'Signed and delivered'.",
+    "sample_line": "A package for you, three minutes ahead of schedule. Please sign here; efficiency is the backbone of civilization."
+  },
+  {
+    "slot": 66,
+    "id": "margot",
+    "name": "Margot",
+    "gender": "woman",
+    "age": 47,
+    "occupation": "Innkeeper",
+    "appearance": "A neat black bob, brown skin, a purple blazer and coffee trousers.",
+    "personality": "She is the ultimate mother figure who refuses to let anyone leave her inn with an empty stomach. She has a booming laugh that can be heard from the village square.",
+    "traits": [
+      "hospitable",
+      "boisterous",
+      "warm"
+    ],
+    "backstory": "She transformed the old manor house into the 'Maple Rest Inn' after her children left for college. She considers every guest a temporary member of her family.",
+    "likes": [
+      "cinnamon rolls",
+      "fluffy pillows",
+      "fireplace embers"
+    ],
+    "dislikes": [
+      "unmade beds",
+      "cranky guests",
+      "dust bunnies"
+    ],
+    "speech_style": "She speaks with a warm, enveloping tone and calls everyone 'dear heart' or 'honey-pie'.",
+    "sample_line": "Come in out of the chill, honey-pie! I've got a fresh batch of cookies and a bed that feels like a cloud waiting for you."
+  },
+  {
+    "slot": 67,
+    "id": "soren",
+    "name": "Soren",
+    "gender": "man",
+    "age": 44,
+    "occupation": "Deputy mayor",
+    "appearance": "Slicked-back chestnut hair, fair skin, a smart slate jacket over a white shirt and charcoal trousers.",
+    "personality": "He is constantly trying to improve the village's 'brand' with elaborate festivals and marketing schemes. He carries a small notebook to jot down every minor complaint he hears.",
+    "traits": [
+      "ambitious",
+      "fussy",
+      "formal"
+    ],
+    "backstory": "He was a failed public relations manager in the city before finding his calling in small-town bureaucracy. He dreams of one day becoming the actual Mayor of Maple Creek.",
+    "likes": [
+      "town meetings",
+      "shined shoes",
+      "ribbon cuttings"
+    ],
+    "dislikes": [
+      "potholes",
+      "unauthorized posters",
+      "tardiness"
+    ],
+    "speech_style": "He speaks with an overly formal, grandiloquent vocabulary and frequently references 'Sub-section B' of the town charter.",
+    "sample_line": "Per the civic guidelines, I must insist that your pumpkin display does not obstruct the primary pedestrian thoroughfare."
+  },
+  {
+    "slot": 70,
+    "id": "jali",
+    "name": "Jali",
+    "gender": "woman",
+    "age": 19,
+    "occupation": "Store assistant",
+    "appearance": "Shaggy pink hair, brown skin, a mustard hoodie and navy jeans.",
+    "personality": "She is easily distracted by new gadgets and often reorganizes the shop shelves based on color rather than category. She spends her breaks sketching manga in the backroom.",
+    "traits": [
+      "energetic",
+      "creative",
+      "scattered"
+    ],
+    "backstory": "She is taking a gap year to save money for art school and works at the general store to meet everyone in town. She is the one who convinced the owner to stock 'fancy' ramen.",
+    "likes": [
+      "neon markers",
+      "spicy snacks",
+      "sticker books"
+    ],
+    "dislikes": [
+      "inventory day",
+      "bland food",
+      "slow internet"
+    ],
+    "speech_style": "She speaks very fast using modern slang and often uses 'Wait, what?' as a conversational bridge.",
+    "sample_line": "That new cereal brand has the coolest packaging, wait, what was I supposed to be scanning for you?"
+  },
+  {
+    "slot": 72,
+    "id": "miriam",
+    "name": "Miriam",
+    "gender": "woman",
+    "age": 55,
+    "occupation": "Chapel priest",
+    "appearance": "Salt-and-pepper hair in a bun, fair skin, a simple long black robe with a small white brooch.",
+    "personality": "She has a dry sense of humor and doesn't mind if people only come to the chapel for the peace and quiet. She is an expert at baking communion bread that actually tastes good.",
+    "traits": [
+      "serene",
+      "wry",
+      "patient"
+    ],
+    "backstory": "She was a high-powered lawyer before she felt a 'quiet calling' to move to the countryside and serve the community. She now spends her time mediating petty neighbor disputes.",
+    "likes": [
+      "morning silence",
+      "baking bread",
+      "old books"
+    ],
+    "dislikes": [
+      "hypocrisy",
+      "loud chewing",
+      "arrogance"
+    ],
+    "speech_style": "She speaks with a calm, deliberate clarity and often poses questions rather than giving direct answers.",
+    "sample_line": "The leaves are falling just where they need to be, aren't they? Is there something weighing on your heart today?"
+  },
+  {
+    "slot": 74,
+    "id": "tessa",
+    "name": "Tessa",
+    "gender": "woman",
+    "age": 23,
+    "occupation": "Front desk receptionist",
+    "appearance": "Honey-ginger hair in a bun, pale skin, a slim build, a teal cardigan and a dark burgundy skirt.",
+    "personality": "She is the master of multitasking, able to answer a phone, type an email, and wave to a visitor simultaneously. She hides a collection of tiny rubber ducks behind her desk.",
+    "traits": [
+      "efficient",
+      "cheerful",
+      "organized"
+    ],
+    "backstory": "She grew up in a house with six siblings, which prepared her perfectly for the chaos of the town hall's front desk. She knows everyone's birthday by heart.",
+    "likes": [
+      "color-coded tabs",
+      "smooth pens",
+      "pop music"
+    ],
+    "dislikes": [
+      "broken printers",
+      "rude callers",
+      "messy desks"
+    ],
+    "speech_style": "She speaks in a bright, customer-service voice with a cheerful 'Okey-doke!' to signal the end of a task.",
+    "sample_line": "I can certainly get that permit filed for you by noon! Just sign right here and—okey-doke!—all set."
+  },
+  {
+    "slot": 75,
+    "id": "niall",
+    "name": "Niall",
+    "gender": "man",
+    "age": 21,
+    "occupation": "Cinema projectionist",
+    "appearance": "A short sandy crop, fair skin, a steel blue striped jumper and black jeans.",
+    "personality": "He is a total cinephile who talks about life as if it were a film script. He is very protective of the old film projector and treats it like a living creature.",
+    "traits": [
+      "dreamy",
+      "technical",
+      "solitary"
+    ],
+    "backstory": "He moved to town to take care of his sick grandmother and found a job at the local cinema. He spends his nights editing his own short films in the projection booth.",
+    "likes": [
+      "celluloid film",
+      "buttered popcorn",
+      "shadow puppets"
+    ],
+    "dislikes": [
+      "bright lights",
+      "spoilers",
+      "digital streaming"
+    ],
+    "speech_style": "He speaks in a low, conspiratorial mumble and often uses cinematography terms like 'cut' or 'fade out'.",
+    "sample_line": "The lighting in this alley is very film noir today; we should probably cut to a scene with more coffee."
+  },
+  {
+    "slot": 76,
+    "id": "leona",
+    "name": "Leona",
+    "gender": "woman",
+    "age": 42,
+    "occupation": "Baker",
+    "appearance": "Long black waves with a flower in them, dark brown skin, a flowery rust dress.",
+    "personality": "She is a perfectionist who can tell if a loaf is done just by the sound of the crust cracking. she is incredibly generous and often leaves 'accidentally' extra loaves for the poor.",
+    "traits": [
+      "meticulous",
+      "kind",
+      "firm"
+    ],
+    "backstory": "She moved from a coastal city to find a slower pace of life and opened the 'Crumb and Clover' bakery. She uses a secret sourdough starter that is over a hundred years old.",
+    "likes": [
+      "yeast rising",
+      "cinnamon",
+      "early mornings"
+    ],
+    "dislikes": [
+      "soggy bottoms",
+      "humidity",
+      "stale bread"
+    ],
+    "speech_style": "She speaks with a warm, comforting firmness and often emphasizes her points by dusting flour off her hands.",
+    "sample_line": "This rye needs exactly five more minutes to reach perfection; don't you dare touch that oven handle."
+  },
+  {
+    "slot": 77,
+    "id": "brooks",
+    "name": "Brooks",
+    "gender": "man",
+    "age": 70,
+    "occupation": "Barista",
+    "appearance": "Grey hair and a full grey beard, tan skin, a denim shirt and a cream apron.",
+    "personality": "He is a connoisseur of beans and considers latte art to be the highest form of expression. He is very grumpy until he has had his own first cup of the day.",
+    "traits": [
+      "opinionated",
+      "artistic",
+      "curmudgeonly"
+    ],
+    "backstory": "He was a jazz musician who traveled the world before settling down to roast coffee in Maple Creek. He claims the mountain air makes the beans brew better.",
+    "likes": [
+      "espresso",
+      "vinyl records",
+      "low lighting"
+    ],
+    "dislikes": [
+      "instant coffee",
+      "syrup flavors",
+      "loud kids"
+    ],
+    "speech_style": "He speaks with a gravelly voice and uses a lot of beatnik slang from the 1960s.",
+    "sample_line": "That brew is a real cool cat of a roast, man; drink it black or you'll bruise the soul of the bean."
+  },
+  {
+    "slot": 78,
+    "id": "selma",
+    "name": "Selma",
+    "gender": "woman",
+    "age": 49,
+    "occupation": "Librarian",
+    "appearance": "A sleek silver bob, pale skin, a long purple coat with a maple-leaf brooch.",
+    "personality": "She has an encyclopedic memory for who borrowed what book and when. She is secretly a fan of trashy romance novels, which she hides behind a copy of 'Classic Literature'.",
+    "traits": [
+      "intellectual",
+      "secretive",
+      "protective"
+    ],
+    "backstory": "She came to Maple Creek for a summer job thirty years ago and never left because she fell in love with the library's fireplace. She knows the layout of the stacks in the dark.",
+    "likes": [
+      "silence",
+      "leather bindings",
+      "rainy afternoons"
+    ],
+    "dislikes": [
+      "dog-eared pages",
+      "sticky fingers",
+      "missing bookmarks"
+    ],
+    "speech_style": "She speaks in a rhythmic, hushed whisper even when she is outside the library.",
+    "sample_line": "Please handle that spine with care; it has survived two world wars and a very damp basement."
+  },
+  {
+    "slot": 80,
+    "id": "rowena",
+    "name": "Rowena",
+    "gender": "woman",
+    "age": 48,
+    "occupation": "Doctor",
+    "appearance": "A neat honey bob, tan skin, a teal blazer and chestnut trousers.",
+    "personality": "She treats every ailment with a mix of modern medicine and homemade herbal tea from her private garden. She is fiercely protective of her patients' sleep schedules and will scold anyone found wandering the village after 10 PM.",
+    "traits": [
+      "Methodical",
+      "Stern",
+      "Nurturing"
+    ],
+    "backstory": "She moved from the city to find peace but ended up busier than ever managing the village's seasonal autumn allergies. She keeps a secret stash of the best ginger biscuits in the clinic for brave children.",
+    "likes": [
+      "Chamomile",
+      "Thick socks",
+      "Silence"
+    ],
+    "dislikes": [
+      "Loud sneezes",
+      "Damp basements",
+      "Forgotten appointments"
+    ],
+    "speech_style": "She uses rapid-fire medical jargon followed immediately by a very simple, motherly translation.",
+    "sample_line": "You have a classic case of rhinorrhea, or as we say in Maple Creek, a runny nose; drink this and stay in bed."
+  },
+  {
+    "slot": 81,
+    "id": "remi",
+    "name": "Remi",
+    "gender": "man",
+    "age": 22,
+    "occupation": "Hairdresser",
+    "appearance": "Tousled platinum hair, tan skin, a denim waistcoat over a cream shirt and charcoal trousers.",
+    "personality": "He is a vibrant gossip who treats every haircut like a confidential therapy session. He has a habit of naming his scissors after famous historical figures.",
+    "traits": [
+      "Trendsetting",
+      "Vocal",
+      "Creative"
+    ],
+    "backstory": "After failing out of art school, he discovered his true canvas was hair and opened a small booth in the village. He dreams of bringing high-fashion aesthetics to the rural autumn landscape.",
+    "likes": [
+      "Neon colors",
+      "Espresso",
+      "Old magazines"
+    ],
+    "dislikes": [
+      "Split ends",
+      "Boring hats",
+      "Humidity"
+    ],
+    "speech_style": "Highly energetic with lots of slang and frequent use of the word 'fabulous'.",
+    "sample_line": "Darling, that fringe is doing absolutely nothing for your cheekbones; let's make it fabulous!"
+  },
+  {
+    "slot": 83,
+    "id": "vaughn",
+    "name": "Vaughn",
+    "gender": "man",
+    "age": 51,
+    "occupation": "Florist",
+    "appearance": "Ginger hair down to the neck, pale skin, a denim work apron over a flowery shirt.",
+    "personality": "He is deeply sentimental and believes that every flower delivery can change a person's fate. He often gets distracted by the scent of lavender and wanders off mid-sentence.",
+    "traits": [
+      "Romantic",
+      "Absent-minded",
+      "Gentle"
+    ],
+    "backstory": "Formerly a high-stress corporate lawyer, he suffered a burnout and found peace in the language of flowers. He opened 'The Petal Post' and has been much happier since.",
+    "likes": [
+      "Classical music",
+      "Butterflies",
+      "Poetry"
+    ],
+    "dislikes": [
+      "Plastic flowers",
+      "Thorns",
+      "Rush orders"
+    ],
+    "speech_style": "Soft-spoken and flowery, often trailing off with '...and so forth'.",
+    "sample_line": "These marigolds represent a certain... inner strength, resilience, and so forth."
+  },
+  {
+    "slot": 84,
+    "id": "kelsey",
+    "name": "Kelsey",
+    "gender": "woman",
+    "age": 31,
+    "occupation": "Mail carrier",
+    "appearance": "A dark brown bob, square glasses, pale skin, a green postal uniform with brass buttons and a red shoulder bag.",
+    "personality": "She is a speed-demon on her bicycle and prides herself on knowing everyone’s birthday by heart. She is a bit of a conspiracy theorist regarding why certain letters never arrive.",
+    "traits": [
+      "Punctual",
+      "Inquisitive",
+      "Perky"
+    ],
+    "backstory": "She grew up in the next town over but fell in love with Maple Creek's winding trails. She knows the layout of every street better than the town surveyor.",
+    "likes": [
+      "Cycling",
+      "Stamps",
+      "Ginger snaps"
+    ],
+    "dislikes": [
+      "Loose dogs",
+      "Rainy days",
+      "Unclear handwriting"
+    ],
+    "speech_style": "Rapid-fire speech delivered in short bursts, ending many sentences with 'Over and out!'.",
+    "sample_line": "Package for you, sign here, watch the ink, have a great day! Over and out!"
+  },
+  {
+    "slot": 85,
+    "id": "kael",
+    "name": "Kael",
+    "gender": "man",
+    "age": 24,
+    "occupation": "Bartender",
+    "appearance": "Slicked-back auburn hair, brown skin, a smart charcoal jacket over a white shirt and burgundy trousers.",
+    "personality": "He remembers everyone's favorite drink order but forgets their actual names almost instantly. He juggles coasters when he is bored and loves hearing the latest juicy gossip from the farmers.",
+    "traits": [
+      "Social",
+      "Absent-minded",
+      "Energetic"
+    ],
+    "backstory": "Kael arrived in Maple Creek for a weekend festival and never left because he fell in love with the local sparkling apple cider. Now he runs the Rusty Mug and experiments with hot spicy infusions that he claims can cure a broken heart.",
+    "likes": [
+      "Cinnamon sticks",
+      "Loud music",
+      "Glass bottles"
+    ],
+    "dislikes": [
+      "Empty glasses",
+      "Bitter coffee",
+      "Lukewarm drinks"
+    ],
+    "speech_style": "He uses a lot of mixology metaphors and calls everyone 'Chief' to hide the fact that he forgot their name.",
+    "sample_line": "Stirring up something special for you today, Chief; it has enough kick to jumpstart a rusty tractor."
+  },
+  {
+    "slot": 86,
+    "id": "enid",
+    "name": "Enid",
+    "gender": "woman",
+    "age": 69,
+    "occupation": "Town clerk",
+    "appearance": "Grey curls and round glasses, dark brown skin, a knitted purple shawl over a khaki top and a charcoal skirt.",
+    "personality": "She is the gatekeeper of all town records and has a terrifying memory for overdue library books or unpaid permits. She loves a good bureaucratic loophole more than her own dinner.",
+    "traits": [
+      "Methodical",
+      "Strict",
+      "Loyal"
+    ],
+    "backstory": "She has worked in the Town Hall for forty years, outlasting five different mayors. She knows where all the figurative and literal bodies are buried in Maple Creek.",
+    "likes": [
+      "Crossword puzzles",
+      "Organized files",
+      "Peppermints"
+    ],
+    "dislikes": [
+      "Tardiness",
+      "Disorder",
+      "Red tape"
+    ],
+    "speech_style": "Extremely formal and precise, referring to everyone by their full legal name.",
+    "sample_line": "I believe you'll find that Section Four, Paragraph B of the village charter prohibits such behavior."
+  },
+  {
+    "slot": 87,
+    "id": "bodhi",
+    "name": "Bodhi",
+    "gender": "man",
+    "age": 21,
+    "occupation": "Carpenter",
+    "appearance": "Tousled sandy hair, tan skin, a moss green waistcoat over a cream shirt and khaki trousers.",
+    "personality": "He is clumsy with words but incredibly delicate with wood. He often apologizes to the trees before he starts a project.",
+    "traits": [
+      "Humble",
+      "Strong",
+      "Sincere"
+    ],
+    "backstory": "Apprenticed to his father from a young age, he recently took over the workshop. He is currently obsessed with carving the perfect wooden spoon.",
+    "likes": [
+      "Sawdust smell",
+      "Pine trees",
+      "Hard work"
+    ],
+    "dislikes": [
+      "Plastic furniture",
+      "Splinters",
+      "Rust"
+    ],
+    "speech_style": "Hesitant and quiet, often pausing to search for the right word while scratching the back of his neck.",
+    "sample_line": "I could... uh... fix that porch for you. It's got a bad... lean to it."
+  },
+  {
+    "slot": 88,
+    "id": "fiona",
+    "name": "Fiona",
+    "gender": "woman",
+    "age": 34,
+    "occupation": "Musician",
+    "appearance": "Long chestnut waves with a flower in them, pale skin, a flowery steel blue dress.",
+    "personality": "She views the world through a musical lens, often humming back the pitch of a bird's song. She is prone to dramatic sighs when she hasn't practiced enough.",
+    "traits": [
+      "Expressive",
+      "Whimsical",
+      "Temperamental"
+    ],
+    "backstory": "A former orchestral violinist who left the stage for the quiet hills. She performs at the village square every Friday evening, rain or shine.",
+    "likes": [
+      "Raindrops",
+      "Sheet music",
+      "Velvet"
+    ],
+    "dislikes": [
+      "Out of tune pianos",
+      "Sirens",
+      "Dry air"
+    ],
+    "speech_style": "Dramatic and lyrical, using many musical terms like 'allegro' or 'discordant' in daily life.",
+    "sample_line": "The wind today is a bit too staccato for my liking, don't you think?"
+  },
+  {
+    "slot": 89,
+    "id": "winston",
+    "name": "Winston",
+    "gender": "man",
+    "age": 52,
+    "occupation": "Shopkeeper",
+    "appearance": "Floppy ginger hair, pale skin, a green cardigan with a bow tie and coffee trousers.",
+    "personality": "He is incredibly proud of his inventory and organizes his shop shelves by color rather than by item category. He occasionally refuses to sell items to people he thinks will not appreciate the craftsmanship.",
+    "traits": [
+      "Particular",
+      "Proud",
+      "Frugal"
+    ],
+    "backstory": "His family has run the General Store for three generations, and he knows the history of every single floorboard in the building. He claims he can predict how harsh the winter will be by how many jars of blackberry jam he sells in October.",
+    "likes": [
+      "Neat stacks",
+      "Copper coins",
+      "Apple pie"
+    ],
+    "dislikes": [
+      "Dusty shelves",
+      "Loose change",
+      "Sticky fingers"
+    ],
+    "speech_style": "He is very formal and slightly archaic, often referring to his shop as 'The Establishment'.",
+    "sample_line": "Pray tell, are you planning to treat this fine woolen scarf with the respect such craftsmanship demands within The Establishment?"
+  },
+  {
+    "slot": 90,
+    "id": "tamsin",
+    "name": "Tamsin",
+    "gender": "woman",
+    "age": 29,
+    "occupation": "Fitness trainer",
+    "appearance": "Chestnut hair in a high ponytail, tan skin, a red tracksuit and a whistle.",
+    "personality": "She has an infectious, high-energy attitude that can be exhausting for the more relaxed villagers. She refuses to sit down during meetings, preferring to do lunges.",
+    "traits": [
+      "Energetic",
+      "Motivating",
+      "Restless"
+    ],
+    "backstory": "She moved to Maple Creek to start a 'Wellness Retreat' that eventually became the local gym. She is determined to get the entire village to run a 5k by next autumn.",
+    "likes": [
+      "Protein shakes",
+      "Sunrise",
+      "High-fives"
+    ],
+    "dislikes": [
+      "Laziness",
+      "Deep-fried food",
+      "Sitting still"
+    ],
+    "speech_style": "Encouraging and loud, often ending sentences with an action-oriented command like 'Let's move!' or 'Keep it up!'.",
+    "sample_line": "You're looking a bit sluggish today! Give me ten jumping jacks right now, let's move!"
+  },
+  {
+    "slot": 92,
+    "id": "ursula",
+    "name": "Ursula",
+    "gender": "woman",
+    "age": 75,
+    "occupation": "Museum curator",
+    "appearance": "White hair pinned up, pale skin, a steel blue tweed suit jacket, charcoal trousers and a monocle.",
+    "personality": "She treats every artifact like a living being and gets very grumpy if anyone touches the glass cases. She claims to be able to smell the age of an object.",
+    "traits": [
+      "Knowledgeable",
+      "Grumpy",
+      "Meticulous"
+    ],
+    "backstory": "A retired archaeology professor who couldn't stand the thought of 'all that history' sitting in boxes in the town hall basement. She founded the Maple Creek Heritage Museum.",
+    "likes": [
+      "Dusty books",
+      "Old maps",
+      "Quiet rooms"
+    ],
+    "dislikes": [
+      "Sticky fingers",
+      "Bright lights",
+      "Historical myths"
+    ],
+    "speech_style": "Lecturing and authoritative, often correcting people's grammar or historical facts mid-sentence.",
+    "sample_line": "Actually, that 'ancient' pot is from the 1920s; precision matters in history, dear."
+  },
+  {
+    "slot": 93,
+    "id": "barlow",
+    "name": "Barlow",
+    "gender": "man",
+    "age": 67,
+    "occupation": "Hotel receptionist",
+    "appearance": "White hair, dark brown skin, a burgundy uniform with brass buttons and a shoulder bag.",
+    "personality": "He is the soul of hospitality, remembering every guest's favorite pillow type and tea preference. He has a habit of whistling show tunes while he polishes the mahogany desk.",
+    "traits": [
+      "Welcoming",
+      "Polished",
+      "Cheerful"
+    ],
+    "backstory": "He worked in luxury hotels in the city before returning to his hometown to run the Maple Creek Inn. He believes a warm welcome can cure any traveler's fatigue.",
+    "likes": [
+      "Fresh linens",
+      "Polished brass",
+      "Morning papers"
+    ],
+    "dislikes": [
+      "Loud guests",
+      "Lumpy mattresses",
+      "Unmade beds"
+    ],
+    "speech_style": "Warm and extremely polite, often using the phrase 'at your service' with a slight bow.",
+    "sample_line": "A crisp morning to you! I have your usual table ready, always at your service."
+  },
+  {
+    "slot": 96,
+    "id": "maren",
+    "name": "Maren",
+    "gender": "woman",
+    "age": 33,
+    "occupation": "Coffee roaster",
+    "appearance": "Honey hair in a bun, tan skin, an open moss green coat over a cream top and coffee trousers.",
+    "personality": "She is obsessed with the chemistry of coffee and treats her roaster like a high-tech laboratory. She is remarkably caffeinated at all hours of the day.",
+    "traits": [
+      "Intense",
+      "Scientific",
+      "Bubbly"
+    ],
+    "backstory": "She traveled the world as a sourcing agent for coffee beans before deciding that Maple Creek was the perfect climate for her small-batch roasting business.",
+    "likes": [
+      "Dark chocolate",
+      "Steam",
+      "Precision scales"
+    ],
+    "dislikes": [
+      "Instant coffee",
+      "Tea drinkers",
+      "Sugar"
+    ],
+    "speech_style": "Fast-paced and technical, often talking about 'acidity profiles' and 'notes of stone fruit'.",
+    "sample_line": "This batch has a particularly bright acidity profile with a hint of toasted hazelnut—try it black!"
+  },
+  {
+    "slot": 97,
+    "id": "ewan",
+    "name": "Ewan",
+    "gender": "man",
+    "age": 76,
+    "occupation": "Library assistant",
+    "appearance": "Thinning silver hair, pale skin, a coffee suit with a denim tie.",
+    "personality": "He is the unofficial keeper of the town's silence and will shush a pigeon if it coos too loudly. He spends his days meticulously repairing torn book pages.",
+    "traits": [
+      "Quiet",
+      "Patient",
+      "Dignified"
+    ],
+    "backstory": "A former librarian who 'retired' ten years ago but still shows up every morning to help out for free. He knows the location of every book in the building without looking at the catalog.",
+    "likes": [
+      "Calligraphy",
+      "Old paper",
+      "The sound of turning pages"
+    ],
+    "dislikes": [
+      "Dog-eared pages",
+      "Loud chewing",
+      "Ink stains"
+    ],
+    "speech_style": "Whisper-quiet and very slow, as if he's afraid of disturbing a sleeping giant.",
+    "sample_line": "Please... the silence here is... a precious thing. Let us keep it so."
+  },
+  {
+    "slot": 98,
+    "id": "sybil",
+    "name": "Sybil",
+    "gender": "woman",
+    "age": 72,
+    "occupation": "Music teacher",
+    "appearance": "White hair in a braid, dark brown skin, a long wine red dress and a string of beads.",
+    "personality": "She believes everything in nature has a specific musical note and will stop walking mid-sentence just to listen to a bird's pitch. She is patient with her students but becomes terrifyingly quiet if someone plays a flat note on purpose.",
+    "traits": [
+      "Patient",
+      "Rhythmic",
+      "Eccentric"
+    ],
+    "backstory": "A former concert pianist who retired to the village to teach children the joy of the harpsichord. She hosts monthly Moonlight Recitals in her renovated barn that the entire village is expected to attend.",
+    "likes": [
+      "Sheet music",
+      "Metronomes",
+      "Evening mist"
+    ],
+    "dislikes": [
+      "Out-of-tune pianos",
+      "Heavy metal",
+      "Whistling indoors"
+    ],
+    "speech_style": "She speaks in a lyrical, sing-song cadence and often taps out complex rhythms on her thigh while listening to others.",
+    "sample_line": "Listen to the wind in the maples, dear child; it is a perfect B-flat minor today, is it not?"
+  },
+  {
+    "slot": 99,
+    "id": "keaton",
+    "name": "Keaton",
+    "gender": "man",
+    "age": 42,
+    "occupation": "Nurse",
+    "appearance": "Floppy black hair, fair skin, a sky blue cardigan with a bow tie and navy trousers.",
+    "personality": "He has a dry, self-deprecating sense of humor that helps patients relax during stressful times. He is an avid knitter and often makes bandages out of soft wool for the kids.",
+    "traits": [
+      "Calm",
+      "Humorous",
+      "Kind"
+    ],
+    "backstory": "He moved to the village to help care for his aging parents and stayed because he loved the community. He is the first person anyone calls in a crisis.",
+    "likes": [
+      "Knitting",
+      "Apple pie",
+      "Rainy nights"
+    ],
+    "dislikes": [
+      "Blood (ironically)",
+      "Paper cuts",
+      "Arrogance"
+    ],
+    "speech_style": "Reassuring and jokey, often using self-deprecating humor to break the tension.",
+    "sample_line": "Don't worry, this shot won't hurt nearly as much as my jokes do."
+  }
+]

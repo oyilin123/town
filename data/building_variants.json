@@ -1,0 +1,228 @@
+[
+  {
+    "id": "house_v1",
+    "kind": "house",
+    "name": "Thatched Cottage",
+    "image": "locations/house_v1.png",
+    "interior": "interiors/house_v1.jpg",
+    "floor": "interiors/house_v1_walk.png",
+    "width": 130,
+    "height": 140,
+    "door": {
+      "x": 46,
+      "y": 118
+    },
+    "description": "A small cottage with a golden thatched roof and whitewashed walls."
+  },
+  {
+    "id": "house_v2",
+    "kind": "house",
+    "name": "Brick Townhouse",
+    "image": "locations/house_v2.png",
+    "interior": "interiors/house_v2.jpg",
+    "floor": "interiors/house_v2_walk.png",
+    "width": 130,
+    "height": 140,
+    "door": {
+      "x": 62,
+      "y": 131
+    },
+    "description": "A narrow two-storey red brick townhouse with a slate roof."
+  },
+  {
+    "id": "house_v3",
+    "kind": "house",
+    "name": "Log Cabin",
+    "image": "locations/house_v3.png",
+    "interior": "interiors/house_v3.jpg",
+    "floor": "interiors/house_v3_walk.png",
+    "width": 130,
+    "height": 140,
+    "door": {
+      "x": 70,
+      "y": 126
+    },
+    "description": "A snug log cabin with a stone chimney and a little porch."
+  },
+  {
+    "id": "house_v4",
+    "kind": "house",
+    "name": "Stone Farmhouse",
+    "image": "locations/house_v4.png",
+    "interior": "interiors/house_v4.jpg",
+    "floor": "interiors/house_v4_walk.png",
+    "width": 130,
+    "height": 140,
+    "door": {
+      "x": 41,
+      "y": 126
+    },
+    "description": "A sturdy farmhouse of grey fieldstone with blue shutters."
+  },
+  {
+    "id": "house_v5",
+    "kind": "house",
+    "name": "Timber House",
+    "image": "locations/house_v5.png",
+    "interior": "interiors/house_v5.jpg",
+    "floor": "interiors/house_v5_walk.png",
+    "width": 130,
+    "height": 140,
+    "door": {
+      "x": 55,
+      "y": 128
+    },
+    "description": "A tall, narrow timber-framed house with flower boxes under every window."
+  },
+  {
+    "id": "bookshop",
+    "kind": "bookshop",
+    "name": "Bookshop",
+    "image": "locations/bookshop.png",
+    "interior": "interiors/bookshop.jpg",
+    "floor": "interiors/bookshop_walk.png",
+    "width": 160,
+    "height": 160,
+    "door": {
+      "x": 88,
+      "y": 150
+    },
+    "description": "A bookshop with a window full of books and a cart of second-hand finds outside."
+  },
+  {
+    "id": "tea_house",
+    "kind": "tea_house",
+    "name": "Tea House",
+    "image": "locations/tea_house.png",
+    "interior": "interiors/tea_house.jpg",
+    "floor": "interiors/tea_house_walk.png",
+    "width": 160,
+    "height": 160,
+    "door": {
+      "x": 79,
+      "y": 142
+    },
+    "description": "A quiet tea house with paper lanterns and sliding lattice doors."
+  },
+  {
+    "id": "ice_cream",
+    "kind": "ice_cream",
+    "name": "Ice-Cream Parlour",
+    "image": "locations/ice_cream.png",
+    "interior": "interiors/ice_cream.jpg",
+    "floor": "interiors/ice_cream_walk.png",
+    "width": 160,
+    "height": 160,
+    "door": {
+      "x": 91,
+      "y": 151
+    },
+    "description": "A pastel ice-cream parlour with a striped awning and a giant cone sign."
+  },
+  {
+    "id": "cemetery",
+    "kind": "cemetery",
+    "name": "Cemetery",
+    "image": "locations/cemetery.png",
+    "open_air": true,
+    "width": 160,
+    "height": 160,
+    "door": {
+      "x": 50,
+      "y": 135
+    },
+    "description": "A quiet old graveyard behind a low iron fence.",
+    "interior": "interiors/cemetery.jpg",
+    "floor": "interiors/cemetery_walk.png"
+  },
+  {
+    "id": "windmill",
+    "kind": "windmill",
+    "name": "Windmill",
+    "image": "locations/windmill.png",
+    "interior": "interiors/windmill.jpg",
+    "floor": "interiors/windmill_walk.png",
+    "width": 150,
+    "height": 190,
+    "door": {
+      "x": 64,
+      "y": 176
+    },
+    "description": "A tall old windmill that grinds the town's flour."
+  },
+  {
+    "id": "fire_station",
+    "kind": "fire_station",
+    "name": "Fire Station",
+    "image": "locations/fire_station.png",
+    "interior": "interiors/fire_station.jpg",
+    "floor": "interiors/fire_station_walk.png",
+    "width": 170,
+    "height": 160,
+    "door": {
+      "x": 86,
+      "y": 135
+    },
+    "description": "A red brick fire station with a bell tower and a little fire engine."
+  },
+  {
+    "id": "toy_shop",
+    "kind": "toy_shop",
+    "name": "Toy Shop",
+    "image": "locations/toy_shop.png",
+    "interior": "interiors/toy_shop.jpg",
+    "floor": "interiors/toy_shop_walk.png",
+    "width": 140,
+    "height": 150,
+    "door": {
+      "x": 76,
+      "y": 143
+    },
+    "description": "A bright toy shop with teddy bears and wooden trains in the window."
+  },
+  {
+    "id": "bathhouse",
+    "kind": "bathhouse",
+    "name": "Bathhouse",
+    "image": "locations/bathhouse.png",
+    "interior": "interiors/bathhouse.jpg",
+    "floor": "interiors/bathhouse_walk.png",
+    "width": 180,
+    "height": 160,
+    "door": {
+      "x": 60,
+      "y": 142
+    },
+    "description": "A steamy wooden bathhouse with a curtain over the door."
+  },
+  {
+    "id": "greenhouse",
+    "kind": "greenhouse",
+    "name": "Greenhouse",
+    "image": "locations/greenhouse.png",
+    "interior": "interiors/greenhouse.jpg",
+    "floor": "interiors/greenhouse_walk.png",
+    "width": 170,
+    "height": 150,
+    "door": {
+      "x": 115,
+      "y": 127
+    },
+    "description": "A glass greenhouse full of plants, tomatoes and flowers."
+  },
+  {
+    "id": "fishing_hut",
+    "kind": "fishing_hut",
+    "name": "Fishing Hut",
+    "image": "locations/fishing_hut.png",
+    "interior": "interiors/fishing_hut.jpg",
+    "floor": "interiors/fishing_hut_walk.png",
+    "width": 130,
+    "height": 130,
+    "door": {
+      "x": 45,
+      "y": 113
+    },
+    "description": "A weathered fishing shack hung with nets and rods."
+  }
+]

@@ -1,21 +1,23 @@
-{% extends "base.html" %}
-{% block title %}登录 · 模拟村庄{% endblock %}
-{% block content %}
-<div class="auth-card card shadow-sm mx-auto">
-  <div class="card-body p-4">
-    <h1 class="h4 mb-3">登录</h1>
-    <form method="post">
-      <div class="mb-3">
-        <label class="form-label" for="username">用户名</label>
-        <input class="form-control" id="username" name="username" required autofocus>
-      </div>
-      <div class="mb-3">
-        <label class="form-label" for="password">密码</label>
-        <input class="form-control" id="password" name="password" type="password" required>
-      </div>
-      <button class="btn btn-dark w-100">进入小镇</button>
-    </form>
-    <p class="small mt-3 mb-0">还没有账号？<a href="{{ url_for('auth.register') }}">注册</a></p>
+{% extends "auth_base.html" %}
+{% block title %}Log in · Sim Village{% endblock %}
+{% block tagline %}Your neighbors have been gossiping while you were away.{% endblock %}
+{% block form %}
+<h2 class="form-title">Welcome back</h2>
+<p class="form-sub">Log in to pick up where you left off.</p>
+<form method="post">
+  <div class="form-floating mb-3">
+    <input class="form-control" id="username" name="username" placeholder="username" required
+           autocomplete="username" autofocus>
+    <label for="username">Username</label>
   </div>
-</div>
+  <div class="form-floating mb-3 pw-field">
+    <input class="form-control" id="password" name="password" type="password" placeholder="password"
+           required autocomplete="current-password">
+    <label for="password">Password</label>
+    <button type="button" class="pw-toggle" data-target="password" aria-label="Show password">Show</button>
+  </div>
+  <button class="btn btn-town w-100">Enter town <span aria-hidden="true">→</span></button>
+</form>
+<p class="small mt-3 mb-1 text-center">New here? <a href="{{ url_for('auth.register') }}">Sign up</a></p>
+<p class="small mb-0 text-center"><a class="text-muted" href="{{ url_for('main.village') }}">Just look around as a guest</a></p>
 {% endblock %}

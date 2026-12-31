@@ -1,35 +1,59 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}模拟村庄{% endblock %}</title>
+  <title>{% block title %}Sim Village{% endblock %}</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
 </head>
-<body>
-  <nav class="navbar navbar-expand bg-town">
-    <div class="container">
-      <a class="navbar-brand fw-semibold" href="{{ url_for('main.index') }}">模拟村庄</a>
-      <div class="ms-auto d-flex align-items-center gap-2">
+<body class="{% block body_class %}{% endblock %}">
+  <nav class="navbar navbar-expand bg-town topbar">
+    <div class="container-fluid px-3">
+      <a class="navbar-brand fw-semibold" href="{{ url_for('main.index') }}"><span class="brand-leaf" aria-hidden="true"></span>Sim Village</a>
+      {# top-right user profile (docs/api.md §1); account menu #}
+      <div class="ms-auto d-flex align-items-center gap-2" id="profile">
         {% if g.user %}
-          <span class="small">你好，{{ g.user.display_name }}</span>
-          <form method="post" action="{{ url_for('auth.logout') }}" class="m-0">
-            <button class="btn btn-sm btn-outline-dark">退出</button>
-          </form>
+          <div class="dropdown">
+            <button class="btn btn-sm btn-light dropdown-toggle d-flex align-items-center gap-2"
+                    data-bs-toggle="dropdown" aria-expanded="false" id="profile-button">
+              <span class="avatar-dot">{{ g.user.display_name[:1] | upper }}</span>
+              <span id="me-name">{{ g.user.display_name }}</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+              <li><h6 class="dropdown-header">@{{ g.user.username }}</h6></li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <form method="post" action="{{ url_for('auth.logout', switch=1) }}" class="m-0">
+                  <button class="dropdown-item">Switch account</button>
+                </form>
+              </li>
+              <li>
+                <form method="post" action="{{ url_for('auth.logout') }}" class="m-0">
+                  <button class="dropdown-item text-danger">Log out</button>
+                </form>
+              </li>
+            </ul>
+          </div>
         {% else %}
-          <a class="btn btn-sm btn-outline-dark" href="{{ url_for('auth.login') }}">登录</a>
-          <a class="btn btn-sm btn-dark" href="{{ url_for('auth.register') }}">注册</a>
+          <span class="badge rounded-pill text-bg-light border guest-badge" id="guest-badge" hidden>
+            Guest · <b id="guest-left">?</b> messages left
+          </span>
+          <a class="btn btn-sm btn-outline-dark" href="{{ url_for('auth.login', next='/village') }}">Log in</a>
+          <a class="btn btn-sm btn-dark" href="{{ url_for('auth.register') }}">Sign up</a>
         {% endif %}
       </div>
     </div>
   </nav>
+  {% block body %}
   <main class="container py-4">
     {% for category, msg in get_flashed_messages(with_categories=true) %}
       <div class="alert alert-{{ category }}">{{ msg }}</div>
     {% endfor %}
     {% block content %}{% endblock %}
   </main>
+  {% endblock %}
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

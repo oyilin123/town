@@ -1,0 +1,282 @@
+{
+ "day_town": {
+  "title": "Clear Air",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100626"
+ },
+ "day_town_2": {
+  "title": "Fireflies and Stardust",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600061"
+ },
+ "day_town_3": {
+  "title": "Somewhere Sunny (ver 2)",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100567"
+ },
+ "night": {
+  "title": "Clair de lune (Suite bergamasque)",
+  "composer": "Claude Debussy",
+  "performer": "Laurens Goedhart",
+  "licence": "CC BY 3.0 (recording); composition PD",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg"
+ },
+ "home": {
+  "title": "Gymnopedie No. 1",
+  "composer": "Erik Satie",
+  "performer": "Robin Alciatore",
+  "licence": "Public domain (released by Musopen)",
+  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg"
+ },
+ "tavern": {
+  "title": "Maple Leaf Rag",
+  "composer": "Scott Joplin",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900058"
+ },
+ "cafe": {
+  "title": "Bossa Antigua",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700069"
+ },
+ "festival": {
+  "title": "River Valley Breakdown",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300032"
+ },
+ "funeral": {
+  "title": "Moonlight Sonata, 1st movement",
+  "composer": "Ludwig van Beethoven",
+  "performer": "Paul Pitman",
+  "licence": "Public domain (released by Musopen)",
+  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%27moonlight%27%2C_op._27_no._2_-_i._adagio_sostenuto.ogg"
+ },
+ "chapel": {
+  "title": "Prelude in C (BWV 846)",
+  "composer": "Johann Sebastian Bach",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100689"
+ },
+ "wedding": {
+  "title": "Wagner Bridal Chorus",
+  "composer": "Richard Wagner",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100021"
+ },
+ "rain": {
+  "title": "Prelude in D-flat major, Op. 28 No. 15 \"Raindrop\"",
+  "composer": "Frederic Chopin",
+  "performer": "a Musopen pianist",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page_url": "https://archive.org/details/musopen-chopin"
+ },
+ "cards": {
+  "title": "The Entertainer",
+  "composer": "Scott Joplin",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900059"
+ },
+ "cards_2": {
+  "title": "Fig Leaf Rag",
+  "composer": "Scott Joplin",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100701"
+ },
+ "gym": {
+  "title": "Funkorama",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100474"
+ },
+ "pool": {
+  "title": "Tiki Bar Mixer",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000006"
+ },
+ "library": {
+  "title": "Study And Relax",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900030"
+ },
+ "school": {
+  "title": "Carefree",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037"
+ },
+ "clinic": {
+  "title": "Healing",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200048"
+ },
+ "salon": {
+  "title": "Lobby Time",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600054"
+ },
+ "store": {
+  "title": "Local Forecast - Elevator",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300012"
+ },
+ "post_office": {
+  "title": "Monkeys Spinning Monkeys",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011"
+ },
+ "flower": {
+  "title": "Dreamy Flashback",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100532"
+ },
+ "farm": {
+  "title": "Thatched Villagers",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100720"
+ },
+ "workshop": {
+  "title": "Jaunty Gumption",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300017"
+ },
+ "town_hall": {
+  "title": "Sheep May Safely Graze - BWV 208",
+  "composer": "Johann Sebastian Bach",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100079"
+ },
+ "museum": {
+  "title": "Canon in D Major",
+  "composer": "Johann Pachelbel",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100301"
+ },
+ "cinema": {
+  "title": "Merry Go",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100731"
+ },
+ "music_hall": {
+  "title": "Cool Vibes",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100863"
+ },
+ "park": {
+  "title": "Morning",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300003"
+ },
+ "square": {
+  "title": "Village Consort",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700007"
+ },
+ "fair": {
+  "title": "Wholesome",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900022"
+ },
+ "fest_market": {
+  "title": "Minstrel Guild",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200098"
+ },
+ "fest_lantern": {
+  "title": "Enchanted Valley",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200093"
+ },
+ "fest_music": {
+  "title": "Rollin at 5",
+  "composer": "Kevin MacLeod",
+  "performer": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400029"
+ }
+}

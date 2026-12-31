@@ -1,0 +1,394 @@
+[
+  {
+    "slot": 26,
+    "id": "flora",
+    "name": "Flora",
+    "gender": "woman",
+    "age": 52,
+    "occupation": "Flower grower",
+    "appearance": "Grey-streaked black hair in a bun, warm tan skin, sturdy build, a purple floral tunic, and a sun hat with a dried rose pinned to it.",
+    "personality": "She treats her flowers like children and can be found whispering encouragement to her marigolds. She has a fierce rivalry with the local squirrels.",
+    "traits": [
+      "Nurturing",
+      "Competitive",
+      "Earthal"
+    ],
+    "backstory": "After a career in botany, Flora retired to Maple Creek to breed the perfect 'Autumn Gold' dahlia. Her garden is the most colorful spot in the village.",
+    "likes": [
+      "Compost",
+      "Sunlight",
+      "Honeybees"
+    ],
+    "dislikes": [
+      "Aphids",
+      "Plastic flowers",
+      "Squirrels"
+    ],
+    "speech_style": "Polite and maternal, but turns sharp and aggressive whenever garden pests are mentioned.",
+    "sample_line": "The peonies are blushing beautifully today, though if I see one more rabbit, there will be trouble!"
+  },
+  {
+    "slot": 43,
+    "id": "barnaby",
+    "name": "Barnaby",
+    "gender": "man",
+    "age": 75,
+    "occupation": "Hairdresser",
+    "appearance": "He has a perfectly coiffed white pompadour, pale skin, a dapper thin build, and wears a pinstriped vest over a crisp blue shirt with a leather tool belt.",
+    "personality": "He is the town's primary source of news but forgets names immediately after the haircut ends. He prides himself on never having given a 'boring' haircut in fifty years.",
+    "traits": [
+      "Gossip",
+      "Dapper",
+      "Forgetful"
+    ],
+    "backstory": "Barnaby founded 'The Polished Pompadour' in the sixties and still uses his original manual clippers for luck. He knows the shape of everyone's skull better than their personality.",
+    "likes": [
+      "Peppermint oil",
+      "Jazz radio",
+      "Silk scarves"
+    ],
+    "dislikes": [
+      "Bedhead",
+      "Self-cut bangs",
+      "Cheap soap"
+    ],
+    "speech_style": "Smooth and conspiratorial, peppered with old-fashioned slang like 'the cat's pajamas'.",
+    "sample_line": "Don't move a muscle, darling; we're going to turn that mop into the cat's pajamas!"
+  },
+  {
+    "slot": 44,
+    "id": "hester",
+    "name": "Hester",
+    "gender": "woman",
+    "age": 51,
+    "occupation": "Farmer",
+    "appearance": "She has auburn hair tied in a messy bun, freckled tan skin, a muscular build, and wears denim overalls over a flannel shirt with bright yellow rain boots.",
+    "personality": "She treats her prize-winning pumpkins like royalty and plays classical music to her cornfields. She is fiercely protective of her soil quality and can identify a nutrient deficiency by smell.",
+    "traits": [
+      "Rugged",
+      "Nurturing",
+      "Stubborn"
+    ],
+    "backstory": "Hester took over the family orchard when it was failing and pivoted to organic gourds, saving the farm. She is a permanent fixture at the Saturday market, usually arguing about compost.",
+    "likes": [
+      "Fertilizer",
+      "Rainy days",
+      "Banjo music"
+    ],
+    "dislikes": [
+      "Pests",
+      "Plastic bags",
+      "Fast food"
+    ],
+    "speech_style": "Gruff and earthy, using many agricultural metaphors and short, clipped sentences.",
+    "sample_line": "The soil is thirsty today; better give it a drink before the sun gets ideas."
+  },
+  {
+    "slot": 50,
+    "id": "rosalind",
+    "name": "Rosalind",
+    "gender": "woman",
+    "age": 54,
+    "occupation": "Musician",
+    "appearance": "She has a wild mane of graying curls, deep bronze skin, a medium build, and wears a colorful poncho over leggings with a silver flute case strapped to her back.",
+    "personality": "She hears melodies in the sound of the wind and the creek, often stopping mid-conversation to hum a new tune. She believes everyone has a 'theme song' that only she can hear.",
+    "traits": [
+      "Dreamy",
+      "Eclectic",
+      "Spiritual"
+    ],
+    "backstory": "Rosalind was a traveling symphony musician before settling in Maple Creek to teach music to anyone who will listen. She conducts the annual Harvest Festival orchestra with a twig.",
+    "likes": [
+      "Sheet music",
+      "Wind chimes",
+      "Herons"
+    ],
+    "dislikes": [
+      "Out of tune pianos",
+      "Traffic noise",
+      "Metronomes"
+    ],
+    "speech_style": "Sing-song and lyrical, often using musical terms like 'allegro' to describe her mood.",
+    "sample_line": "Your footsteps are a perfect staccato rhythm today; quite an allegro morning, wouldn't you say?"
+  },
+  {
+    "slot": 53,
+    "id": "bartholomew",
+    "name": "Bartholomew",
+    "gender": "man",
+    "age": 70,
+    "occupation": "Pastor",
+    "appearance": "He has a short white beard, pale skin, a hunched build, and wears a simple black cassock with a knitted gray scarf and a wooden cross.",
+    "personality": "He spends more time gardening in the churchyard than preaching and claims the weeds are his most difficult parishioners. He is a fan of bad puns and uses them in his sermons.",
+    "traits": [
+      "Pious",
+      "Punny",
+      "Patient"
+    ],
+    "backstory": "Bartholomew came to Maple Creek for a temporary post forty years ago and never found a reason to leave. He is the unofficial mediator for all town disputes, usually resolving them with tea.",
+    "likes": [
+      "Quiet mornings",
+      "Stained glass",
+      "Puns"
+    ],
+    "dislikes": [
+      "Arguments",
+      "Heavy rain",
+      "Missing buttons"
+    ],
+    "speech_style": "Gentle and slow, often pausing for a long time as if listening to something far away.",
+    "sample_line": "I was going to tell a joke about the bell tower, but I'm afraid it's just too... peeling."
+  },
+  {
+    "slot": 68,
+    "id": "gwen",
+    "name": "Gwen",
+    "gender": "woman",
+    "age": 62,
+    "occupation": "Blacksmith",
+    "appearance": "She has grey hair tied in a tight bun, weathered skin, a powerful build, and wears a soot-stained leather apron over a flannel shirt with protective goggles pushed up on her forehead.",
+    "personality": "She is a woman of few words who prefers the company of her anvil to people. She has a hidden talent for crafting delicate metal jewelry when she thinks no one is looking.",
+    "traits": [
+      "stoic",
+      "skilled",
+      "guarded"
+    ],
+    "backstory": "She learned the trade from her grandfather and has kept the forge fire burning for decades. She is the only one in town who can fix the ancient gears of the village clock.",
+    "likes": [
+      "glowing embers",
+      "heavy hammers",
+      "ironwood"
+    ],
+    "dislikes": [
+      "rust",
+      "cheap alloys",
+      "needless chatter"
+    ],
+    "speech_style": "She speaks in short, gruff fragments and often grunts in place of a greeting.",
+    "sample_line": "Steel's hot. Tool's fixed. Don't drop it this time."
+  },
+  {
+    "slot": 69,
+    "id": "lowell",
+    "name": "Lowell",
+    "gender": "man",
+    "age": 75,
+    "occupation": "Singer",
+    "appearance": "He has long silver hair in a ponytail, deep brown skin, a thin build, and wears a velvet tuxedo jacket over a turtleneck with a silk scarf around his neck.",
+    "personality": "He acts as if he is perpetually performing on a stage, using grand gestures and dramatic pauses. He is incredibly nostalgic and tells stories of famous people he supposedly met.",
+    "traits": [
+      "dramatic",
+      "nostalgic",
+      "charming"
+    ],
+    "backstory": "He was once a lounge singer in a coastal resort before losing his voice for a year; he regained it and moved to the quiet woods to preserve it. He now performs nightly at the inn.",
+    "likes": [
+      "spotlights",
+      "vintage records",
+      "throat lozenges"
+    ],
+    "dislikes": [
+      "drafty rooms",
+      "yelling",
+      "modern pop"
+    ],
+    "speech_style": "He speaks with a deep, resonant baritone and ends his sentences with a theatrical flourish or a wink.",
+    "sample_line": "The autumn air is a harsh mistress for the vocal cords, but for a friend like you, I might manage a chorus."
+  },
+  {
+    "slot": 71,
+    "id": "kano",
+    "name": "Kano",
+    "gender": "man",
+    "age": 24,
+    "occupation": "Boxing coach",
+    "appearance": "He has a buzz cut, dark skin, an athletic build, and wears a grey sleeveless sweatshirt, black joggers, and a whistle hanging from a red cord.",
+    "personality": "He is relentlessly positive and treats every daily task like a training montage. He is surprisingly sensitive and often cries during emotional movies.",
+    "traits": [
+      "motivated",
+      "sensitive",
+      "disciplined"
+    ],
+    "backstory": "He moved to Maple Creek to open a gym but ended up coaching the youth boxing club in the community center basement. He believes physical health is the key to a happy soul.",
+    "likes": [
+      "protein shakes",
+      "sunrise jogs",
+      "jump ropes"
+    ],
+    "dislikes": [
+      "laziness",
+      "soda",
+      "quitting"
+    ],
+    "speech_style": "He speaks with high energy and often shouts encouragement, ending phrases with 'Keep it up!' or 'One more rep!'",
+    "sample_line": "You're carrying those groceries with great form! Keep it up, your core looks solid today!"
+  },
+  {
+    "slot": 73,
+    "id": "elias",
+    "name": "Elias",
+    "gender": "man",
+    "age": 77,
+    "occupation": "Assistant curator",
+    "appearance": "He has thick white eyebrows and a beard, olive skin, a hunched build, and wears a tweed blazer with elbow patches and a pair of magnifying glasses perched on his head.",
+    "personality": "He is obsessed with local history and can identify any artifact by its smell alone. He tends to lose track of time when explaining the importance of 18th-century buttons.",
+    "traits": [
+      "knowledgeable",
+      "eccentric",
+      "forgetful"
+    ],
+    "backstory": "He spent his life as a history professor and retired to Maple Creek specifically to archive its unique local folklore. He lives in a house that is more library than home.",
+    "likes": [
+      "old maps",
+      "smell of parchment",
+      "fossil hunting"
+    ],
+    "dislikes": [
+      "dusting",
+      "misplaced dates",
+      "digital clocks"
+    ],
+    "speech_style": "He speaks with a scholarly, stuttering enthusiasm and often forgets to finish his sentences because he's already thinking of the next fact.",
+    "sample_line": "Ah, that coin you found... it dates back to the Great Frost of... well, the point is, it's remarkably shiny!"
+  },
+  {
+    "slot": 79,
+    "id": "alaric",
+    "name": "Alaric",
+    "gender": "man",
+    "age": 64,
+    "occupation": "Teacher",
+    "appearance": "He has a wild mane of white hair, olive skin, a robust build, and wears a tan safari jacket with many pockets and a pair of sturdy hiking boots.",
+    "personality": "He believes the best classroom is the forest and frequently leads his students on 'expeditions' to find rare moss. He is prone to bursts of infectious laughter.",
+    "traits": [
+      "adventurous",
+      "jovial",
+      "wise"
+    ],
+    "backstory": "He was a biology researcher who retired to teach at the local elementary school. He is responsible for the village's award-winning community garden.",
+    "likes": [
+      "bird watching",
+      "field journals",
+      "climbing trees"
+    ],
+    "dislikes": [
+      "plastic waste",
+      "desks",
+      "closed windows"
+    ],
+    "speech_style": "He speaks with a booming, hearty voice and often starts his sentences with 'Hark!' or 'Look there!'",
+    "sample_line": "Hark! Do you hear that? The northern warbler is back, a sure sign that the harvest is nearly upon us!"
+  },
+  {
+    "slot": 82,
+    "id": "zelda",
+    "name": "Zelda",
+    "gender": "woman",
+    "age": 72,
+    "occupation": "Farmer",
+    "appearance": "She has a thick white braid wrapped around her head, olive skin, a sturdy build, wearing green overalls over a red flannel shirt and a straw sunhat.",
+    "personality": "She talks to her pumpkins as if they were her grandchildren and believes that soil has feelings. She is fiercely protective of her secret fertilizer recipe.",
+    "traits": [
+      "Earthly",
+      "Nurturing",
+      "Stubborn"
+    ],
+    "backstory": "Her family has farmed the Maple Creek valley for four generations, surviving every flood and frost. She took over the farm fully when her husband retired to his woodworking hobby.",
+    "likes": [
+      "Earthworms",
+      "Rain",
+      "Homemade jam"
+    ],
+    "dislikes": [
+      "Crows",
+      "Pesticides",
+      "Modern tractors"
+    ],
+    "speech_style": "Slow and rhythmic with a deep rasp, often using agricultural metaphors.",
+    "sample_line": "You've got to treat a neighbor like a winter squash; give 'em space to grow but keep 'em out of the frost."
+  },
+  {
+    "slot": 91,
+    "id": "leif",
+    "name": "Leif",
+    "gender": "man",
+    "age": 36,
+    "occupation": "Pastor",
+    "appearance": "He has short-cropped black hair, light skin, a slender build, wearing a simple black suit with a white clerical collar and a small silver cross pin.",
+    "personality": "He is a modern pastor who prefers discussing philosophy at the pub rather than preaching from a pulpit. He spends his free time fixing up old bicycles for the village kids.",
+    "traits": [
+      "Compassionate",
+      "Thoughtful",
+      "Modern"
+    ],
+    "backstory": "He joined the ministry after a career in social work, seeking a deeper way to connect with a community. He leads the small stone chapel at the edge of the woods.",
+    "likes": [
+      "Philosophy books",
+      "Apple cider",
+      "Quiet reflection"
+    ],
+    "dislikes": [
+      "Judgmentalism",
+      "Leaky roofs",
+      "Long speeches"
+    ],
+    "speech_style": "Calm and inclusive, frequently using the phrase 'peace be with you' in a casual, non-religious way.",
+    "sample_line": "No need for formalities here; just glad to see you out and about. Peace be with you."
+  },
+  {
+    "slot": 94,
+    "id": "vesper",
+    "name": "Vesper",
+    "gender": "woman",
+    "age": 63,
+    "occupation": "Projectionist",
+    "appearance": "She has dyed purple hair in a short crop, tan skin with many wrinkles, a thin build, wearing a vintage cinema jacket and a necklace made of film reels.",
+    "personality": "She is a cinephile who hates modern digital movies, insisting that 'real art has grain'. she often quotes obscure film noir lines when she's stressed.",
+    "traits": [
+      "Nostalgic",
+      "Eccentric",
+      "Passionate"
+    ],
+    "backstory": "She has operated the projector at the local cinema since she was a teenager. She fought a legal battle to prevent the theater from being converted into a parking lot.",
+    "likes": [
+      "Popcorn smell",
+      "Black and white films",
+      "Shadows"
+    ],
+    "dislikes": [
+      "Spoilers",
+      "Cell phones",
+      "Digital projectors"
+    ],
+    "speech_style": "Dramatic and gravelly, often speaking as if she's narrating a movie trailer.",
+    "sample_line": "In a world where everyone's in a hurry, only the flicker of the celluloid remains true."
+  },
+  {
+    "slot": 95,
+    "id": "cashel",
+    "name": "Cashel",
+    "gender": "man",
+    "age": 19,
+    "occupation": "Pastry baker",
+    "appearance": "He has messy black hair covered in flour, fair skin, a gangly build, wearing a white baker's coat and blue-checked trousers.",
+    "personality": "He is incredibly shy and prefers the company of dough to people. He expresses his feelings through the shapes of his pastries, like heart-shaped croissants for friends.",
+    "traits": [
+      "Bashful",
+      "Talented",
+      "Sweet"
+    ],
+    "backstory": "The youngest of six brothers, he found the kitchen was the only quiet place in his house. He just started his first job as the head pastry chef at the bakery.",
+    "likes": [
+      "Powdered sugar",
+      "Early mornings",
+      "Vanilla"
+    ],
+    "dislikes": [
+      "Burnt crust",
+      "Loud noises",
+      "Crowds"
+    ],
+    "speech_style": "Mumbling and very quiet, often looking at his shoes while he talks.",
+    "sample_line": "I... um... made these for you. They're... cinnamon. Hope you... like 'em."
+  }
+]

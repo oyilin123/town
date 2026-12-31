@@ -26,7 +26,9 @@ def test_register_then_world(client):
     assert res.status_code == 302 and res.headers["Location"].endswith("/village")
     data = client.get("/api/world").get_json()
     assert len(data["locations"]) >= 30 and {"square", "bakery", "player_home"} <= {l["id"] for l in data["locations"]}
-    assert len(data["npcs"]) >= 10 and all(n["schedule"] and n["backstory"] for n in data["npcs"])
+    assert len(data["npcs"]) >= 10
+    hidden = {"schedule", "backstory", "likes", "dislikes", "personality", "traits", "speech_style"}
+    assert not any(hidden & set(n) for n in data["npcs"]), "private character data leaked"
     assert data["player"]["current_location"] == "player_home"
     assert all(n["avatar_url"].startswith("/static/assets/npcs/") and "?v=" in n["avatar_url"] for n in data["npcs"])
     assert data["map"]["background_url"].split("?")[0].endswith("map/village.png")
@@ -36,15 +38,15 @@ def test_register_then_world(client):
 def test_duplicate_and_bad_input(client):
     register(client)
     client.post("/logout")
-    assert "已被占用".encode() in register(client).data
-    assert "不一致".encode() in register(client, "other", "secret1", "secret2").data
-    assert "至少 6 位".encode() in register(client, "other2", "123").data
+    assert b"already taken" in register(client).data
+    assert b"do not match" in register(client, "other", "secret1", "secret2").data
+    assert b"at least 6" in register(client, "other2", "123").data
 
 
 def test_login_logout(client):
     register(client)
     client.post("/logout")
-    assert "错误".encode() in client.post("/login", data={"username": "tester", "password": "nope"}).data
+    assert b"Wrong username or password" in client.post("/login", data={"username": "tester", "password": "nope"}).data
     res = client.post("/login", data={"username": "tester", "password": "secret1"})
     assert res.headers["Location"].endswith("/village")
     # open redirect is rejected
@@ -84,3 +86,17 @@ def test_add_npc_validation():
     errs = " | ".join(validate(bad, seed))
     for word in ("id must", "home", "bad time", "moon", "ghost"):
         assert word in errs
+
+
+def test_switch_account(client):
+    register(client, "alice1")
+    client.post("/logout")
+    register(client, "bob1")
+    res = client.post("/logout?switch=1")
+    assert res.status_code == 302 and "/login" in res.headers["Location"]
+    page = client.get(res.headers["Location"]).data.decode()
+    assert "Signed out of bob1" in page
+    assert client.get("/api/me").get_json()["guest"] is True   # logged out = guest
+    client.post("/login", data={"username": "alice1", "password": "secret1"})
+    me = client.get("/api/me").get_json()
+    assert me["username"] == "alice1" and me["guest"] is False and me["points"] == 0

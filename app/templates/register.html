@@ -1,32 +1,42 @@
-{% extends "base.html" %}
-{% block title %}注册 · 模拟村庄{% endblock %}
-{% block content %}
-<div class="auth-card card shadow-sm mx-auto">
-  <div class="card-body p-4">
-    <h1 class="h4 mb-3">注册</h1>
-    <form method="post">
-      <div class="mb-3">
-        <label class="form-label" for="username">用户名</label>
-        <input class="form-control" id="username" name="username" required pattern="[A-Za-z0-9_]{3,20}"
-               value="{{ request.form.username }}">
-        <div class="form-text">3–20 位字母、数字或下划线</div>
-      </div>
-      <div class="mb-3">
-        <label class="form-label" for="display_name">昵称（游戏里显示）</label>
-        <input class="form-control" id="display_name" name="display_name" maxlength="30"
-               value="{{ request.form.display_name }}">
-      </div>
-      <div class="mb-3">
-        <label class="form-label" for="password">密码</label>
-        <input class="form-control" id="password" name="password" type="password" minlength="6" required>
-      </div>
-      <div class="mb-3">
-        <label class="form-label" for="confirm">确认密码</label>
-        <input class="form-control" id="confirm" name="confirm" type="password" minlength="6" required>
-      </div>
-      <button class="btn btn-dark w-100">注册并进入小镇</button>
-    </form>
-    <p class="small mt-3 mb-0">已有账号？<a href="{{ url_for('auth.login') }}">登录</a></p>
+{% extends "auth_base.html" %}
+{% block title %}Sign up · Sim Village{% endblock %}
+{% block tagline %}A cozy little town where every neighbor has a mind of their own. Pick a name and move in.{% endblock %}
+{% block player_tag %}{{ request.form.display_name or "You" }}{% endblock %}
+{% block form %}
+<h2 class="form-title">Move in</h2>
+<p class="form-sub">Create your resident card. Takes ten seconds.</p>
+<form method="post" id="register-form" novalidate>
+  <div class="form-floating mb-1">
+    <input class="form-control" id="username" name="username" placeholder="username" required
+           pattern="[A-Za-z0-9_]{3,20}" autocomplete="username" value="{{ request.form.username }}" autofocus>
+    <label for="username">Username</label>
   </div>
-</div>
+  <div class="field-hint" id="username-hint">3-20 letters, digits or underscores</div>
+
+  <div class="form-floating mb-1 mt-2">
+    <input class="form-control" id="display_name" name="display_name" placeholder="name" maxlength="30"
+           value="{{ request.form.display_name }}">
+    <label for="display_name">Display name</label>
+  </div>
+  <div class="field-hint">Shown above your head in town. Empty = username</div>
+
+  <div class="form-floating mb-1 mt-2 pw-field">
+    <input class="form-control" id="password" name="password" type="password" placeholder="password"
+           minlength="6" required autocomplete="new-password">
+    <label for="password">Password</label>
+    <button type="button" class="pw-toggle" data-target="password" aria-label="Show password">Show</button>
+  </div>
+  <div class="strength" aria-hidden="true"><span id="strength-bar"></span></div>
+  <div class="field-hint" id="strength-hint">At least 6 characters</div>
+
+  <div class="form-floating mb-1 mt-2">
+    <input class="form-control" id="confirm" name="confirm" type="password" placeholder="confirm"
+           minlength="6" required autocomplete="new-password">
+    <label for="confirm">Confirm password</label>
+  </div>
+  <div class="field-hint" id="confirm-hint">&nbsp;</div>
+
+  <button class="btn btn-town w-100 mt-3" id="register-submit">Move in to {{ scene.town }} <span aria-hidden="true">→</span></button>
+</form>
+<p class="small mt-3 mb-0 text-center">Already live here? <a href="{{ url_for('auth.login', next=request.args.get('next')) }}">Log in</a></p>
 {% endblock %}

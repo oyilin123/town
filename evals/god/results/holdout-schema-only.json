@@ -1,0 +1,951 @@
+{
+ "summary": {
+  "brain": "gemini",
+  "rag": true,
+  "repeats": 3,
+  "cases": 20,
+  "correct": 0.933,
+  "consistent": 0.7,
+  "fallback": 2,
+  "avg_seconds": 4.49
+ },
+ "cases": [
+  {
+   "text": "让面包师傅去世",
+   "expect": [
+    {
+     "type": "kill",
+     "npc_id": "alice"
+    }
+   ],
+   "correct": 3,
+   "runs": 3,
+   "consistent": true,
+   "got": [
+    [
+     {
+      "type": "kill",
+      "npc_id": "alice"
+     }
+    ],
+    [
+     {
+      "type": "kill",
+      "npc_id": "alice"
+     }
+    ],
+    [
+     {
+      "type": "kill",
+      "npc_id": "alice"
+     }
+    ]
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    6.52,
+    5.38,
+    5.46
+   ]
+  },
+  {
+   "text": "the guy who runs the farm drops dead",
+   "expect": [
+    {
+     "type": "kill",
+     "npc_id": "dave"
+    }
+   ],
+   "correct": 3,
+   "runs": 3,
+   "consistent": true,
+   "got": [
+    [
+     {
+      "type": "kill",
+      "npc_id": "dave"
+     }
+    ],
+    [
+     {
+      "type": "kill",
+      "npc_id": "dave"
+     }
+    ],
+    [
+     {
+      "type": "kill",
+      "npc_id": "dave"
+     }
+    ]
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    5.27,
+    5.76,
+    5.53
+   ]
+  },
+  {
+   "text": "让 Carol 活过来吧",
+   "expect": [
+    {
+     "type": "revive",
+     "npc_id": "carol"
+    }
+   ],
+   "correct": 3,
+   "runs": 3,
+   "consistent": true,
+   "got": [
+    [
+     {
+      "type": "revive",
+      "npc_id": "carol"
+     }
+    ],
+    [
+     {
+      "type": "revive",
+      "npc_id": "carol"
+     }
+    ],
+    [
+     {
+      "type": "revive",
+      "npc_id": "carol"
+     }
+    ]
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    2.1,
+    3.48,
+    4.16
+   ]
+  },
+  {
+   "text": "a storm flattens the swimming pool",
+   "expect": [
+    {
+     "type": "collapse",
+     "location_id": "pool"
+    }
+   ],
+   "correct": 3,
+   "runs": 3,
+   "consistent": true,
+   "got": [
+    [
+     {
+      "type": "collapse",
+      "location_id": "pool"
+     }
+    ],
+    [
+     {
+      "type": "collapse",
+      "location_id": "pool"
+     }
+    ],
+    [
+     {
+      "type": "collapse",
+      "location_id": "pool"
+     }
+    ]
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    4.01,
+    3.64,
+    2.26
+   ]
+  },
+  {
+   "text": "把老师上班的地方毁了",
+   "expect": [
+    {
+     "type": "collapse",
+     "location_id": "school"
+    }
+   ],
+   "correct": 3,
+   "runs": 3,
+   "consistent": true,
+   "got": [
+    [
+     {
+      "type": "collapse",
+      "location_id": "school"
+     }
+    ],
+    [
+     {
+      "type": "collapse",
+      "location_id": "school"
+     }
+    ],
+    [
+     {
+      "type": "collapse",
+      "location_id": "school"
+     }
+    ]
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    2.56,
+    3.94,
+    2.73
+   ]
+  },
+  {
+   "text": "在咖啡馆的废墟上盖一座教堂",
+   "expect": [
+    {
+     "type": "build",
+     "building_type": "chapel",
+     "on_ruin": "cafe"
+    }
+   ],
+   "correct": 3,
+   "runs": 3,
+   "consistent": true,
+   "got": [
+    [
+     {
+      "type": "build",
+      "building_type": "chapel",
+      "count": 1,
+      "side": null,
+      "on_ruin": "cafe",
+      "name": null
+     }
+    ],
+    [
+     {
+      "type": "build",
+      "building_type": "chapel",
+      "count": 1,
+      "side": null,
+      "on_ruin": "cafe",
+      "name": null
+     }
+    ],
+    [
+     {
+      "type": "build",
+      "building_type": "chapel",
+      "count": 1,
+      "side": null,
+      "on_ruin": "cafe",
+      "name": null
+     }
+    ]
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    4.5,
+    2.53,
+    4.27
+   ]
+  },
+  {
+   "text": "往东边铺一条短短的鹅卵石路",
+   "expect": [
+    {
+     "type": "road",
+     "side": "east",
+     "length": "short",
+     "surface": "stone"
+    }
+   ],
+   "correct": 2,
+   "runs": 3,
+   "consistent": false,
+   "got": [
+    [
+     {
+      "type": "road",
+      "side": "east",
+      "heading": null,
+      "length": "short",
+      "shape": null,
+      "width": null,
+      "surface": "stone"
+     }
+    ],
+    [
+     {
+      "type": "road",
+      "side": "east",
+      "heading": null,
+      "length": "short",
+      "shape": null,
+      "width": null,
+      "surface": "stone"
+     }
+    ],
+    [
+     {
+      "type": "road",
+      "side": "east",
+      "heading": null,
+      "length": "short",
+      "shape": null,
+      "width": null,
+      "surface": "gravel"
+     }
+    ]
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    4.48,
+    4.4,
+    4.33
+   ]
+  },
+  {
+   "text": "pave a narrow winding path heading west",
+   "expect": [
+    {
+     "type": "road",
+     "side": "west",
+     "shape": "winding",
+     "width": "narrow"
+    }
+   ],
+   "correct": 3,
+   "runs": 3,
+   "consistent": false,
+   "got": [
+    [
+     {
+      "type": "road",
+      "side": "west",
+      "heading": "west",
+      "length": null,
+      "shape": "winding",
+      "width": "narrow",
+      "surface": null
+     }
+    ],
+    [
+     {
+      "type": "road",
+      "side": "west",
+      "heading": "west",
+      "length": null,
+      "shape": "winding",
+      "width": "narrow",
+      "surface": "stone"
+     }
+    ],
+    [
+     {
+      "type": "road",
+      "side": "west",
+      "heading": "west",
+      "length": null,
+      "shape": "winding",
+      "width": "narrow",
+      "surface": null
+     }
+    ]
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    5.01,
+    6.61,
+    5.87
+   ]
+  },
+  {
+   "text": "路往南边拐过去",
+   "expect": [
+    {
+     "type": "road",
+     "heading": "south"
+    }
+   ],
+   "correct": 3,
+   "runs": 3,
+   "consistent": false,
+   "got": [
+    [
+     {
+      "type": "road",
+      "side": null,
+      "heading": "south",
+      "length": null,
+      "shape": null,
+      "width": null,
+      "surface": null
+     }
+    ],
+    [
+     {
+      "type": "road",
+      "side": "east",
+      "heading": "south",
+      "length": null,
+      "shape": null,
+      "width": null,
+      "surface": null
+     }
+    ],
+    [
+     {
+      "type": "road",
+      "side": null,
+      "heading": "south",
+      "length": null,
+      "shape": null,
+      "width": null,
+      "surface": null
+     }
+    ]
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    7.14,
+    5.76,
+    4.26
+   ]
+  },
+  {
+   "text": "在西边建五座小木屋",
+   "expect": [
+    {
+     "type": "build",
+     "building_type": "house",
+     "count": 5,
+     "side": "west"
+    }
+   ],
+   "correct": 3,
+   "runs": 3,
+   "consistent": true,
+   "got": [
+    [
+     {
+      "type": "build",
+      "building_type": "house",
+      "count": 5,
+      "side": "west",
+      "on_ruin": null,
+      "name": null
+     }
+    ],
+    [
+     {
+      "type": "build",
+      "building_type": "house",
+      "count": 5,
+      "side": "west",
+      "on_ruin": null,
+      "name": null
+     }
+    ],
+    [
+     {
+      "type": "build",
+      "building_type": "house",
+      "count": 5,
+      "side": "west",
+      "on_ruin": null,
+      "name": null
+     }
+    ]
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    4.2,
+    3.71,
+    5.09
+   ]
+  },
+  {
+   "text": "open a pharmacy on the east side",
+   "expect": [
+    {
+     "type": "build",
+     "building_type": "clinic",
+     "side": "east"
+    }
+   ],
+   "correct": 0,
+   "runs": 3,
+   "consistent": true,
+   "got": [
+    [],
+    [],
+    []
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    3.04,
+    5.45,
+    3.71
+   ]
+  },
+  {
+   "text": "盖一个客栈",
+   "expect": [
+    {
+     "type": "build",
+     "building_type": "hotel"
+    }
+   ],
+   "correct": 3,
+   "runs": 3,
+   "consistent": true,
+   "got": [
+    [
+     {
+      "type": "build",
+      "building_type": "hotel",
+      "count": 1,
+      "side": null,
+      "on_ruin": null,
+      "name": null
+     }
+    ],
+    [
+     {
+      "type": "build",
+      "building_type": "hotel",
+      "count": 1,
+      "side": null,
+      "on_ruin": null,
+      "name": null
+     }
+    ],
+    [
+     {
+      "type": "build",
+      "building_type": "hotel",
+      "count": 1,
+      "side": null,
+      "on_ruin": null,
+      "name": null
+     }
+    ]
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    3.05,
+    4.85,
+    5.41
+   ]
+  },
+  {
+   "text": "build a concert hall",
+   "expect": [
+    {
+     "type": "build",
+     "building_type": "music_hall"
+    }
+   ],
+   "correct": 3,
+   "runs": 3,
+   "consistent": true,
+   "got": [
+    [
+     {
+      "type": "build",
+      "building_type": "music_hall",
+      "count": 1,
+      "side": null,
+      "on_ruin": null,
+      "name": null
+     }
+    ],
+    [
+     {
+      "type": "build",
+      "building_type": "music_hall",
+      "count": 1,
+      "side": null,
+      "on_ruin": null,
+      "name": null
+     }
+    ],
+    [
+     {
+      "type": "build",
+      "building_type": "music_hall",
+      "count": 1,
+      "side": null,
+      "on_ruin": null,
+      "name": null
+     }
+    ]
+   ],
+   "source": [
+    "fallback",
+    "fallback",
+    "gemini"
+   ],
+   "seconds": [
+    9.36,
+    9.25,
+    5.13
+   ]
+  },
+  {
+   "text": "盖一座摩天大楼",
+   "expect": [],
+   "correct": 3,
+   "runs": 3,
+   "consistent": true,
+   "got": [
+    [],
+    [],
+    []
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    4.29,
+    2.15,
+    3.17
+   ]
+  },
+  {
+   "text": "build a harbour for fishing boats",
+   "expect": [],
+   "correct": 3,
+   "runs": 3,
+   "consistent": true,
+   "got": [
+    [],
+    [],
+    []
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    3.61,
+    2.57,
+    3.84
+   ]
+  },
+  {
+   "text": "一个叫阿明的木匠搬来了",
+   "expect": [
+    {
+     "type": "spawn_npc",
+     "name": "阿明"
+    }
+   ],
+   "correct": 3,
+   "runs": 3,
+   "consistent": false,
+   "got": [
+    [
+     {
+      "type": "spawn_npc",
+      "name": "阿明",
+      "occupation": "Carpenter",
+      "personality": "A diligent craftsman who takes great pride in his woodwork."
+     }
+    ],
+    [
+     {
+      "type": "spawn_npc",
+      "name": "阿明",
+      "occupation": "Carpenter",
+      "personality": "A dedicated craftsman who loves the smell of fresh sawdust and creating beautiful furniture."
+     }
+    ],
+    [
+     {
+      "type": "spawn_npc",
+      "name": "阿明",
+      "occupation": "Carpenter",
+      "personality": "He is a meticulous craftsman who enjoys the scent of cedar and pine."
+     }
+    ]
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    4.02,
+    3.28,
+    5.18
+   ]
+  },
+  {
+   "text": "让 Henry 每天下午四点去健身房",
+   "expect": [
+    {
+     "type": "routine",
+     "npc_id": "henry",
+     "location_id": "gym",
+     "time": "16:00"
+    }
+   ],
+   "correct": 3,
+   "runs": 3,
+   "consistent": false,
+   "got": [
+    [
+     {
+      "type": "routine",
+      "npc_id": "henry",
+      "location_id": "gym",
+      "time": "16:00",
+      "activity": "Work out at the gym"
+     }
+    ],
+    [
+     {
+      "type": "routine",
+      "npc_id": "henry",
+      "location_id": "gym",
+      "time": "16:00",
+      "activity": "exercise at the gym"
+     }
+    ],
+    [
+     {
+      "type": "routine",
+      "npc_id": "henry",
+      "location_id": "gym",
+      "time": "16:00",
+      "activity": "Work out at the gym"
+     }
+    ]
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    2.33,
+    3.44,
+    4.27
+   ]
+  },
+  {
+   "text": "the florist should visit the museum every evening at 6",
+   "expect": [
+    {
+     "type": "routine",
+     "npc_id": "ivy",
+     "location_id": "museum",
+     "time": "18:00"
+    }
+   ],
+   "correct": 3,
+   "runs": 3,
+   "consistent": false,
+   "got": [
+    [
+     {
+      "type": "routine",
+      "npc_id": "ivy",
+      "location_id": "museum",
+      "time": "18:00",
+      "activity": "Appreciating exhibits at the museum"
+     }
+    ],
+    [
+     {
+      "type": "routine",
+      "npc_id": "ivy",
+      "location_id": "museum",
+      "time": "18:00",
+      "activity": "visit the museum"
+     }
+    ],
+    [
+     {
+      "type": "routine",
+      "npc_id": "ivy",
+      "location_id": "museum",
+      "time": "18:00",
+      "activity": "visit the museum"
+     }
+    ]
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    4.41,
+    4.22,
+    4.65
+   ]
+  },
+  {
+   "text": "往右修条路，再在路边开一家花店",
+   "expect": [
+    {
+     "type": "road",
+     "side": "east"
+    },
+    {
+     "type": "build",
+     "building_type": "flower"
+    }
+   ],
+   "correct": 3,
+   "runs": 3,
+   "consistent": true,
+   "got": [
+    [
+     {
+      "type": "road",
+      "side": "east",
+      "heading": null,
+      "length": null,
+      "shape": null,
+      "width": null,
+      "surface": null
+     },
+     {
+      "type": "build",
+      "building_type": "flower",
+      "count": 1,
+      "side": "east",
+      "on_ruin": null,
+      "name": null
+     }
+    ],
+    [
+     {
+      "type": "road",
+      "side": "east",
+      "heading": null,
+      "length": null,
+      "shape": null,
+      "width": null,
+      "surface": null
+     },
+     {
+      "type": "build",
+      "building_type": "flower",
+      "count": 1,
+      "side": "east",
+      "on_ruin": null,
+      "name": null
+     }
+    ],
+    [
+     {
+      "type": "road",
+      "side": "east",
+      "heading": null,
+      "length": null,
+      "shape": null,
+      "width": null,
+      "surface": null
+     },
+     {
+      "type": "build",
+      "building_type": "flower",
+      "count": 1,
+      "side": "east",
+      "on_ruin": null,
+      "name": null
+     }
+    ]
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    8.21,
+    7.59,
+    6.06
+   ]
+  },
+  {
+   "text": "what's the weather like tomorrow?",
+   "expect": [],
+   "correct": 3,
+   "runs": 3,
+   "consistent": true,
+   "got": [
+    [],
+    [],
+    []
+   ],
+   "source": [
+    "gemini",
+    "gemini",
+    "gemini"
+   ],
+   "seconds": [
+    2.54,
+    2.82,
+    2.63
+   ]
+  }
+ ]
+}

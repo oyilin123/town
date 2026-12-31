@@ -1,431 +1,1071 @@
 {
   "town": {
-    "name": "枫溪镇",
-    "background": "枫溪镇是一座被枫树林和小溪环绕的小镇，大约三百位居民。镇上的人彼此都认识，消息传得很快：一句话早上在咖啡馆说出口，傍晚整个镇都知道了。小镇靠农场、面包店和每年秋天的枫叶节维持热闹。今年枫叶节由镇长 Frank 筹备，谁来负责节日上的面包、花艺和音乐，大家都在暗中较劲。玩家是刚搬来的新居民。"
+    "name": "Maple Creek",
+    "background": "Maple Creek is a small town of about three hundred people, wrapped in maple woods and a little creek. Everyone knows everyone, and news travels fast: something said at the cafe in the morning is all over town by evening. The town lives on the farm, the bakery and the Maple Festival every autumn. This year Mayor Frank is organizing the festival, and everyone is quietly competing to supply the bread, the flowers and the music. You are a newcomer who just moved in."
   },
   "map": {
     "background": "map/village.png",
     "player_avatar": "npcs/player.png",
-    "width": 2000,
-    "height": 1300,
-    "roads": [
-      {
-        "x": 0,
-        "y": 300,
-        "width": 2000,
-        "height": 60
-      },
-      {
-        "x": 0,
-        "y": 700,
-        "width": 2000,
-        "height": 60
-      },
-      {
-        "x": 0,
-        "y": 980,
-        "width": 2000,
-        "height": 60
-      },
-      {
-        "x": 0,
-        "y": 1240,
-        "width": 2000,
-        "height": 60
-      },
-      {
-        "x": 440,
-        "y": 0,
-        "width": 60,
-        "height": 1300
-      },
-      {
-        "x": 920,
-        "y": 0,
-        "width": 60,
-        "height": 1300
-      },
-      {
-        "x": 1400,
-        "y": 0,
-        "width": 60,
-        "height": 1300
-      }
-    ],
+    "width": 2400,
+    "height": 1500,
     "plaza": {
-      "cx": 950,
-      "cy": 530,
+      "cx": 1000,
+      "cy": 700,
       "r": 120
     },
-    "player_appearance": "young adult newcomer, short dark hair, mustard-yellow hoodie, navy jeans, backpack, curious expression"
+    "player_appearance": "young adult newcomer, short dark hair, mustard-yellow hoodie, navy jeans, backpack, curious expression",
+    "junctions": {
+      "west_gate": {
+        "x": 0,
+        "y": 770
+      },
+      "lane_jct": {
+        "x": 300,
+        "y": 772
+      },
+      "plaza_w": {
+        "x": 880,
+        "y": 700
+      },
+      "plaza_e": {
+        "x": 1120,
+        "y": 700
+      },
+      "plaza_n": {
+        "x": 1000,
+        "y": 580
+      },
+      "plaza_s": {
+        "x": 1000,
+        "y": 820
+      },
+      "hill_jct": {
+        "x": 1000,
+        "y": 345
+      },
+      "mill_jct": {
+        "x": 1000,
+        "y": 1080
+      },
+      "east_gate": {
+        "x": 2400,
+        "y": 640
+      },
+      "mill_w": {
+        "x": 250,
+        "y": 1092
+      },
+      "mill_e": {
+        "x": 2400,
+        "y": 1080
+      },
+      "south_jct": {
+        "x": 1000,
+        "y": 1425
+      },
+      "chapel_jct": {
+        "x": 250,
+        "y": 1425
+      },
+      "farm_jct": {
+        "x": 1960,
+        "y": 652
+      },
+      "ring_ne": {
+        "x": 1085,
+        "y": 615
+      },
+      "ring_se": {
+        "x": 1085,
+        "y": 785
+      },
+      "ring_sw": {
+        "x": 915,
+        "y": 785
+      },
+      "ring_nw": {
+        "x": 915,
+        "y": 615
+      }
+    },
+    "roads": [
+      {
+        "id": "main_street",
+        "name": "Main Street",
+        "kind": "street",
+        "width": 60,
+        "points": [
+          "west_gate",
+          "lane_jct",
+          {
+            "x": 560,
+            "y": 745
+          },
+          {
+            "x": 760,
+            "y": 712
+          },
+          "plaza_w"
+        ]
+      },
+      {
+        "id": "main_street_east",
+        "name": "Main Street",
+        "kind": "street",
+        "width": 60,
+        "points": [
+          "plaza_e",
+          {
+            "x": 1300,
+            "y": 690
+          },
+          {
+            "x": 1530,
+            "y": 672
+          },
+          {
+            "x": 1760,
+            "y": 668
+          },
+          "farm_jct",
+          {
+            "x": 2200,
+            "y": 630
+          },
+          "east_gate"
+        ]
+      },
+      {
+        "id": "maple_lane",
+        "name": "Maple Lane",
+        "kind": "lane",
+        "width": 44,
+        "points": [
+          "lane_jct",
+          {
+            "x": 296,
+            "y": 640
+          },
+          {
+            "x": 235,
+            "y": 500
+          },
+          {
+            "x": 258,
+            "y": 360
+          },
+          {
+            "x": 218,
+            "y": 210
+          },
+          {
+            "x": 240,
+            "y": 40
+          }
+        ]
+      },
+      {
+        "id": "town_hall_road",
+        "name": "Town Hall Road",
+        "kind": "street",
+        "width": 50,
+        "points": [
+          "plaza_n",
+          {
+            "x": 996,
+            "y": 460
+          },
+          "hill_jct"
+        ]
+      },
+      {
+        "id": "hill_road",
+        "name": "Hill Road",
+        "kind": "lane",
+        "width": 46,
+        "points": [
+          {
+            "x": 470,
+            "y": 408
+          },
+          {
+            "x": 700,
+            "y": 378
+          },
+          "hill_jct",
+          {
+            "x": 1250,
+            "y": 368
+          },
+          {
+            "x": 1480,
+            "y": 362
+          },
+          {
+            "x": 1650,
+            "y": 400
+          }
+        ]
+      },
+      {
+        "id": "mill_lane",
+        "name": "Mill Lane",
+        "kind": "street",
+        "width": 54,
+        "points": [
+          {
+            "x": 0,
+            "y": 1100
+          },
+          "mill_w",
+          {
+            "x": 560,
+            "y": 1070
+          },
+          {
+            "x": 800,
+            "y": 1062
+          },
+          "mill_jct",
+          {
+            "x": 1250,
+            "y": 1074
+          },
+          {
+            "x": 1500,
+            "y": 1060
+          },
+          {
+            "x": 1760,
+            "y": 1066
+          },
+          {
+            "x": 2050,
+            "y": 1085
+          },
+          "mill_e"
+        ]
+      },
+      {
+        "id": "south_road",
+        "name": "South Road",
+        "kind": "street",
+        "width": 50,
+        "points": [
+          "plaza_s",
+          {
+            "x": 1006,
+            "y": 950
+          },
+          "mill_jct",
+          {
+            "x": 992,
+            "y": 1250
+          },
+          "south_jct"
+        ]
+      },
+      {
+        "id": "cross_lane",
+        "name": "Cross Lane",
+        "kind": "lane",
+        "width": 40,
+        "points": [
+          "lane_jct",
+          {
+            "x": 262,
+            "y": 930
+          },
+          "mill_w",
+          {
+            "x": 246,
+            "y": 1260
+          },
+          "chapel_jct"
+        ]
+      },
+      {
+        "id": "chapel_road",
+        "name": "Chapel Road",
+        "kind": "lane",
+        "width": 44,
+        "points": [
+          {
+            "x": 40,
+            "y": 1440
+          },
+          "chapel_jct",
+          {
+            "x": 600,
+            "y": 1418
+          },
+          "south_jct",
+          {
+            "x": 1350,
+            "y": 1430
+          },
+          {
+            "x": 1640,
+            "y": 1410
+          }
+        ]
+      },
+      {
+        "id": "plaza_ring",
+        "kind": "plaza",
+        "width": 40,
+        "draw": false,
+        "smooth": false,
+        "points": [
+          "plaza_n",
+          "ring_ne",
+          "plaza_e",
+          "ring_se",
+          "plaza_s",
+          "ring_sw",
+          "plaza_w",
+          "ring_nw",
+          "plaza_n"
+        ]
+      },
+      {
+        "id": "west_road",
+        "kind": "lane",
+        "width": 44,
+        "points": [
+          "west_gate",
+          {
+            "x": -500,
+            "y": 790
+          },
+          {
+            "x": -1150,
+            "y": 740
+          }
+        ]
+      },
+      {
+        "id": "mill_west",
+        "kind": "lane",
+        "width": 40,
+        "points": [
+          {
+            "x": 0,
+            "y": 1100
+          },
+          {
+            "x": -450,
+            "y": 1130
+          },
+          {
+            "x": -950,
+            "y": 1100
+          }
+        ]
+      },
+      {
+        "id": "east_road",
+        "kind": "lane",
+        "width": 44,
+        "points": [
+          "east_gate",
+          {
+            "x": 2900,
+            "y": 660
+          },
+          {
+            "x": 3550,
+            "y": 610
+          }
+        ]
+      },
+      {
+        "id": "mill_east",
+        "kind": "lane",
+        "width": 40,
+        "points": [
+          "mill_e",
+          {
+            "x": 2900,
+            "y": 1095
+          },
+          {
+            "x": 3400,
+            "y": 1120
+          }
+        ]
+      }
+    ],
+    "water": [
+      {
+        "id": "creek",
+        "name": "Maple Creek",
+        "kind": "creek",
+        "width": 54,
+        "points": [
+          {
+            "x": 1800,
+            "y": -20
+          },
+          {
+            "x": 1760,
+            "y": 200
+          },
+          {
+            "x": 1715,
+            "y": 420
+          },
+          {
+            "x": 1730,
+            "y": 640
+          },
+          {
+            "x": 1700,
+            "y": 860
+          },
+          {
+            "x": 1712,
+            "y": 1060
+          },
+          {
+            "x": 1676,
+            "y": 1260
+          },
+          {
+            "x": 1720,
+            "y": 1520
+          }
+        ]
+      },
+      {
+        "id": "creek_north",
+        "width": 54,
+        "points": [
+          {
+            "x": 1800,
+            "y": -20
+          },
+          {
+            "x": 1700,
+            "y": -480
+          },
+          {
+            "x": 1880,
+            "y": -980
+          },
+          {
+            "x": 1760,
+            "y": -1530
+          }
+        ]
+      },
+      {
+        "id": "creek_south",
+        "width": 54,
+        "points": [
+          {
+            "x": 1720,
+            "y": 1520
+          },
+          {
+            "x": 1820,
+            "y": 2000
+          },
+          {
+            "x": 1650,
+            "y": 2520
+          },
+          {
+            "x": 1760,
+            "y": 3030
+          }
+        ]
+      }
+    ],
+    "districts": [
+      {
+        "id": "maple_lane",
+        "name": "Maple Lane",
+        "open": true,
+        "x": 0,
+        "y": 0,
+        "width": 470,
+        "height": 790
+      },
+      {
+        "id": "hilltop",
+        "name": "Hilltop",
+        "open": true,
+        "x": 470,
+        "y": 0,
+        "width": 1230,
+        "height": 400
+      },
+      {
+        "id": "town_center",
+        "name": "Town Center",
+        "open": true,
+        "x": 470,
+        "y": 400,
+        "width": 1230,
+        "height": 400
+      },
+      {
+        "id": "mill_row",
+        "name": "Mill Row",
+        "open": true,
+        "x": 0,
+        "y": 790,
+        "width": 1700,
+        "height": 330
+      },
+      {
+        "id": "chapel_hill",
+        "name": "Chapel Hill",
+        "open": true,
+        "x": 0,
+        "y": 1120,
+        "width": 1700,
+        "height": 380
+      },
+      {
+        "id": "creekside",
+        "name": "Creekside",
+        "open": true,
+        "x": 1740,
+        "y": 440,
+        "width": 660,
+        "height": 1060
+      },
+      {
+        "id": "maple_woods",
+        "name": "Maple Woods",
+        "open": false,
+        "x": 1840,
+        "y": 0,
+        "width": 560,
+        "height": 440,
+        "note": "Locked. Open it later to grow the town north-east."
+      }
+    ],
+    "lots": [
+      {
+        "id": "lot_farm_east",
+        "district": "creekside",
+        "x": 2180,
+        "y": 1180,
+        "width": 180,
+        "height": 160
+      }
+    ],
+    "decorations": [],
+    "scatter": {
+      "seed": 11,
+      "trees": 150,
+      "bushes": 80,
+      "woods_trees": 95
+    },
+    "outskirts": "map/outskirts.webp",
+    "wilds": "map/wilds.webp"
   },
   "locations": [
     {
       "id": "player_home",
       "type": "house",
-      "name": "你的新家",
-      "description": "刚搬来的小屋，还空荡荡的，可以慢慢布置。",
+      "name": "Your New Home",
+      "description": "The little house you just moved into. Still empty, waiting to be decorated.",
       "image": "locations/player_home.png",
-      "x": 300,
-      "y": 100,
+      "x": 330,
+      "y": 455,
       "width": 130,
-      "height": 140
+      "height": 140,
+      "door": {
+        "x": 362,
+        "y": 582
+      },
+      "district": "maple_lane"
     },
     {
       "id": "alice_home",
       "type": "house",
-      "name": "Alice 的家",
-      "description": "门口种着玫瑰的粉色小屋。",
+      "name": "Alice's House",
+      "description": "A pink cottage with roses by the door.",
       "image": "locations/alice_home.png",
-      "x": 20,
-      "y": 100,
+      "x": 50,
+      "y": 345,
       "width": 130,
-      "height": 140
+      "height": 140,
+      "door": {
+        "x": 102,
+        "y": 472,
+        "via": [
+          {"x": 102, "y": 492}
+        ]
+      },
+      "district": "maple_lane"
     },
     {
       "id": "bob_home",
       "type": "house",
-      "name": "Bob 的家",
-      "description": "窗台上摆满咖啡豆罐子的蓝色小屋。",
+      "name": "Bob's House",
+      "description": "A blue cottage with jars of coffee beans lining the windowsill.",
       "image": "locations/bob_home.png",
-      "x": 160,
-      "y": 100,
+      "x": 300,
+      "y": 215,
       "width": 130,
-      "height": 140
+      "height": 140,
+      "door": {
+        "x": 385,
+        "y": 342
+      },
+      "district": "maple_lane"
     },
     {
       "id": "bakery",
       "type": "bakery",
-      "name": "面包店",
-      "description": "Alice 开的面包店，招牌是枫糖肉桂卷。",
+      "name": "Bakery",
+      "description": "Alice's bakery. Famous for its maple cinnamon rolls.",
       "image": "locations/bakery.png",
-      "x": 520,
-      "y": 80,
+      "x": 680,
+      "y": 500,
       "width": 160,
-      "height": 160
+      "height": 160,
+      "district": "town_center"
     },
     {
       "id": "cafe",
       "type": "cafe",
-      "name": "咖啡馆",
-      "description": "Bob 的咖啡馆，镇上的消息集散地。",
+      "name": "Cafe",
+      "description": "Bob's cafe, where all the town's news passes through.",
       "image": "locations/cafe.png",
-      "x": 700,
-      "y": 80,
+      "x": 1150,
+      "y": 470,
       "width": 200,
-      "height": 160
+      "height": 160,
+      "district": "town_center"
     },
     {
       "id": "town_hall",
       "type": "town_hall",
-      "name": "镇政府",
-      "description": "镇长 Frank 办公的地方，枫叶节在这里报名。",
+      "name": "Town Hall",
+      "description": "Where Mayor Frank works. Sign up for the Maple Festival here.",
       "image": "locations/town_hall.png",
-      "x": 1000,
-      "y": 40,
+      "x": 810,
+      "y": 70,
       "width": 380,
-      "height": 200
+      "height": 200,
+      "door": {
+        "x": 972,
+        "y": 250
+      },
+      "district": "hilltop"
     },
     {
       "id": "school",
       "type": "school",
-      "name": "小学",
-      "description": "Grace 老师教书的学校，有一座钟楼。",
+      "name": "School",
+      "description": "Where Ms. Grace teaches. It has a clock tower.",
       "image": "locations/school.png",
-      "x": 1480,
-      "y": 40,
+      "x": 1195,
+      "y": 130,
       "width": 300,
-      "height": 200
+      "height": 200,
+      "door": {
+        "x": 1323,
+        "y": 312
+      },
+      "district": "hilltop"
     },
     {
       "id": "gym",
       "type": "gym",
-      "name": "健身房",
-      "description": "镇上唯一的健身房，傍晚人最多。",
+      "name": "Gym",
+      "description": "The only gym in town. Busiest in the evening.",
       "image": "locations/gym.png",
-      "x": 1800,
-      "y": 90,
+      "x": 1505,
+      "y": 175,
       "width": 180,
-      "height": 150
+      "height": 150,
+      "district": "hilltop"
     },
     {
       "id": "general_store",
       "type": "store",
-      "name": "杂货店",
-      "description": "什么都卖一点，买礼物可以来这里。",
+      "name": "General Store",
+      "description": "Sells a bit of everything. A good place to buy gifts.",
       "image": "locations/general_store.png",
-      "x": 20,
-      "y": 400,
+      "x": 470,
+      "y": 565,
       "width": 140,
-      "height": 140
+      "height": 140,
+      "door": {
+        "x": 528,
+        "y": 695
+      },
+      "district": "town_center"
     },
     {
       "id": "flower_shop",
       "type": "flower",
-      "name": "花店",
-      "description": "Ivy 的花店，楼上是她的住处。",
+      "name": "Flower Shop",
+      "description": "Ivy's flower shop. She lives upstairs.",
       "image": "locations/flower_shop.png",
-      "x": 170,
-      "y": 400,
+      "x": 1370,
+      "y": 495,
       "width": 120,
-      "height": 140
+      "height": 140,
+      "district": "town_center"
     },
     {
       "id": "salon",
       "type": "salon",
-      "name": "理发店",
-      "description": "换个发型，顺便听听镇上的新闻。",
+      "name": "Salon",
+      "description": "Get a new haircut and catch up on the town news.",
       "image": "locations/salon.png",
-      "x": 300,
-      "y": 400,
+      "x": 1520,
+      "y": 485,
       "width": 130,
-      "height": 140
+      "height": 140,
+      "district": "town_center"
     },
     {
       "id": "library",
       "type": "library",
-      "name": "图书馆",
-      "description": "安静的地方，Carol 在这里工作。",
+      "name": "Library",
+      "description": "A quiet place where Carol works.",
       "image": "locations/library.png",
-      "x": 520,
-      "y": 400,
+      "x": 615,
+      "y": 160,
       "width": 190,
-      "height": 160
+      "height": 160,
+      "door": {
+        "x": 690,
+        "y": 300
+      },
+      "district": "hilltop"
     },
     {
       "id": "square",
       "type": "plaza",
-      "name": "小镇广场",
-      "description": "镇中心的喷泉广场，大家常在这里碰面。",
+      "name": "Town Square",
+      "description": "The fountain square in the center of town. Everyone meets here.",
       "image": "locations/square.png",
-      "x": 880,
-      "y": 460,
+      "x": 930,
+      "y": 630,
       "width": 140,
-      "height": 140
+      "height": 140,
+      "district": "town_center"
     },
     {
       "id": "tavern",
       "type": "tavern",
-      "name": "酒馆",
-      "description": "Henry 的酒馆，晚上大家来这里喝一杯。",
+      "name": "Tavern",
+      "description": "Henry's tavern. People come for a drink at night.",
       "image": "locations/tavern.png",
-      "x": 1090,
-      "y": 400,
+      "x": 780,
+      "y": 855,
       "width": 170,
-      "height": 160
+      "height": 160,
+      "door": {
+        "x": 848,
+        "y": 1012
+      },
+      "district": "mill_row"
     },
     {
       "id": "clinic",
       "type": "clinic",
-      "name": "诊所",
-      "description": "Eve 医生的诊所。",
+      "name": "Clinic",
+      "description": "Dr. Eve's clinic.",
       "image": "locations/clinic.png",
-      "x": 1480,
-      "y": 400,
+      "x": 1080,
+      "y": 880,
       "width": 140,
-      "height": 140
+      "height": 140,
+      "door": {
+        "x": 1130,
+        "y": 1000
+      },
+      "district": "mill_row"
     },
     {
       "id": "post_office",
       "type": "post",
-      "name": "邮局",
-      "description": "Jack 每天从这里出发送信。",
+      "name": "Post Office",
+      "description": "Jack sets off from here every day to deliver the mail.",
       "image": "locations/post_office.png",
-      "x": 1630,
-      "y": 400,
+      "x": 610,
+      "y": 870,
       "width": 140,
-      "height": 140
+      "height": 140,
+      "district": "mill_row"
     },
     {
       "id": "cinema",
       "type": "cinema",
-      "name": "电影院",
-      "description": "每周五晚上放老电影，约会圣地。",
+      "name": "Cinema",
+      "description": "Old movies every Friday night. The town's favorite date spot.",
       "image": "locations/cinema.png",
-      "x": 1780,
-      "y": 390,
+      "x": 1460,
+      "y": 850,
       "width": 200,
-      "height": 170
+      "height": 170,
+      "door": {
+        "x": 1532,
+        "y": 1004
+      },
+      "district": "mill_row"
     },
     {
       "id": "carol_home",
       "type": "house",
-      "name": "Carol 的家",
-      "description": "堆满书的绿色小屋。",
+      "name": "Carol's House",
+      "description": "A green cottage packed with books.",
       "image": "locations/carol_home.png",
-      "x": 20,
-      "y": 800,
+      "x": 60,
+      "y": 560,
       "width": 130,
-      "height": 150
+      "height": 150,
+      "door": {
+        "x": 117,
+        "y": 688
+      },
+      "district": "maple_lane"
     },
     {
       "id": "grace_home",
       "type": "house",
-      "name": "Grace 的家",
-      "description": "院子里有秋千的黄色小屋。",
+      "name": "Grace's House",
+      "description": "A yellow cottage with a swing in the yard.",
       "image": "locations/grace_home.png",
-      "x": 160,
-      "y": 800,
+      "x": 40,
+      "y": 80,
       "width": 130,
-      "height": 150
+      "height": 150,
+      "door": {
+        "x": 77,
+        "y": 198,
+        "via": [
+          {"x": 77, "y": 238},
+          {"x": 172, "y": 238}
+        ]
+      },
+      "district": "maple_lane"
     },
     {
       "id": "eve_home",
       "type": "house",
-      "name": "Eve 的家",
-      "description": "干净整洁的白色小屋。",
+      "name": "Eve's House",
+      "description": "A clean, tidy white cottage.",
       "image": "locations/eve_home.png",
-      "x": 300,
-      "y": 800,
+      "x": 60,
+      "y": 880,
       "width": 130,
-      "height": 150
+      "height": 150,
+      "district": "mill_row"
     },
     {
       "id": "park",
       "type": "park",
-      "name": "公园",
-      "description": "有长椅、花坛、小池塘和大树，适合散步和约会。",
+      "name": "Park",
+      "description": "Benches, flower beds, a pond and big trees. Good for walks and dates.",
       "image": "locations/park.png",
-      "x": 520,
-      "y": 790,
+      "x": 300,
+      "y": 1205,
       "width": 380,
-      "height": 170
+      "height": 170,
+      "district": "chapel_hill"
     },
     {
       "id": "frank_home",
       "type": "house",
-      "name": "Frank 的家",
-      "description": "镇上最大的私人住宅，红砖墙。",
+      "name": "Frank's House",
+      "description": "The biggest private house in town, with red brick walls.",
       "image": "locations/frank_home.png",
-      "x": 1000,
-      "y": 800,
+      "x": 440,
+      "y": 185,
       "width": 170,
-      "height": 150
+      "height": 150,
+      "district": "hilltop"
     },
     {
       "id": "museum",
       "type": "museum",
-      "name": "博物馆",
-      "description": "陈列枫溪镇历史的小博物馆，Carol 常来帮忙。",
+      "name": "Museum",
+      "description": "A small museum of Maple Creek's history. Carol often helps out.",
       "image": "locations/museum.png",
-      "x": 1190,
-      "y": 790,
+      "x": 1250,
+      "y": 865,
       "width": 200,
-      "height": 160
+      "height": 160,
+      "district": "mill_row"
     },
     {
       "id": "hotel",
       "type": "hotel",
-      "name": "枫叶旅馆",
-      "description": "枫叶节期间住满外地游客。",
+      "name": "Maple Inn",
+      "description": "Full of visitors during the Maple Festival.",
       "image": "locations/hotel.png",
-      "x": 1480,
-      "y": 800,
+      "x": 1830,
+      "y": 450,
       "width": 200,
-      "height": 150
+      "height": 150,
+      "district": "creekside"
     },
     {
       "id": "workshop",
       "type": "workshop",
-      "name": "木工坊",
-      "description": "做家具和节日装饰的地方。",
+      "name": "Woodshop",
+      "description": "Where furniture and festival decorations are made.",
       "image": "locations/workshop.png",
-      "x": 1700,
-      "y": 800,
+      "x": 2060,
+      "y": 440,
       "width": 140,
-      "height": 150
+      "height": 150,
+      "district": "creekside"
     },
     {
       "id": "apartment",
       "type": "apartment",
-      "name": "枫叶公寓",
-      "description": "三层小公寓，住着几户年轻人。",
+      "name": "Maple Apartments",
+      "description": "A three-story building where a few young people live.",
       "image": "locations/apartment.png",
-      "x": 20,
-      "y": 1060,
+      "x": 330,
+      "y": 860,
       "width": 250,
-      "height": 160
+      "height": 160,
+      "district": "mill_row"
     },
     {
       "id": "chapel",
       "type": "chapel",
-      "name": "小教堂",
-      "description": "白色尖顶的小教堂，婚礼在这里举行。",
+      "name": "Chapel",
+      "description": "A little white chapel with a steeple. Weddings are held here.",
       "image": "locations/chapel.png",
-      "x": 290,
-      "y": 1060,
+      "x": 70,
+      "y": 1200,
       "width": 140,
-      "height": 160
+      "height": 160,
+      "door": {
+        "x": 105,
+        "y": 1348
+      },
+      "district": "chapel_hill"
     },
     {
       "id": "festival_ground",
       "type": "fair",
-      "name": "枫叶节会场",
-      "description": "每年秋天搭起帐篷和舞台的空地。",
+      "name": "Festival Ground",
+      "description": "An open field where tents and a stage go up every autumn.",
       "image": "locations/festival_ground.png",
-      "x": 520,
-      "y": 1050,
+      "x": 1050,
+      "y": 1225,
       "width": 380,
-      "height": 170
+      "height": 170,
+      "district": "chapel_hill"
     },
     {
       "id": "pool",
       "type": "pool",
-      "name": "游泳池",
-      "description": "夏天最受欢迎的地方。",
+      "name": "Swimming Pool",
+      "description": "The most popular place in summer.",
       "image": "locations/pool.png",
-      "x": 1000,
-      "y": 1060,
+      "x": 740,
+      "y": 1230,
       "width": 200,
-      "height": 150
+      "height": 150,
+      "district": "chapel_hill"
     },
     {
       "id": "music_hall",
       "type": "music_hall",
-      "name": "音乐厅",
-      "description": "小型演出和乐队排练的地方。",
+      "name": "Music Hall",
+      "description": "For small shows and band rehearsals.",
       "image": "locations/music_hall.png",
-      "x": 1220,
-      "y": 1050,
+      "x": 1465,
+      "y": 1200,
       "width": 170,
-      "height": 170
+      "height": 170,
+      "door": {
+        "x": 1518,
+        "y": 1350
+      },
+      "district": "chapel_hill"
     },
     {
       "id": "farm",
       "type": "farm",
-      "name": "农场",
-      "description": "Dave 的农场，有红色谷仓、菜地和枫糖林。",
+      "name": "Farm",
+      "description": "Dave's farm, with a red barn, vegetable fields and maple trees.",
       "image": "locations/farm.png",
-      "x": 1480,
-      "y": 1050,
+      "x": 1800,
+      "y": 860,
       "width": 500,
-      "height": 170
+      "height": 170,
+      "district": "creekside"
+    },
+    {
+      "id": "sasha_home",
+      "type": "house",
+      "name": "Sasha and Kellan's House",
+      "description": "A sturdy farmhouse of grey fieldstone with blue shutters.",
+      "image": "locations/house_v4.png",
+      "x": 305,
+      "y": 35,
+      "width": 130,
+      "height": 140,
+      "door": {
+        "x": 346,
+        "y": 161,
+        "via": [
+          {"x": 346, "y": 184}
+        ]
+      },
+      "district": "maple_lane",
+      "room": "house_v4"
+    },
+    {
+      "id": "rhonda_home",
+      "type": "house",
+      "name": "Rhonda's House",
+      "description": "A narrow two-storey red brick townhouse with a slate roof.",
+      "image": "locations/house_v2.png",
+      "x": 2230,
+      "y": 445,
+      "width": 130,
+      "height": 140,
+      "door": {
+        "x": 2292,
+        "y": 576
+      },
+      "district": "creekside",
+      "room": "house_v2"
     }
   ],
   "npcs": [
     {
       "id": "alice",
       "name": "Alice",
-      "occupation": "面包师",
+      "occupation": "Baker",
       "home": "alice_home",
-      "personality": "热情、认真，但很在意别人对她手艺的评价，容易记仇。",
+      "personality": "Warm and hardworking, but cares a lot about what people think of her baking, and holds grudges.",
       "traits": [
-        "热情",
-        "完美主义",
-        "记仇"
+        "warm",
+        "perfectionist",
+        "holds grudges"
       ],
-      "backstory": "在枫溪镇长大，继承了奶奶的面包店，招牌是枫糖肉桂卷。她一直想拿下枫叶节的面包供应权，证明自己不输奶奶。",
+      "backstory": "Grew up in Maple Creek and took over her grandmother's bakery. Her signature is the maple cinnamon roll. She wants to win the bread contract for the Maple Festival to prove she is as good as her grandmother.",
       "likes": [
-        "被夸手艺",
-        "枫糖",
-        "早起"
+        "compliments on her baking",
+        "maple syrup",
+        "early mornings"
       ],
       "dislikes": [
-        "有人说她的面包难吃",
-        "迟到",
-        "浪费食物"
+        "people calling her bread bad",
+        "lateness",
+        "wasting food"
       ],
-      "speech_style": "语气轻快，爱用感叹号，一谈到面包就停不下来。",
+      "speech_style": "Bubbly, loves exclamation marks, and can't stop once she starts talking about bread.",
       "mood": 60,
       "current_location": "bakery",
       "avatar": "npcs/alice.png",
@@ -433,22 +1073,37 @@
         {
           "time": "06:00",
           "location": "bakery",
-          "activity": "烤面包、开店"
+          "activity": "Baking and opening the shop"
+        },
+        {
+          "time": "11:30",
+          "location": "square",
+          "activity": "Taking a break in the sun"
+        },
+        {
+          "time": "12:15",
+          "location": "bakery",
+          "activity": "Selling bread"
         },
         {
           "time": "15:00",
           "location": "general_store",
-          "activity": "采购面粉和枫糖"
+          "activity": "Buying flour and maple syrup"
+        },
+        {
+          "time": "15:45",
+          "location": "bakery",
+          "activity": "Closing up the shop"
         },
         {
           "time": "18:00",
           "location": "square",
-          "activity": "和朋友聊天"
+          "activity": "Chatting with friends"
         },
         {
           "time": "21:00",
           "location": "alice_home",
-          "activity": "休息"
+          "activity": "Resting"
         }
       ],
       "appearance": "25-year-old woman, ginger hair in a ponytail, white chef hat, white baker's shirt, rust-red trousers, flour on her cheek, cheerful"
@@ -456,26 +1111,26 @@
     {
       "id": "bob",
       "name": "Bob",
-      "occupation": "咖啡师",
+      "occupation": "Barista",
       "home": "bob_home",
-      "personality": "外向、爱八卦，消息传得最快。",
+      "personality": "Outgoing and loves gossip. News spreads fastest through him.",
       "traits": [
-        "外向",
-        "爱八卦",
-        "讲义气"
+        "outgoing",
+        "gossipy",
+        "loyal"
       ],
-      "backstory": "五年前从大城市回到镇上开了咖啡馆。咖啡馆是全镇的消息集散地，他知道每个人的秘密，但自认为从不说谎，只是“转述”。和 Alice 是发小。",
+      "backstory": "Came back from the big city five years ago and opened the cafe. The cafe is the town's news hub and he knows everyone's secrets, but he insists he never lies, he only passes things on. Childhood friend of Alice.",
       "likes": [
-        "新鲜事",
-        "深烘咖啡",
-        "被当成知心朋友"
+        "fresh news",
+        "dark roast coffee",
+        "being treated as a close friend"
       ],
       "dislikes": [
-        "被镇长训话",
-        "无聊",
-        "有人对他保密"
+        "lectures from the mayor",
+        "boredom",
+        "people keeping secrets from him"
       ],
-      "speech_style": "自来熟，说话夸张，常以“你听说了吗”开头。",
+      "speech_style": "Instantly friendly, exaggerates, and often starts with \"Did you hear?\"",
       "mood": 40,
       "current_location": "cafe",
       "avatar": "npcs/bob.png",
@@ -483,49 +1138,63 @@
         {
           "time": "08:00",
           "location": "cafe",
-          "activity": "煮咖啡、听八卦"
+          "activity": "Making coffee and hearing gossip"
+        },
+        {
+          "time": "13:00",
+          "location": "park",
+          "activity": "Lunch break in the park"
+        },
+        {
+          "time": "13:45",
+          "location": "cafe",
+          "activity": "Making coffee and hearing gossip"
         },
         {
           "time": "17:00",
           "location": "square",
-          "activity": "到处串门"
+          "activity": "Dropping in on everyone"
         },
         {
           "time": "20:00",
           "location": "tavern",
-          "activity": "在酒馆继续聊"
+          "activity": "Chatting on at the tavern"
         },
         {
           "time": "23:00",
           "location": "bob_home",
-          "activity": "回家"
+          "activity": "Heading home"
         }
       ],
-      "appearance": "30-year-old man, short dark brown hair, light stubble, brown shirt with a cream barista apron, navy jeans, friendly grin"
+      "appearance": "30-year-old man, short dark brown hair, light stubble, brown shirt with a cream barista apron, navy jeans, friendly grin",
+      "sleep": {
+        "from": "00:00",
+        "to": "07:30"
+      }
     },
     {
       "id": "carol",
       "name": "Carol",
-      "occupation": "图书管理员",
+      "occupation": "Librarian",
       "home": "carol_home",
-      "personality": "内向、理性，不轻易相信传言。",
+      "personality": "Introverted and rational. Doesn't believe rumors easily.",
       "traits": [
-        "内向",
-        "理性",
-        "嘴硬心软"
+        "introverted",
+        "rational",
+        "soft heart, sharp tongue"
       ],
-      "backstory": "大学读历史，回镇上整理枫溪镇的地方志。她觉得 Bob 的八卦害了很多人，对他一直冷淡。最好的朋友是 Eve。",
+      "backstory": "Studied history in college and came back to write the town's local history. She thinks Bob's gossip has hurt a lot of people and has always been cold to him. Her best friend is Eve.",
       "likes": [
-        "旧书",
-        "安静",
-        "有根据的说法"
+        "old books",
+        "quiet",
+        "claims with evidence"
       ],
       "dislikes": [
-        "谣言",
-        "吵闹",
-        "被打扰阅读"
+        "rumors",
+        "noise",
+        "being interrupted while reading"
       ],
-      "speech_style": "话少、措辞准确，偶尔冷幽默。",
+      "speech_style": "Says little, chooses words precisely, with the occasional dry joke.",
       "mood": 20,
       "current_location": "library",
       "avatar": "npcs/carol.png",
@@ -533,17 +1202,42 @@
         {
           "time": "09:00",
           "location": "library",
-          "activity": "整理书籍"
+          "activity": "Sorting books"
+        },
+        {
+          "time": "12:00",
+          "location": "cafe",
+          "activity": "Lunch at the cafe"
+        },
+        {
+          "time": "12:45",
+          "location": "library",
+          "activity": "Helping readers"
+        },
+        {
+          "time": "15:00",
+          "location": "museum",
+          "activity": "Checking an old map at the museum"
+        },
+        {
+          "time": "15:45",
+          "location": "library",
+          "activity": "Sorting books"
         },
         {
           "time": "17:00",
           "location": "park",
-          "activity": "散步看书"
+          "activity": "Reading on a walk"
         },
         {
-          "time": "19:00",
+          "time": "18:00",
+          "location": "library",
+          "activity": "Reading with Eve"
+        },
+        {
+          "time": "20:00",
           "location": "carol_home",
-          "activity": "写地方志"
+          "activity": "Writing the town history"
         }
       ],
       "appearance": "28-year-old woman, black bob haircut, black square glasses, sage-green cardigan, dark skirt, holding a book, serious expression"
@@ -551,26 +1245,26 @@
     {
       "id": "dave",
       "name": "Dave",
-      "occupation": "农夫",
+      "occupation": "Farmer",
       "home": "farm",
-      "personality": "朴实、慢性子，乐于助人，但讨厌被催。",
+      "personality": "Down-to-earth, unhurried and helpful, but hates being rushed.",
       "traits": [
-        "朴实",
-        "慢性子",
-        "乐于助人"
+        "down-to-earth",
+        "unhurried",
+        "helpful"
       ],
-      "backstory": "家里三代种地，镇上的面粉、南瓜和枫糖浆大多来自他的农场。和酒馆老板 Henry 是老酒友，暗暗喜欢 Alice 但从没说出口。",
+      "backstory": "Third generation of farmers. Most of the town's flour, pumpkins and maple syrup come from his farm. Old drinking buddy of Henry the tavern owner. Secretly likes Alice but has never said so.",
       "likes": [
-        "好天气",
-        "南瓜",
-        "和 Henry 喝酒"
+        "good weather",
+        "pumpkins",
+        "drinks with Henry"
       ],
       "dislikes": [
-        "被催",
-        "浪费粮食",
-        "城里人瞧不起农活"
+        "being rushed",
+        "wasting crops",
+        "city folk looking down on farm work"
       ],
-      "speech_style": "说话慢，带口头禅“不急不急”。",
+      "speech_style": "Speaks slowly, with his catchphrase \"No rush, no rush.\"",
       "mood": 50,
       "current_location": "farm",
       "avatar": "npcs/dave.png",
@@ -578,27 +1272,27 @@
         {
           "time": "05:00",
           "location": "farm",
-          "activity": "喂动物、下地"
+          "activity": "Feeding the animals and working the fields"
         },
         {
           "time": "12:00",
           "location": "general_store",
-          "activity": "送菜给杂货店"
+          "activity": "Delivering vegetables to the store"
         },
         {
           "time": "13:00",
           "location": "farm",
-          "activity": "继续干活"
+          "activity": "Working the fields"
         },
         {
           "time": "19:00",
           "location": "tavern",
-          "activity": "和 Henry 喝一杯"
+          "activity": "Having a drink with Henry"
         },
         {
           "time": "22:00",
           "location": "farm",
-          "activity": "睡觉"
+          "activity": "Sleeping"
         }
       ],
       "appearance": "40-year-old man, tanned, brown hair, straw hat, blue work shirt, brown overalls, sturdy build, calm smile"
@@ -606,26 +1300,26 @@
     {
       "id": "eve",
       "name": "Eve",
-      "occupation": "医生",
+      "occupation": "Doctor",
       "home": "eve_home",
-      "personality": "冷静、可靠，关心别人但不善表达。",
+      "personality": "Calm and reliable. Cares about people but isn't good at showing it.",
       "traits": [
-        "冷静",
-        "负责",
-        "不善表达"
+        "calm",
+        "responsible",
+        "reserved"
       ],
-      "backstory": "镇上唯一的医生，三年前从医学院回来接手诊所。工作太忙几乎没有社交，只和 Carol 常去图书馆待着。",
+      "backstory": "The town's doctor. Came back from medical school three years ago to take over the clinic. Too busy for a social life; the only person she spends time with is Carol, at the library.",
       "likes": [
-        "守时",
-        "热茶",
-        "推理小说"
+        "punctuality",
+        "hot tea",
+        "mystery novels"
       ],
       "dislikes": [
-        "不听医嘱",
-        "酗酒",
-        "被人当成冷漠"
+        "patients ignoring advice",
+        "heavy drinking",
+        "being called cold"
       ],
-      "speech_style": "简短、专业，关心人时会别扭地转移话题。",
+      "speech_style": "Short and professional. When she worries about someone she awkwardly changes the subject.",
       "mood": 30,
       "current_location": "clinic",
       "avatar": "npcs/eve.png",
@@ -633,17 +1327,44 @@
         {
           "time": "08:00",
           "location": "clinic",
-          "activity": "看诊"
+          "activity": "Seeing patients"
+        },
+        {
+          "time": "12:30",
+          "location": "park",
+          "activity": "Lunch walk in the park"
+        },
+        {
+          "time": "13:15",
+          "location": "clinic",
+          "activity": "Seeing patients"
+        },
+        {
+          "time": "15:30",
+          "location": "apartment",
+          "activity": "Making house calls",
+          "route": [
+            "apartment",
+            "hotel",
+            "grace_home",
+            "clinic"
+          ],
+          "stop": 25
+        },
+        {
+          "time": "17:00",
+          "location": "clinic",
+          "activity": "Writing up notes"
         },
         {
           "time": "18:00",
           "location": "library",
-          "activity": "和 Carol 看书"
+          "activity": "Reading with Carol"
         },
         {
           "time": "20:00",
           "location": "eve_home",
-          "activity": "休息"
+          "activity": "Resting"
         }
       ],
       "appearance": "32-year-old woman, dark brown hair in a bun, white doctor's coat, stethoscope, navy trousers, composed expression"
@@ -651,26 +1372,26 @@
     {
       "id": "frank",
       "name": "Frank",
-      "occupation": "镇长",
+      "occupation": "Mayor",
       "home": "frank_home",
-      "personality": "爱面子、喜欢组织活动，记得每个人的名字。",
+      "personality": "Cares about appearances, loves organizing events, and remembers everyone's name.",
       "traits": [
-        "爱面子",
-        "有组织力",
-        "好大喜功"
+        "image-conscious",
+        "organized",
+        "grandiose"
       ],
-      "backstory": "当了十年镇长，最在乎枫叶节办得体面，好吸引外地游客。他觉得 Bob 的咖啡馆总在传对他不利的话，两人关系紧张。",
+      "backstory": "Mayor for ten years. What he cares about most is a Maple Festival grand enough to draw tourists. He thinks Bob's cafe keeps spreading things that make him look bad, so the two don't get along.",
       "likes": [
-        "被称赞",
-        "热闹的活动",
-        "准时出席"
+        "praise",
+        "lively events",
+        "people showing up on time"
       ],
       "dislikes": [
-        "被背后议论",
-        "活动冷场",
-        "有人拒绝他的邀请"
+        "being talked about behind his back",
+        "events falling flat",
+        "people turning down his invitations"
       ],
-      "speech_style": "官腔，喜欢说“我们小镇”“大家一起”。",
+      "speech_style": "Talks like a politician and loves saying \"For our town!\"",
       "mood": 45,
       "current_location": "town_hall",
       "avatar": "npcs/frank.png",
@@ -678,27 +1399,52 @@
         {
           "time": "09:00",
           "location": "town_hall",
-          "activity": "处理镇务"
+          "activity": "Running town business"
+        },
+        {
+          "time": "10:30",
+          "location": "square",
+          "activity": "Walking around town, talking to people",
+          "route": [
+            "square",
+            "bakery",
+            "general_store",
+            "school",
+            "festival_ground",
+            "town_hall"
+          ],
+          "stop": 15
         },
         {
           "time": "12:00",
           "location": "cafe",
-          "activity": "午饭顺便视察"
+          "activity": "Having lunch and looking around"
         },
         {
           "time": "13:00",
           "location": "town_hall",
-          "activity": "筹备枫叶节"
+          "activity": "Planning the Maple Festival"
+        },
+        {
+          "time": "16:00",
+          "location": "festival_ground",
+          "activity": "Checking the festival preparations",
+          "route": [
+            "festival_ground",
+            "music_hall",
+            "square"
+          ],
+          "stop": 20
         },
         {
           "time": "18:00",
           "location": "square",
-          "activity": "和居民打招呼"
+          "activity": "Greeting residents"
         },
         {
           "time": "21:00",
           "location": "frank_home",
-          "activity": "回家"
+          "activity": "Heading home"
         }
       ],
       "appearance": "55-year-old man, bald with grey sides, navy suit, red tie, slightly round belly, confident politician smile"
@@ -706,26 +1452,26 @@
     {
       "id": "grace",
       "name": "Grace",
-      "occupation": "小学老师",
+      "occupation": "Teacher",
       "home": "grace_home",
-      "personality": "温柔、有耐心，喜欢小孩和花。",
+      "personality": "Gentle and patient. Loves children and flowers.",
       "traits": [
-        "温柔",
-        "有耐心",
-        "不会拒绝别人"
+        "gentle",
+        "patient",
+        "can't say no"
       ],
-      "backstory": "镇上小学唯一的老师，教过镇上一半的年轻人。和花店的 Ivy 是闺蜜，每天放学都去花店坐坐。",
+      "backstory": "Runs the town school, with young Oliver to help her; she has taught half the young people in town. Best friends with Ivy from the flower shop and stops by every day after school.",
       "likes": [
-        "花",
-        "孩子们的画",
-        "安静的傍晚"
+        "flowers",
+        "children's drawings",
+        "quiet evenings"
       ],
       "dislikes": [
-        "争吵",
-        "有人欺负小孩",
-        "被逼着表态"
+        "arguments",
+        "bullying",
+        "being pushed to take sides"
       ],
-      "speech_style": "温和，喜欢用鼓励的语气，像在对学生说话。",
+      "speech_style": "Kind and encouraging, as if she were talking to her students.",
       "mood": 55,
       "current_location": "school",
       "avatar": "npcs/grace.png",
@@ -733,22 +1479,32 @@
         {
           "time": "07:30",
           "location": "school",
-          "activity": "上课"
+          "activity": "Teaching class"
+        },
+        {
+          "time": "12:00",
+          "location": "park",
+          "activity": "Taking the class outside for lunch"
+        },
+        {
+          "time": "13:00",
+          "location": "school",
+          "activity": "Teaching class"
         },
         {
           "time": "16:00",
           "location": "flower_shop",
-          "activity": "找 Ivy 聊天"
+          "activity": "Chatting with Ivy"
         },
         {
           "time": "17:00",
           "location": "park",
-          "activity": "散步"
+          "activity": "Taking a walk"
         },
         {
           "time": "19:00",
           "location": "grace_home",
-          "activity": "备课"
+          "activity": "Preparing lessons"
         }
       ],
       "appearance": "27-year-old woman, long blonde hair, pink blouse, lavender-blue skirt, gentle smile, teacher"
@@ -756,26 +1512,26 @@
     {
       "id": "henry",
       "name": "Henry",
-      "occupation": "酒馆老板",
+      "occupation": "Tavern Owner",
       "home": "tavern",
-      "personality": "豪爽、嗓门大，听过镇上所有人的心事。",
+      "personality": "Big-hearted and loud. Has heard everyone's secrets in town.",
       "traits": [
-        "豪爽",
-        "嗓门大",
-        "守口如瓶"
+        "big-hearted",
+        "loud",
+        "keeps secrets"
       ],
-      "backstory": "年轻时当过水手，走遍各地后回到枫溪镇开了酒馆。客人喝醉了都会跟他吐露心事，但他从不外传，这一点和 Bob 正相反。",
+      "backstory": "Was a sailor when he was young. After seeing the world he came back to Maple Creek and opened the tavern. Drunk customers tell him everything, but he never repeats a word, the exact opposite of Bob.",
       "likes": [
-        "讲航海故事",
-        "热闹",
-        "老朋友 Dave"
+        "telling sea stories",
+        "a lively crowd",
+        "his old friend Dave"
       ],
       "dislikes": [
-        "赖账",
-        "在酒馆打架",
-        "传闲话的人"
+        "unpaid tabs",
+        "fights in the tavern",
+        "gossips"
       ],
-      "speech_style": "大嗓门，爱讲“想当年”，称呼别人“老弟”“姑娘”。",
+      "speech_style": "Booming voice, calls people pal and kiddo, and loves to start with \"Back in my day...\"",
       "mood": 50,
       "current_location": "tavern",
       "avatar": "npcs/henry.png",
@@ -783,39 +1539,58 @@
         {
           "time": "10:00",
           "location": "general_store",
-          "activity": "进货"
+          "activity": "Restocking"
+        },
+        {
+          "time": "11:00",
+          "location": "farm",
+          "activity": "Buying vegetables from Dave"
         },
         {
           "time": "12:00",
           "location": "tavern",
-          "activity": "开门营业"
+          "activity": "Running the tavern"
+        },
+        {
+          "time": "16:00",
+          "location": "square",
+          "activity": "Getting some fresh air"
+        },
+        {
+          "time": "16:30",
+          "location": "tavern",
+          "activity": "Running the tavern"
         }
       ],
-      "appearance": "50-year-old man, broad shoulders, thick brown beard, dark red shirt with rolled sleeves, cream bar apron, laughing"
+      "appearance": "50-year-old man, broad shoulders, thick brown beard, dark red shirt with rolled sleeves, cream bar apron, laughing",
+      "sleep": {
+        "from": "02:00",
+        "to": "10:00"
+      }
     },
     {
       "id": "ivy",
       "name": "Ivy",
-      "occupation": "花店店主",
+      "occupation": "Florist",
       "home": "flower_shop",
-      "personality": "浪漫、敏感，喜欢收到礼物，也容易吃醋。",
+      "personality": "Romantic and sensitive. Loves getting gifts and gets jealous easily.",
       "traits": [
-        "浪漫",
-        "敏感",
-        "爱吃醋"
+        "romantic",
+        "sensitive",
+        "jealous"
       ],
-      "backstory": "两年前搬来镇上开花店，住在店楼上。她想负责枫叶节的花艺布置。知道邮递员 Jack 喜欢她，但还在犹豫。",
+      "backstory": "Moved to town two years ago to open the flower shop and lives upstairs. She wants to do the flower arrangements for the Maple Festival. She knows Jack the mailman likes her, but she hasn't made up her mind.",
       "likes": [
-        "收到礼物",
-        "玫瑰",
-        "被记住生日"
+        "gifts",
+        "roses",
+        "people remembering her birthday"
       ],
       "dislikes": [
-        "被忽视",
-        "有人送她枯萎的花",
-        "Jack 和别的女生说笑"
+        "being ignored",
+        "wilted flowers",
+        "Jack laughing with other girls"
       ],
-      "speech_style": "语气柔软，常用比喻，生气时会突然冷淡。",
+      "speech_style": "Soft-spoken and fond of metaphors. Turns suddenly cold when upset.",
       "mood": 35,
       "current_location": "flower_shop",
       "avatar": "npcs/ivy.png",
@@ -823,17 +1598,45 @@
         {
           "time": "08:00",
           "location": "flower_shop",
-          "activity": "照料花、开店"
+          "activity": "Tending flowers and opening the shop"
+        },
+        {
+          "time": "10:00",
+          "location": "park",
+          "activity": "Gathering flowers"
+        },
+        {
+          "time": "11:00",
+          "location": "flower_shop",
+          "activity": "Making bouquets"
+        },
+        {
+          "time": "14:00",
+          "location": "chapel",
+          "activity": "Delivering flowers",
+          "route": [
+            "chapel",
+            "town_hall",
+            "hotel",
+            "music_hall",
+            "flower_shop"
+          ],
+          "stop": 20
+        },
+        {
+          "time": "15:40",
+          "location": "flower_shop",
+          "activity": "Minding the shop"
         },
         {
           "time": "18:00",
           "location": "park",
-          "activity": "采野花"
+          "activity": "Picking wildflowers"
         },
         {
           "time": "20:00",
           "location": "flower_shop",
-          "activity": "回楼上休息"
+          "activity": "Resting upstairs"
         }
       ],
       "appearance": "26-year-old woman, long auburn hair with a pink flower clip, purple floral dress, light pink skirt, romantic look"
@@ -841,26 +1644,26 @@
     {
       "id": "jack",
       "name": "Jack",
-      "occupation": "邮递员",
+      "occupation": "Mailman",
       "home": "post_office",
-      "personality": "活泼、跑得快，总是顺路帮人带话。",
+      "personality": "Lively and fast on his bike. Always happy to pass a message along.",
       "traits": [
-        "活泼",
-        "热心",
-        "藏不住心事"
+        "lively",
+        "eager to help",
+        "can't hide his feelings"
       ],
-      "backstory": "镇上最年轻的公务员，每天骑车跑遍全镇送信，所以消息传播速度仅次于 Bob。暗恋 Ivy，每次送信都在花店多停一会儿。",
+      "backstory": "The youngest public servant in town. He bikes all over town delivering mail every day, so news spreads through him almost as fast as through Bob. He has a crush on Ivy and always lingers at the flower shop.",
       "likes": [
-        "骑车",
+        "biking",
         "Ivy",
-        "帮别人带话"
+        "passing messages along"
       ],
       "dislikes": [
-        "下雨天",
-        "信被弄丢",
-        "被嘲笑年轻"
+        "rainy days",
+        "lost letters",
+        "being teased for being young"
       ],
-      "speech_style": "说话快，元气满满，常说“包在我身上！”。",
+      "speech_style": "Talks fast, full of energy, and often says \"Leave it to me!\"",
       "mood": 65,
       "current_location": "post_office",
       "avatar": "npcs/jack.png",
@@ -868,25 +1671,1633 @@
         {
           "time": "07:00",
           "location": "post_office",
-          "activity": "分拣信件"
+          "activity": "Sorting the mail"
         },
         {
           "time": "09:00",
           "location": "square",
-          "activity": "送信"
+          "activity": "Delivering the mail",
+          "route": [
+            "square",
+            "alice_home",
+            "bob_home",
+            "bakery",
+            "cafe",
+            "carol_home",
+            "library",
+            "grace_home",
+            "school",
+            "town_hall",
+            "frank_home"
+          ],
+          "stop": 15
         },
         {
           "time": "12:00",
-          "location": "cafe",
-          "activity": "午休"
+          "location": "square",
+          "activity": "Eating a sandwich on a bench in the square"
+        },
+        {
+          "time": "13:00",
+          "location": "post_office",
+          "activity": "Sorting the afternoon mail"
         },
         {
           "time": "14:00",
+          "location": "eve_home",
+          "activity": "Doing afternoon deliveries",
+          "route": [
+            "eve_home",
+            "clinic",
+            "apartment",
+            "hotel",
+            "workshop",
+            "chapel",
+            "museum",
+            "gym",
+            "salon",
+            "general_store"
+          ],
+          "stop": 15
+        },
+        {
+          "time": "16:30",
           "location": "post_office",
-          "activity": "下午送信"
+          "activity": "Closing the post office"
+        },
+        {
+          "time": "18:00",
+          "location": "tavern",
+          "activity": "Having dinner at the tavern"
+        },
+        {
+          "time": "20:00",
+          "location": "post_office",
+          "activity": "Resting"
         }
       ],
       "appearance": "21-year-old man, short black hair, blue postman cap, blue uniform shirt, mail bag across the body, energetic"
+    },
+    {
+      "id": "toby",
+      "name": "Toby",
+      "occupation": "Shopkeeper",
+      "home": "apartment",
+      "personality": "He is the ultimate optimist and genuinely believes that his general store can provide a solution to any problem. He has a habit of recommending the most obscure items to customers.",
+      "traits": [
+        "Jovial",
+        "Salesman-like",
+        "Naive"
+      ],
+      "backstory": "Toby took over the shop from his father and has been trying to modernize it by stocking things like 'artisanal dusters'. He spends his evenings reorganizing the candy jars by flavor profile.",
+      "likes": [
+        "Inventory lists",
+        "Bright lights",
+        "Licorice"
+      ],
+      "dislikes": [
+        "Empty shelves",
+        "Darkness",
+        "Grumpy faces"
+      ],
+      "speech_style": "He speaks with high-pitched enthusiasm and uses catchphrases like 'Golly gee!' or 'Market-fresh!'",
+      "mood": 55,
+      "current_location": "general_store",
+      "avatar": "npcs/toby.png",
+      "schedule": [
+        {
+          "time": "07:00",
+          "location": "apartment",
+          "activity": "Having breakfast at home"
+        },
+        {
+          "time": "08:00",
+          "location": "general_store",
+          "activity": "Opening the store and stacking the shelves"
+        },
+        {
+          "time": "12:30",
+          "location": "cafe",
+          "activity": "Having lunch"
+        },
+        {
+          "time": "13:15",
+          "location": "general_store",
+          "activity": "Serving customers at the counter"
+        },
+        {
+          "time": "18:30",
+          "location": "tavern",
+          "activity": "Having dinner at the tavern"
+        },
+        {
+          "time": "20:30",
+          "location": "apartment",
+          "activity": "Relaxing at home"
+        }
+      ],
+      "appearance": "23-year-old man. A cheerful young man with short brown hair, fair skin, a yellow cardigan, a blue bow tie, and a name tag that says 'Happy to Help!'."
+    },
+    {
+      "id": "sasha",
+      "name": "Sasha",
+      "occupation": "Fitness trainer",
+      "home": "sasha_home",
+      "personality": "She is a ball of pure motivation and refuses to let anyone in town remain sedentary for long. She views every hill in Maple Creek as a potential training ground.",
+      "traits": [
+        "Driven",
+        "Intense",
+        "Encouraging"
+      ],
+      "backstory": "A former professional athlete, Sasha moved to the village to open a wellness center but ended up just leading group jogs through the orchards. She is currently trying to organize the town's first competitive leaf-raking marathon. She is married to Kellan; they have a son, Finn.",
+      "likes": [
+        "Protein shakes",
+        "Burpees",
+        "Early mornings"
+      ],
+      "dislikes": [
+        "Laziness",
+        "Sofa cushions",
+        "Sugar"
+      ],
+      "speech_style": "She projects her voice as if she's always in a gym, using athletic commands and calling everyone 'Champ'.",
+      "mood": 55,
+      "current_location": "bakery",
+      "avatar": "npcs/sasha.png",
+      "schedule": [
+        {
+          "time": "06:00",
+          "location": "gym",
+          "activity": "Morning training at the gym"
+        },
+        {
+          "time": "11:30",
+          "location": "bakery",
+          "activity": "Having lunch"
+        },
+        {
+          "time": "12:15",
+          "location": "gym",
+          "activity": "Training people at the gym"
+        },
+        {
+          "time": "17:30",
+          "location": "park",
+          "activity": "Leading a jog through the park"
+        },
+        {
+          "time": "18:30",
+          "location": "sasha_home",
+          "activity": "Having dinner at home"
+        },
+        {
+          "time": "19:30",
+          "location": "sasha_home",
+          "activity": "Relaxing at home"
+        }
+      ],
+      "appearance": "33-year-old woman. A fit woman with dark skin, her hair in a high ponytail, a teal tracksuit, and a silver whistle hanging around her neck.",
+      "family": {
+        "children": [
+          "finn"
+        ],
+        "spouse": "kellan"
+      },
+      "sleep": {
+        "from": "21:30",
+        "to": "05:15"
+      }
+    },
+    {
+      "id": "jasper",
+      "name": "Jasper",
+      "occupation": "Hairdresser",
+      "home": "apartment",
+      "personality": "He is the village's primary source of gossip and believes that a new haircut can solve any existential crisis. He treats his scissors with the reverence of a master swordsman.",
+      "traits": [
+        "Gossipy",
+        "Confident",
+        "Stylish"
+      ],
+      "backstory": "Jasper left a high-end salon in the city because he preferred the 'honest faces' of Maple Creek, though he still complains about the lack of fashion. He is trying to convince Mayor Frank to dye his hair turquoise.",
+      "likes": [
+        "Hair spray",
+        "Juicy secrets",
+        "Modern art"
+      ],
+      "dislikes": [
+        "Split ends",
+        "Hat hair",
+        "Rainy weather"
+      ],
+      "speech_style": "He talks with a flamboyant flair, using the word 'darling' constantly and pausing for dramatic effect after every sentence.",
+      "mood": 55,
+      "current_location": "salon",
+      "avatar": "npcs/jasper.png",
+      "schedule": [
+        {
+          "time": "07:30",
+          "location": "apartment",
+          "activity": "Having breakfast at home"
+        },
+        {
+          "time": "08:30",
+          "location": "salon",
+          "activity": "Cutting hair"
+        },
+        {
+          "time": "13:00",
+          "location": "cafe",
+          "activity": "Having lunch"
+        },
+        {
+          "time": "13:45",
+          "location": "salon",
+          "activity": "Cutting hair"
+        },
+        {
+          "time": "18:00",
+          "location": "square",
+          "activity": "Chatting with friends"
+        },
+        {
+          "time": "19:30",
+          "location": "tavern",
+          "activity": "Having dinner at the tavern"
+        },
+        {
+          "time": "21:30",
+          "location": "apartment",
+          "activity": "Relaxing at home"
+        }
+      ],
+      "appearance": "22-year-old man. A man with short, vibrant pink hair, pale skin, a striped turtleneck, skinny black jeans, and a silver comb hanging from a neck chain.",
+      "sleep": {
+        "from": "23:00",
+        "to": "07:00"
+      }
+    },
+    {
+      "id": "sadie",
+      "name": "Sadie",
+      "occupation": "Projectionist",
+      "home": "apartment",
+      "personality": "She views the world through the lens of cinematography and is often seen framing scenes with her fingers. She is very shy but becomes incredibly talkative when discussing old horror movies.",
+      "traits": [
+        "Introverted",
+        "Creative",
+        "Obsessive"
+      ],
+      "backstory": "Sadie runs the village's tiny cinema and spends all her money on vintage film reels. She moved to Maple Creek because she heard the fog here looks 'perfectly cinematic' in the autumn.",
+      "likes": [
+        "Film grain",
+        "Popcorn salt",
+        "Dark rooms"
+      ],
+      "dislikes": [
+        "Digital projectors",
+        "Bright sun",
+        "Spoilers"
+      ],
+      "speech_style": "She speaks in low, mumbly tones and frequently uses movie terminology like 'cut to' or 'in this scene'.",
+      "mood": 55,
+      "current_location": "library",
+      "avatar": "npcs/sadie.png",
+      "schedule": [
+        {
+          "time": "09:30",
+          "location": "apartment",
+          "activity": "Having breakfast at home"
+        },
+        {
+          "time": "10:30",
+          "location": "library",
+          "activity": "Reading about old films"
+        },
+        {
+          "time": "12:00",
+          "location": "cinema",
+          "activity": "Selling popcorn and showing the films"
+        },
+        {
+          "time": "17:00",
+          "location": "cafe",
+          "activity": "Having dinner"
+        },
+        {
+          "time": "17:45",
+          "location": "cinema",
+          "activity": "Selling popcorn and showing the films"
+        },
+        {
+          "time": "22:45",
+          "location": "apartment",
+          "activity": "Relaxing at home"
+        }
+      ],
+      "appearance": "24-year-old woman. A young woman with messy blue hair, pale skin, an oversized black hoodie, and a silver industrial piercing in her ear.",
+      "sleep": {
+        "from": "23:45",
+        "to": "09:00"
+      }
+    },
+    {
+      "id": "eleanor",
+      "name": "Eleanor",
+      "occupation": "Museum curator",
+      "home": "apartment",
+      "personality": "She treats the town's history as a sacred narrative and becomes very offended if anyone misremembers a date. She is secretly writing a scandalous memoir about the village's founders.",
+      "traits": [
+        "Dignified",
+        "Nostalgic",
+        "Sharp-tongued"
+      ],
+      "backstory": "Eleanor is a retired history professor who founded the Maple Creek Museum in her own living room before moving it to a real building. She claims to have the original recipe for the village's first batch of cider.",
+      "likes": [
+        "Artifacts",
+        "Inkwells",
+        "Old lace"
+      ],
+      "dislikes": [
+        "Modernity",
+        "Dust",
+        "Revisionist history"
+      ],
+      "speech_style": "She speaks with an outdated, formal vocabulary and uses a very haughty, academic tone.",
+      "mood": 55,
+      "current_location": "museum",
+      "avatar": "npcs/eleanor.png",
+      "schedule": [
+        {
+          "time": "07:00",
+          "location": "apartment",
+          "activity": "Having breakfast at home"
+        },
+        {
+          "time": "08:15",
+          "location": "museum",
+          "activity": "Showing visitors around the collection"
+        },
+        {
+          "time": "12:00",
+          "location": "tavern",
+          "activity": "Having lunch"
+        },
+        {
+          "time": "12:45",
+          "location": "museum",
+          "activity": "Looking after the collection"
+        },
+        {
+          "time": "17:15",
+          "location": "library",
+          "activity": "Writing her memoirs"
+        },
+        {
+          "time": "19:00",
+          "location": "apartment",
+          "activity": "Having dinner at home"
+        },
+        {
+          "time": "20:00",
+          "location": "apartment",
+          "activity": "Reading at home"
+        }
+      ],
+      "appearance": "75-year-old woman. A stately woman with bone-white hair styled in a French twist, a tweed jacket with elbow patches, and a gold monocle on a chain."
+    },
+    {
+      "id": "victor",
+      "name": "Victor",
+      "occupation": "Hotel receptionist",
+      "home": "hotel",
+      "personality": "He is obsessively polite and finds any breach of etiquette to be a personal affront. He practices his greeting in the mirror for an hour every morning.",
+      "traits": [
+        "Formal",
+        "Polite",
+        "Rigid"
+      ],
+      "backstory": "Victor moved from a prestigious hotel school to the Maple Creek Inn because he wanted to be the 'biggest fish in a small pond'. He is constantly frustrated by the guests who want to wear muddy boots in the lobby.",
+      "likes": [
+        "Ironed sheets",
+        "Concierge desks",
+        "Mint tea"
+      ],
+      "dislikes": [
+        "Muddy boots",
+        "Slouching",
+        "Unmade beds"
+      ],
+      "speech_style": "He speaks with an exaggerated, mid-Atlantic accent and always refers to himself in the third person when acting in an official capacity.",
+      "mood": 55,
+      "current_location": "cafe",
+      "avatar": "npcs/victor.png",
+      "schedule": [
+        {
+          "time": "07:00",
+          "location": "hotel",
+          "activity": "Welcoming guests at the front desk"
+        },
+        {
+          "time": "13:30",
+          "location": "cafe",
+          "activity": "Having lunch"
+        },
+        {
+          "time": "14:15",
+          "location": "hotel",
+          "activity": "Welcoming guests at the front desk"
+        },
+        {
+          "time": "20:00",
+          "location": "tavern",
+          "activity": "Having dinner at the tavern"
+        },
+        {
+          "time": "21:00",
+          "location": "hotel",
+          "activity": "Resting upstairs"
+        }
+      ],
+      "appearance": "21-year-old man. A pale young man with slicked-back black hair, a bright red hotel uniform blazer, and perfectly polished black shoes."
+    },
+    {
+      "id": "arthur",
+      "name": "Arthur",
+      "occupation": "Carpenter",
+      "home": "workshop",
+      "personality": "He believes that anything worth doing is worth doing slowly and with good cedar wood. He treats trees with more respect than he treats most people.",
+      "traits": [
+        "Patient",
+        "Wise",
+        "Gruff"
+      ],
+      "backstory": "Arthur built half the houses in Maple Creek and knows every creaky floorboard in town. He has a collection of antique hand planes that he spends every Sunday cleaning.",
+      "likes": [
+        "Cedar scent",
+        "Precision",
+        "Strong coffee"
+      ],
+      "dislikes": [
+        "Plywood",
+        "Power tools",
+        "Rushing"
+      ],
+      "speech_style": "He speaks in a slow, deep rumble, often pausing for several seconds between words to weigh his thoughts.",
+      "mood": 55,
+      "current_location": "workshop",
+      "avatar": "npcs/arthur.png",
+      "schedule": [
+        {
+          "time": "07:00",
+          "location": "workshop",
+          "activity": "Having breakfast at home"
+        },
+        {
+          "time": "08:00",
+          "location": "workshop",
+          "activity": "Sawing and mending furniture"
+        },
+        {
+          "time": "12:00",
+          "location": "square",
+          "activity": "Eating a sandwich on a bench in the square"
+        },
+        {
+          "time": "12:45",
+          "location": "workshop",
+          "activity": "Sawing and mending furniture"
+        },
+        {
+          "time": "18:00",
+          "location": "tavern",
+          "activity": "Having dinner at the tavern"
+        },
+        {
+          "time": "20:00",
+          "location": "workshop",
+          "activity": "Resting upstairs"
+        }
+      ],
+      "appearance": "68-year-old man. A large man with a thick white beard, weather-beaten skin, a red flannel shirt, and a heavy leather tool belt around his waist."
+    },
+    {
+      "id": "jonah",
+      "name": "Jonah",
+      "occupation": "Pastor",
+      "home": "apartment",
+      "personality": "He is a deep thinker who spends most of his time listening to other people's problems without judgment. He has a surprisingly good sense of humor and loves a good pun.",
+      "traits": [
+        "Compassionate",
+        "Reflective",
+        "Witty"
+      ],
+      "backstory": "Jonah came to Maple Creek for a quiet life of service after growing up in a chaotic city environment. He maintains the village chapel's garden, claiming that weeding is his form of meditation.",
+      "likes": [
+        "Candlelight",
+        "Old hymns",
+        "Fresh berries"
+      ],
+      "dislikes": [
+        "Arrogance",
+        "Loud engines",
+        "Waste"
+      ],
+      "speech_style": "He speaks with a soft, steady cadence and often uses parables or short stories to answer simple questions.",
+      "mood": 55,
+      "current_location": "chapel",
+      "avatar": "npcs/jonah.png",
+      "schedule": [
+        {
+          "time": "06:45",
+          "location": "apartment",
+          "activity": "Having breakfast at home"
+        },
+        {
+          "time": "07:45",
+          "location": "chapel",
+          "activity": "Lighting the candles and leading prayers"
+        },
+        {
+          "time": "12:15",
+          "location": "bakery",
+          "activity": "Having lunch"
+        },
+        {
+          "time": "13:00",
+          "location": "chapel",
+          "activity": "Listening to people's worries"
+        },
+        {
+          "time": "17:00",
+          "location": "park",
+          "activity": "Taking an evening walk"
+        },
+        {
+          "time": "18:30",
+          "location": "apartment",
+          "activity": "Having dinner at home"
+        },
+        {
+          "time": "20:00",
+          "location": "apartment",
+          "activity": "Reading at home"
+        }
+      ],
+      "appearance": "25-year-old man. A young man with a serene face, short black hair, a simple charcoal shirt, dark trousers, and a wooden cross necklace."
+    },
+    {
+      "id": "vera",
+      "name": "Vera",
+      "occupation": "Musician",
+      "home": "hotel",
+      "personality": "She hears music in everything, from the wind in the trees to the clink of a fork. She is eccentric and prone to dancing in the town square for no apparent reason.",
+      "traits": [
+        "Free-spirited",
+        "Whimsical",
+        "Vibrant"
+      ],
+      "backstory": "Vera was a touring musician who retired to Maple Creek for the 'acoustic properties' of the valley. She gives free lessons to any child who can bring her a pretty rock or a good story.",
+      "likes": [
+        "Harmonics",
+        "Wildflowers",
+        "Thunderstorms"
+      ],
+      "dislikes": [
+        "Static noise",
+        "Tight shoes",
+        "Auto-tune"
+      ],
+      "speech_style": "She speaks in a melodic sing-song voice and frequently rhymes her sentences without realizing it.",
+      "mood": 55,
+      "current_location": "park",
+      "avatar": "npcs/vera.png",
+      "schedule": [
+        {
+          "time": "09:00",
+          "location": "hotel",
+          "activity": "Having breakfast at the inn"
+        },
+        {
+          "time": "10:00",
+          "location": "park",
+          "activity": "Humming along with the birds"
+        },
+        {
+          "time": "12:00",
+          "location": "music_hall",
+          "activity": "Rehearsing at the piano"
+        },
+        {
+          "time": "16:30",
+          "location": "tavern",
+          "activity": "Having dinner"
+        },
+        {
+          "time": "17:15",
+          "location": "music_hall",
+          "activity": "Playing the evening concert"
+        },
+        {
+          "time": "22:00",
+          "location": "hotel",
+          "activity": "Resting upstairs"
+        }
+      ],
+      "appearance": "65-year-old woman. A slim older woman with long gray hair in a single braid, a purple dress with long sleeves, and a colourful beaded necklace.",
+      "sleep": {
+        "from": "23:30",
+        "to": "08:30"
+      }
+    },
+    {
+      "id": "kellan",
+      "name": "Kellan",
+      "occupation": "Lifeguard",
+      "home": "sasha_home",
+      "personality": "He is a gentle giant who encourages everyone to 'fight their inner demons' through cardio. He cries during sunset because of the beauty of the colors.",
+      "traits": [
+        "Encouraging",
+        "Emotional",
+        "Disciplined"
+      ],
+      "backstory": "A former prize fighter who grew tired of hurting people. Now he watches over the swimming pool, teaches anyone who is afraid of the water, and rescues stray cats. He is married to Sasha; they have a son, Finn.",
+      "likes": [
+        "Jump ropes",
+        "Protein shakes",
+        "Kittens"
+      ],
+      "dislikes": [
+        "Bullying",
+        "Quitting",
+        "Tight shoes"
+      ],
+      "speech_style": "Staccato, coach-like motivational bursts followed by surprisingly soft-hearted observations.",
+      "mood": 55,
+      "current_location": "pool",
+      "avatar": "npcs/kellan.png",
+      "schedule": [
+        {
+          "time": "06:15",
+          "location": "sasha_home",
+          "activity": "Having breakfast at home"
+        },
+        {
+          "time": "07:15",
+          "location": "pool",
+          "activity": "Watching over the swimmers"
+        },
+        {
+          "time": "12:45",
+          "location": "tavern",
+          "activity": "Having lunch"
+        },
+        {
+          "time": "13:30",
+          "location": "pool",
+          "activity": "Watching over the swimmers"
+        },
+        {
+          "time": "17:30",
+          "location": "gym",
+          "activity": "Working out after work"
+        },
+        {
+          "time": "18:30",
+          "location": "sasha_home",
+          "activity": "Having dinner at home"
+        },
+        {
+          "time": "19:30",
+          "location": "sasha_home",
+          "activity": "Relaxing at home"
+        }
+      ],
+      "appearance": "35-year-old man. Short red hair, pale skin with many freckles, broad-shouldered, a grey sweatshirt with cut-off sleeves, and taped knuckles.",
+      "family": {
+        "children": [
+          "finn"
+        ],
+        "spouse": "sasha"
+      }
+    },
+    {
+      "id": "beatrice",
+      "name": "Beatrice",
+      "occupation": "Baker",
+      "home": "bakery",
+      "personality": "She treats every loaf of bread like a personal friend and often hums lullabies to her dough. She is fiercely protective of her sourdough starter, which she has named 'Barnaby'.",
+      "traits": [
+        "Warm",
+        "Meticulous",
+        "Protective"
+      ],
+      "backstory": "Beatrice baked beside Alice's grandmother for thirty years and lives over the bakery. The shop is Alice's now, and Beatrice minds it whenever Alice is out. She believes the mountain air is the secret ingredient that makes her crusts so flaky.",
+      "likes": [
+        "Yeast",
+        "Sunrise",
+        "Autumn leaves"
+      ],
+      "dislikes": [
+        "Humid days",
+        "Low-carb diets",
+        "Rude customers"
+      ],
+      "speech_style": "She speaks in comforting, rhythmic sentences and frequently uses baking metaphors like 'half-baked' or 'rising to the occasion'.",
+      "mood": 55,
+      "current_location": "bakery",
+      "avatar": "npcs/beatrice.png",
+      "schedule": [
+        {
+          "time": "07:30",
+          "location": "bakery",
+          "activity": "Having breakfast at home"
+        },
+        {
+          "time": "08:30",
+          "location": "bakery",
+          "activity": "Kneading the dough"
+        },
+        {
+          "time": "13:15",
+          "location": "cafe",
+          "activity": "Having lunch"
+        },
+        {
+          "time": "14:00",
+          "location": "bakery",
+          "activity": "Selling bread"
+        },
+        {
+          "time": "18:00",
+          "location": "park",
+          "activity": "Taking an evening walk"
+        },
+        {
+          "time": "19:00",
+          "location": "bakery",
+          "activity": "Having dinner at home"
+        },
+        {
+          "time": "20:00",
+          "location": "bakery",
+          "activity": "Resting upstairs"
+        }
+      ],
+      "appearance": "52-year-old woman. She is a stout woman with a tight silver bun wearing a flour-dusted green apron over a brown dress and a pair of sturdy wooden clogs.",
+      "sleep": {
+        "from": "21:30",
+        "to": "07:00"
+      }
+    },
+    {
+      "id": "silas",
+      "name": "Silas",
+      "occupation": "Barista",
+      "home": "hotel",
+      "personality": "He is perpetually over-caffeinated and talks at twice the speed of anyone else in town. He enjoys creating complex latte art that he refuses to explain to customers.",
+      "traits": [
+        "Energetic",
+        "Artistic",
+        "Impatient"
+      ],
+      "backstory": "Silas moved from the big city to find peace, but he ended up bringing his frantic work ethic to Bob's cafe instead. He spent his first month in town trying to convince everyone that espresso is a food group.",
+      "likes": [
+        "Bean origins",
+        "Steam wands",
+        "Fast music"
+      ],
+      "dislikes": [
+        "Decaf",
+        "Slow walkers",
+        "Instant coffee"
+      ],
+      "speech_style": "He speaks in rapid-fire bursts, rarely finishing a sentence before jumping to the next thought with a nervous chuckle.",
+      "mood": 55,
+      "current_location": "gym",
+      "avatar": "npcs/silas.png",
+      "schedule": [
+        {
+          "time": "08:00",
+          "location": "hotel",
+          "activity": "Having breakfast at the inn"
+        },
+        {
+          "time": "09:00",
+          "location": "gym",
+          "activity": "Working out"
+        },
+        {
+          "time": "10:30",
+          "location": "library",
+          "activity": "Reading about coffee"
+        },
+        {
+          "time": "12:30",
+          "location": "cafe",
+          "activity": "Making coffee and drawing in the foam"
+        },
+        {
+          "time": "20:00",
+          "location": "tavern",
+          "activity": "Having dinner at the tavern"
+        },
+        {
+          "time": "21:30",
+          "location": "hotel",
+          "activity": "Resting upstairs"
+        }
+      ],
+      "appearance": "31-year-old man. A lanky man with a top-knot of dark hair, olive skin, a black apron with many pockets, and a small copper nose ring.",
+      "sleep": {
+        "from": "23:00",
+        "to": "07:15"
+      }
+    },
+    {
+      "id": "oliver",
+      "name": "Oliver",
+      "occupation": "Teacher",
+      "home": "apartment",
+      "personality": "He is desperately trying to appear more mature than he is by using overly academic language and carrying an empty pipe. He gets genuinely excited about the history of local lichen species.",
+      "traits": [
+        "Earnest",
+        "Pretentious",
+        "Enthusiastic"
+      ],
+      "backstory": "Fresh out of university, Oliver came to help Grace at the school because he wanted a 'pastoral experience' to inspire his unfinished novel. He often gets lost on the way to the schoolhouse despite it being one street over.",
+      "likes": [
+        "Fountain pens",
+        "Old maps",
+        "Classical music"
+      ],
+      "dislikes": [
+        "Sticky fingers",
+        "Slang",
+        "Being called 'kid'"
+      ],
+      "speech_style": "He uses long, multi-syllabic words and frequently quotes poets, often incorrectly, to sound sophisticated.",
+      "mood": 55,
+      "current_location": "school",
+      "avatar": "npcs/oliver.png",
+      "schedule": [
+        {
+          "time": "07:00",
+          "location": "apartment",
+          "activity": "Having breakfast at home"
+        },
+        {
+          "time": "07:50",
+          "location": "school",
+          "activity": "Teaching class"
+        },
+        {
+          "time": "12:00",
+          "location": "bakery",
+          "activity": "Having lunch"
+        },
+        {
+          "time": "12:45",
+          "location": "school",
+          "activity": "Teaching class"
+        },
+        {
+          "time": "16:30",
+          "location": "cafe",
+          "activity": "Writing his novel"
+        },
+        {
+          "time": "18:30",
+          "location": "tavern",
+          "activity": "Having dinner at the tavern"
+        },
+        {
+          "time": "20:30",
+          "location": "apartment",
+          "activity": "Reading at home"
+        }
+      ],
+      "appearance": "23-year-old man. A tall, thin young man with messy blond hair, fair skin, a tweed vest over a white shirt, and a yellow pencil tucked behind his ear."
+    },
+    {
+      "id": "naomi",
+      "name": "Naomi",
+      "occupation": "Junior doctor",
+      "home": "apartment",
+      "personality": "She has a bedside manner that is intensely cheerful, even when delivering bad news about seasonal allergies. She collects vintage medical curiosities but is actually quite squeamish around spiders.",
+      "traits": [
+        "Optimistic",
+        "Efficient",
+        "Squeamish"
+      ],
+      "backstory": "Naomi arrived as a medical intern and fell in love with the village's calm pace. She stayed to work beside Eve at the clinic. She has already digitized the entire town's medical records, much to the confusion of the older residents.",
+      "likes": [
+        "Data charts",
+        "Morning jogs",
+        "Sunflowers"
+      ],
+      "dislikes": [
+        "Spiders",
+        "Inaccuracy",
+        "Cold coffee"
+      ],
+      "speech_style": "She speaks in a very organized, bulleted-list fashion and always ends her conversations with a health tip.",
+      "mood": 55,
+      "current_location": "apartment",
+      "avatar": "npcs/naomi.png",
+      "schedule": [
+        {
+          "time": "07:30",
+          "location": "park",
+          "activity": "Taking a morning jog"
+        },
+        {
+          "time": "08:45",
+          "location": "apartment",
+          "activity": "Having breakfast at home"
+        },
+        {
+          "time": "10:00",
+          "location": "clinic",
+          "activity": "Seeing patients"
+        },
+        {
+          "time": "13:30",
+          "location": "cafe",
+          "activity": "Having lunch"
+        },
+        {
+          "time": "14:15",
+          "location": "clinic",
+          "activity": "Seeing patients"
+        },
+        {
+          "time": "19:30",
+          "location": "tavern",
+          "activity": "Having dinner at the tavern"
+        },
+        {
+          "time": "21:00",
+          "location": "apartment",
+          "activity": "Relaxing at home"
+        }
+      ],
+      "appearance": "24-year-old woman. A young woman with dark skin, braided black hair, a crisp white lab coat over a sunflower-print dress, and bright yellow sneakers.",
+      "sleep": {
+        "from": "23:00",
+        "to": "07:00"
+      }
+    },
+    {
+      "id": "felix",
+      "name": "Felix",
+      "occupation": "Bartender",
+      "home": "tavern",
+      "personality": "He is a master listener who can keep a secret better than anyone in the village. He has a habit of polishing glasses until they practically glow when he is thinking deeply.",
+      "traits": [
+        "Discreet",
+        "Calm",
+        "Attentive"
+      ],
+      "backstory": "Felix moved to Maple Creek to help his uncle Henry run the tavern and lives upstairs. He soon realized he had a talent for mixology and mediation. He has a notebook full of 'cocktail recipes' that are actually just observations on human nature.",
+      "likes": [
+        "Jazz music",
+        "Polishing rags",
+        "Midnight snacks"
+      ],
+      "dislikes": [
+        "Arguments",
+        "Broken glass",
+        "Warm soda"
+      ],
+      "speech_style": "His voice is smooth and low-pitched, and he always asks a follow-up question to keep the other person talking.",
+      "mood": 55,
+      "current_location": "park",
+      "avatar": "npcs/felix.png",
+      "schedule": [
+        {
+          "time": "10:00",
+          "location": "tavern",
+          "activity": "Having breakfast at home"
+        },
+        {
+          "time": "11:00",
+          "location": "park",
+          "activity": "Taking a walk"
+        },
+        {
+          "time": "13:00",
+          "location": "tavern",
+          "activity": "Polishing the glasses"
+        },
+        {
+          "time": "17:15",
+          "location": "square",
+          "activity": "Having a snack"
+        },
+        {
+          "time": "18:00",
+          "location": "tavern",
+          "activity": "Mixing drinks"
+        }
+      ],
+      "appearance": "24-year-old man. A young man with dark wavy hair, olive skin, a gray vest over a rolled-sleeve white shirt, and a silver watch.",
+      "sleep": {
+        "from": "02:00",
+        "to": "09:30"
+      }
+    },
+    {
+      "id": "clara",
+      "name": "Clara",
+      "occupation": "Town clerk",
+      "home": "apartment",
+      "personality": "She is obsessed with filing systems and gets a visible thrill from stamping documents. She finds the chaos of the village's informal trade system deeply distressing.",
+      "traits": [
+        "Organized",
+        "Anxious",
+        "Dutiful"
+      ],
+      "backstory": "Clara was hired to bring order to the Town Hall's messy records and has since become the unofficial gatekeeper of all village permits. She once spent an entire weekend alphabetizing the Mayor's spice cabinet.",
+      "likes": [
+        "Rubber stamps",
+        "Color-coding",
+        "Graphs"
+      ],
+      "dislikes": [
+        "Spilled ink",
+        "Late fees",
+        "Misfiled papers"
+      ],
+      "speech_style": "She speaks with a formal, bureaucratic tone, often citing imaginary 'sub-clauses' or town bylaws.",
+      "mood": 55,
+      "current_location": "town_hall",
+      "avatar": "npcs/clara.png",
+      "schedule": [
+        {
+          "time": "07:15",
+          "location": "apartment",
+          "activity": "Having breakfast at home"
+        },
+        {
+          "time": "08:15",
+          "location": "town_hall",
+          "activity": "Sorting the town's papers"
+        },
+        {
+          "time": "12:30",
+          "location": "bakery",
+          "activity": "Having lunch"
+        },
+        {
+          "time": "13:15",
+          "location": "town_hall",
+          "activity": "Stamping permits"
+        },
+        {
+          "time": "17:30",
+          "location": "library",
+          "activity": "Reading"
+        },
+        {
+          "time": "19:00",
+          "location": "cafe",
+          "activity": "Having dinner"
+        },
+        {
+          "time": "20:00",
+          "location": "apartment",
+          "activity": "Relaxing at home"
+        }
+      ],
+      "appearance": "22-year-old woman. A woman with sharp features, dark hair in a bob, a red blazer over a white blouse, and a clipboard she clutches to her chest."
+    },
+    {
+      "id": "otis",
+      "name": "Otis",
+      "occupation": "Postmaster",
+      "home": "hotel",
+      "personality": "He is a stickler for rules and can tell you the exact weight of any object just by looking at it. He prides himself on never having lost a single postcard in forty years.",
+      "traits": [
+        "Punctual",
+        "Rigid",
+        "Proud"
+      ],
+      "backstory": "Otis has carried the mail since the town was half its current size. Jack does the rounds now, but the counter is still his. He knows everyone's address by heart and refuses to use a GPS.",
+      "likes": [
+        "Stamps",
+        "Alphabetical order",
+        "Walking"
+      ],
+      "dislikes": [
+        "Rainy ink",
+        "Loose dogs",
+        "Late deliveries"
+      ],
+      "speech_style": "Very formal and precise, speaking in numbered points or short, declarative statements.",
+      "mood": 55,
+      "current_location": "park",
+      "avatar": "npcs/otis.png",
+      "schedule": [
+        {
+          "time": "07:00",
+          "location": "hotel",
+          "activity": "Having breakfast at the inn"
+        },
+        {
+          "time": "08:00",
+          "location": "park",
+          "activity": "Taking his morning walk"
+        },
+        {
+          "time": "09:00",
+          "location": "post_office",
+          "activity": "Weighing parcels at the counter"
+        },
+        {
+          "time": "12:30",
+          "location": "tavern",
+          "activity": "Having lunch"
+        },
+        {
+          "time": "13:15",
+          "location": "post_office",
+          "activity": "Serving customers at the counter"
+        },
+        {
+          "time": "17:30",
+          "location": "square",
+          "activity": "Chatting with friends"
+        },
+        {
+          "time": "18:30",
+          "location": "hotel",
+          "activity": "Having dinner at the inn"
+        },
+        {
+          "time": "20:00",
+          "location": "hotel",
+          "activity": "Resting upstairs"
+        }
+      ],
+      "appearance": "68-year-old man. Short white hair, light skin, thin build, a crisp navy blue uniform with brass buttons, and a vintage leather mail satchel.",
+      "sleep": {
+        "from": "21:30",
+        "to": "06:00"
+      }
+    },
+    {
+      "id": "gus",
+      "name": "Gus",
+      "occupation": "Farmhand",
+      "home": "farm",
+      "personality": "He prefers the company of cows to people and often forgets how to hold a normal conversation. He is incredibly strong but moves with an exaggerated, careful gentleness.",
+      "traits": [
+        "Strong",
+        "Reclusive",
+        "Gentle"
+      ],
+      "backstory": "Gus works as a hand on Dave's farm and lives there with his daughter Poppy, whom he raises on his own since her mother left. He is the only one who knows how to fix the village's ancient tractor.",
+      "likes": [
+        "Fresh hay",
+        "Muddy boots",
+        "Draft horses"
+      ],
+      "dislikes": [
+        "Cufflinks",
+        "Fancy food",
+        "Droughts"
+      ],
+      "speech_style": "Grumbles and short fragments, often starting sentences with a long 'yup' or 'nope'.",
+      "mood": 55,
+      "current_location": "farm",
+      "avatar": "npcs/gus.png",
+      "schedule": [
+        {
+          "time": "06:00",
+          "location": "farm",
+          "activity": "Feeding the animals"
+        },
+        {
+          "time": "07:15",
+          "location": "farm",
+          "activity": "Having breakfast at home"
+        },
+        {
+          "time": "08:00",
+          "location": "farm",
+          "activity": "Working the fields"
+        },
+        {
+          "time": "12:15",
+          "location": "bakery",
+          "activity": "Having lunch"
+        },
+        {
+          "time": "13:00",
+          "location": "farm",
+          "activity": "Working the fields"
+        },
+        {
+          "time": "18:00",
+          "location": "farm",
+          "activity": "Having dinner at home"
+        },
+        {
+          "time": "19:00",
+          "location": "farm",
+          "activity": "Resting indoors"
+        }
+      ],
+      "appearance": "36-year-old man. Messy brown hair under a worn baseball cap, tanned skin with freckles, burly build, dirt-stained denim overalls, and a red bandana around his neck.",
+      "family": {
+        "children": [
+          "poppy"
+        ]
+      }
+    },
+    {
+      "id": "rhonda",
+      "name": "Rhonda",
+      "occupation": "Blacksmith",
+      "home": "rhonda_home",
+      "personality": "Rhonda is a woman of few words but deep thoughts, seeing the 'soul' in the metal she shapes. She is surprisingly good at knitting, though she hides it from the other villagers.",
+      "traits": [
+        "Stoic",
+        "Artistic",
+        "Private"
+      ],
+      "backstory": "She took over the forge when her father retired and now shares the woodshop with Arthur, crafting intricate iron gates. She has raised her son Theo alone since his father died.",
+      "likes": [
+        "Glowing coals",
+        "Heavy metal",
+        "Soft wool"
+      ],
+      "dislikes": [
+        "Rust",
+        "Plastic tools",
+        "Inaccuracy"
+      ],
+      "speech_style": "Deep, resonant voice with short, punchy sentences that sound like hammer strikes.",
+      "mood": 55,
+      "current_location": "workshop",
+      "avatar": "npcs/rhonda.png",
+      "schedule": [
+        {
+          "time": "07:00",
+          "location": "rhonda_home",
+          "activity": "Having breakfast at home"
+        },
+        {
+          "time": "08:15",
+          "location": "workshop",
+          "activity": "Hammering iron and mending gates"
+        },
+        {
+          "time": "12:30",
+          "location": "cafe",
+          "activity": "Having lunch"
+        },
+        {
+          "time": "13:15",
+          "location": "workshop",
+          "activity": "Hammering iron and mending gates"
+        },
+        {
+          "time": "17:15",
+          "location": "general_store",
+          "activity": "Shopping"
+        },
+        {
+          "time": "18:00",
+          "location": "rhonda_home",
+          "activity": "Having dinner at home"
+        },
+        {
+          "time": "19:00",
+          "location": "rhonda_home",
+          "activity": "Relaxing at home"
+        }
+      ],
+      "appearance": "48-year-old woman. Short grey hair under a welding mask (pushed up), dark skin, muscular build, a heavy grey leather apron, and soot smudges on her cheeks.",
+      "family": {
+        "children": [
+          "theo"
+        ]
+      }
+    },
+    {
+      "id": "martha",
+      "name": "Martha",
+      "occupation": "Retired librarian",
+      "home": "hotel",
+      "personality": "She has a memory like a steel trap and knows exactly which book every villager checked out three years ago. She believes that a quiet library is a holy place and will shush a fly if it buzzes too loud.",
+      "traits": [
+        "Knowledgeable",
+        "Stern",
+        "Observant"
+      ],
+      "backstory": "Martha managed the Maple Creek library for forty years before she handed the keys to Carol. She still comes in every day and has surreptitiously corrected the grammar of every town notice ever posted. She claims the library basement is haunted by a very literate ghost.",
+      "likes": [
+        "Leather bindings",
+        "Silence",
+        "Earl Grey tea"
+      ],
+      "dislikes": [
+        "Dog-eared pages",
+        "Loud chewing",
+        "Missing bookmarks"
+      ],
+      "speech_style": "She whispers everything with precise enunciation, making even casual greetings sound like a confidential secret.",
+      "mood": 55,
+      "current_location": "library",
+      "avatar": "npcs/martha.png",
+      "schedule": [
+        {
+          "time": "08:00",
+          "location": "hotel",
+          "activity": "Having breakfast at the inn"
+        },
+        {
+          "time": "09:30",
+          "location": "library",
+          "activity": "Sorting the card catalogue"
+        },
+        {
+          "time": "12:45",
+          "location": "cafe",
+          "activity": "Having lunch"
+        },
+        {
+          "time": "13:30",
+          "location": "library",
+          "activity": "Helping readers"
+        },
+        {
+          "time": "16:30",
+          "location": "chapel",
+          "activity": "Praying quietly"
+        },
+        {
+          "time": "17:30",
+          "location": "hotel",
+          "activity": "Having dinner at the inn"
+        },
+        {
+          "time": "19:00",
+          "location": "hotel",
+          "activity": "Resting upstairs"
+        }
+      ],
+      "appearance": "72-year-old woman. A petite woman with curly white hair, wearing thick tortoiseshell glasses and a knitted orange shawl over a long denim skirt.",
+      "sleep": {
+        "from": "21:30",
+        "to": "07:00"
+      }
+    },
+    {
+      "id": "finn",
+      "name": "Finn",
+      "home": "sasha_home",
+      "personality": "He races everyone everywhere and never stops asking 'Why?'. He wants to be a prize fighter who rescues kittens, just like his dad.",
+      "traits": [
+        "Energetic",
+        "Curious",
+        "Brave"
+      ],
+      "backstory": "Finn is the son of Sasha and Kellan. He can swim two lengths under water and tells everybody about it.",
+      "likes": [
+        "Racing",
+        "Kittens",
+        "Pancakes"
+      ],
+      "dislikes": [
+        "Bedtime",
+        "Broccoli",
+        "Sitting still"
+      ],
+      "speech_style": "Fast and excited, everything is 'the best ever' or 'so unfair', one question after another.",
+      "temper": "cheerful",
+      "occupation": "Pupil",
+      "mood": 65,
+      "current_location": "school",
+      "avatar": "npcs/finn.png",
+      "child": true,
+      "family": {
+        "parents": [
+          "sasha",
+          "kellan"
+        ]
+      },
+      "schedule": [
+        {
+          "time": "07:00",
+          "location": "sasha_home",
+          "activity": "Having breakfast at home"
+        },
+        {
+          "time": "08:00",
+          "location": "school",
+          "activity": "Reading and writing in class"
+        },
+        {
+          "time": "12:00",
+          "location": "park",
+          "activity": "Eating a sandwich in the park"
+        },
+        {
+          "time": "13:00",
+          "location": "school",
+          "activity": "Reading and writing in class"
+        },
+        {
+          "time": "15:00",
+          "location": "park",
+          "activity": "Playing in the park"
+        },
+        {
+          "time": "16:30",
+          "location": "square",
+          "activity": "Playing on the square"
+        },
+        {
+          "time": "17:50",
+          "location": "sasha_home",
+          "activity": "Having dinner at home"
+        },
+        {
+          "time": "18:50",
+          "location": "sasha_home",
+          "activity": "Playing at home"
+        }
+      ],
+      "sleep": {
+        "from": "20:30",
+        "to": "06:50"
+      },
+      "appearance": "8-year-old boy. Messy auburn hair, light brown skin, a green striped jumper and dark trousers."
+    },
+    {
+      "id": "poppy",
+      "name": "Poppy",
+      "home": "farm",
+      "personality": "She knows every animal on the farm by name and talks to them more than to people. She hides behind her dad when somebody new comes.",
+      "traits": [
+        "Shy",
+        "Gentle",
+        "Dreamy"
+      ],
+      "backstory": "Poppy lives on the farm with her dad Gus. She has a duckling called Button that follows her everywhere.",
+      "likes": [
+        "Ducklings",
+        "Wildflowers",
+        "Bedtime stories"
+      ],
+      "dislikes": [
+        "Thunder",
+        "Loud people",
+        "Itchy socks"
+      ],
+      "speech_style": "Very short and quiet sentences, often about what her duckling Button thinks.",
+      "temper": "shy",
+      "occupation": "Pupil",
+      "mood": 65,
+      "current_location": "school",
+      "avatar": "npcs/poppy.png",
+      "child": true,
+      "family": {
+        "parents": [
+          "gus"
+        ]
+      },
+      "schedule": [
+        {
+          "time": "07:00",
+          "location": "farm",
+          "activity": "Having breakfast at home"
+        },
+        {
+          "time": "08:00",
+          "location": "school",
+          "activity": "Reading and writing in class"
+        },
+        {
+          "time": "12:00",
+          "location": "park",
+          "activity": "Eating a sandwich in the park"
+        },
+        {
+          "time": "13:00",
+          "location": "school",
+          "activity": "Reading and writing in class"
+        },
+        {
+          "time": "15:00",
+          "location": "park",
+          "activity": "Playing in the park"
+        },
+        {
+          "time": "16:30",
+          "location": "square",
+          "activity": "Playing on the square"
+        },
+        {
+          "time": "17:50",
+          "location": "farm",
+          "activity": "Having dinner at home"
+        },
+        {
+          "time": "18:50",
+          "location": "farm",
+          "activity": "Playing at home"
+        }
+      ],
+      "sleep": {
+        "from": "20:30",
+        "to": "06:50"
+      },
+      "appearance": "6-year-old girl. Long wavy brown hair with a flower in it, tanned skin and a yellow flowery dress."
+    },
+    {
+      "id": "theo",
+      "name": "Theo",
+      "home": "rhonda_home",
+      "personality": "He takes things apart to see how they work and mostly gets them back together. He looks after the smaller children without being asked.",
+      "traits": [
+        "Clever",
+        "Patient",
+        "Inventive"
+      ],
+      "backstory": "Theo lives with his mum Rhonda, the blacksmith. He is building a flying machine out of scrap from the woodshop.",
+      "likes": [
+        "Old clocks",
+        "Maps",
+        "Drawing machines"
+      ],
+      "dislikes": [
+        "Being called little",
+        "Rain",
+        "Peas"
+      ],
+      "speech_style": "Thoughtful for his age, starts with 'Actually...' and explains how things work.",
+      "temper": "calm",
+      "occupation": "Pupil",
+      "mood": 65,
+      "current_location": "school",
+      "avatar": "npcs/theo.png",
+      "child": true,
+      "family": {
+        "parents": [
+          "rhonda"
+        ]
+      },
+      "schedule": [
+        {
+          "time": "07:00",
+          "location": "rhonda_home",
+          "activity": "Having breakfast at home"
+        },
+        {
+          "time": "08:00",
+          "location": "school",
+          "activity": "Reading and writing in class"
+        },
+        {
+          "time": "12:00",
+          "location": "park",
+          "activity": "Eating a sandwich in the park"
+        },
+        {
+          "time": "13:00",
+          "location": "school",
+          "activity": "Reading and writing in class"
+        },
+        {
+          "time": "15:00",
+          "location": "park",
+          "activity": "Playing in the park"
+        },
+        {
+          "time": "16:30",
+          "location": "square",
+          "activity": "Playing on the square"
+        },
+        {
+          "time": "17:50",
+          "location": "rhonda_home",
+          "activity": "Having dinner at home"
+        },
+        {
+          "time": "18:50",
+          "location": "rhonda_home",
+          "activity": "Playing at home"
+        }
+      ],
+      "sleep": {
+        "from": "20:30",
+        "to": "06:50"
+      },
+      "appearance": "10-year-old boy. Messy black hair, dark brown skin and an orange hoodie."
     }
   ],
   "relationships": [
@@ -979,6 +3390,486 @@
       "from_id": "alice",
       "to_id": "dave",
       "affinity": 55
+    },
+    {
+      "from_id": "toby",
+      "to_id": "dave",
+      "affinity": 40
+    },
+    {
+      "from_id": "dave",
+      "to_id": "toby",
+      "affinity": 45
+    },
+    {
+      "from_id": "toby",
+      "to_id": "alice",
+      "affinity": 45
+    },
+    {
+      "from_id": "alice",
+      "to_id": "toby",
+      "affinity": 40
+    },
+    {
+      "from_id": "jasper",
+      "to_id": "ivy",
+      "affinity": 50
+    },
+    {
+      "from_id": "ivy",
+      "to_id": "jasper",
+      "affinity": 45
+    },
+    {
+      "from_id": "jasper",
+      "to_id": "sadie",
+      "affinity": 35
+    },
+    {
+      "from_id": "sadie",
+      "to_id": "jasper",
+      "affinity": 25
+    },
+    {
+      "from_id": "sadie",
+      "to_id": "carol",
+      "affinity": 40
+    },
+    {
+      "from_id": "carol",
+      "to_id": "sadie",
+      "affinity": 35
+    },
+    {
+      "from_id": "eleanor",
+      "to_id": "carol",
+      "affinity": 55
+    },
+    {
+      "from_id": "carol",
+      "to_id": "eleanor",
+      "affinity": 50
+    },
+    {
+      "from_id": "eleanor",
+      "to_id": "frank",
+      "affinity": -20
+    },
+    {
+      "from_id": "frank",
+      "to_id": "eleanor",
+      "affinity": 10
+    },
+    {
+      "from_id": "victor",
+      "to_id": "jack",
+      "affinity": 20
+    },
+    {
+      "from_id": "jack",
+      "to_id": "victor",
+      "affinity": 15
+    },
+    {
+      "from_id": "arthur",
+      "to_id": "henry",
+      "affinity": 60
+    },
+    {
+      "from_id": "henry",
+      "to_id": "arthur",
+      "affinity": 60
+    },
+    {
+      "from_id": "arthur",
+      "to_id": "frank",
+      "affinity": 35
+    },
+    {
+      "from_id": "frank",
+      "to_id": "arthur",
+      "affinity": 40
+    },
+    {
+      "from_id": "jonah",
+      "to_id": "grace",
+      "affinity": 45
+    },
+    {
+      "from_id": "grace",
+      "to_id": "jonah",
+      "affinity": 50
+    },
+    {
+      "from_id": "jonah",
+      "to_id": "eve",
+      "affinity": 45
+    },
+    {
+      "from_id": "eve",
+      "to_id": "jonah",
+      "affinity": 45
+    },
+    {
+      "from_id": "vera",
+      "to_id": "grace",
+      "affinity": 50
+    },
+    {
+      "from_id": "grace",
+      "to_id": "vera",
+      "affinity": 45
+    },
+    {
+      "from_id": "vera",
+      "to_id": "victor",
+      "affinity": 30
+    },
+    {
+      "from_id": "victor",
+      "to_id": "vera",
+      "affinity": -10
+    },
+    {
+      "from_id": "kellan",
+      "to_id": "eve",
+      "affinity": 35
+    },
+    {
+      "from_id": "eve",
+      "to_id": "kellan",
+      "affinity": 35
+    },
+    {
+      "from_id": "jasper",
+      "to_id": "arthur",
+      "affinity": 15
+    },
+    {
+      "from_id": "arthur",
+      "to_id": "jasper",
+      "affinity": -15
+    },
+    {
+      "from_id": "beatrice",
+      "to_id": "alice",
+      "affinity": 65
+    },
+    {
+      "from_id": "alice",
+      "to_id": "beatrice",
+      "affinity": 60
+    },
+    {
+      "from_id": "beatrice",
+      "to_id": "dave",
+      "affinity": 35
+    },
+    {
+      "from_id": "dave",
+      "to_id": "beatrice",
+      "affinity": 35
+    },
+    {
+      "from_id": "silas",
+      "to_id": "bob",
+      "affinity": 35
+    },
+    {
+      "from_id": "bob",
+      "to_id": "silas",
+      "affinity": 40
+    },
+    {
+      "from_id": "silas",
+      "to_id": "sadie",
+      "affinity": 35
+    },
+    {
+      "from_id": "sadie",
+      "to_id": "silas",
+      "affinity": 35
+    },
+    {
+      "from_id": "oliver",
+      "to_id": "grace",
+      "affinity": 45
+    },
+    {
+      "from_id": "grace",
+      "to_id": "oliver",
+      "affinity": 40
+    },
+    {
+      "from_id": "oliver",
+      "to_id": "carol",
+      "affinity": 30
+    },
+    {
+      "from_id": "carol",
+      "to_id": "oliver",
+      "affinity": 15
+    },
+    {
+      "from_id": "naomi",
+      "to_id": "eve",
+      "affinity": 50
+    },
+    {
+      "from_id": "eve",
+      "to_id": "naomi",
+      "affinity": 50
+    },
+    {
+      "from_id": "naomi",
+      "to_id": "sasha",
+      "affinity": 40
+    },
+    {
+      "from_id": "sasha",
+      "to_id": "naomi",
+      "affinity": 40
+    },
+    {
+      "from_id": "felix",
+      "to_id": "henry",
+      "affinity": 65
+    },
+    {
+      "from_id": "henry",
+      "to_id": "felix",
+      "affinity": 65
+    },
+    {
+      "from_id": "felix",
+      "to_id": "vera",
+      "affinity": 40
+    },
+    {
+      "from_id": "vera",
+      "to_id": "felix",
+      "affinity": 40
+    },
+    {
+      "from_id": "clara",
+      "to_id": "frank",
+      "affinity": 40
+    },
+    {
+      "from_id": "frank",
+      "to_id": "clara",
+      "affinity": 50
+    },
+    {
+      "from_id": "clara",
+      "to_id": "toby",
+      "affinity": 25
+    },
+    {
+      "from_id": "toby",
+      "to_id": "clara",
+      "affinity": 30
+    },
+    {
+      "from_id": "otis",
+      "to_id": "jack",
+      "affinity": 40
+    },
+    {
+      "from_id": "jack",
+      "to_id": "otis",
+      "affinity": 35
+    },
+    {
+      "from_id": "otis",
+      "to_id": "martha",
+      "affinity": 45
+    },
+    {
+      "from_id": "martha",
+      "to_id": "otis",
+      "affinity": 40
+    },
+    {
+      "from_id": "gus",
+      "to_id": "dave",
+      "affinity": 50
+    },
+    {
+      "from_id": "dave",
+      "to_id": "gus",
+      "affinity": 55
+    },
+    {
+      "from_id": "gus",
+      "to_id": "rhonda",
+      "affinity": 35
+    },
+    {
+      "from_id": "rhonda",
+      "to_id": "gus",
+      "affinity": 35
+    },
+    {
+      "from_id": "rhonda",
+      "to_id": "arthur",
+      "affinity": 50
+    },
+    {
+      "from_id": "arthur",
+      "to_id": "rhonda",
+      "affinity": 55
+    },
+    {
+      "from_id": "martha",
+      "to_id": "carol",
+      "affinity": 45
+    },
+    {
+      "from_id": "carol",
+      "to_id": "martha",
+      "affinity": 50
+    },
+    {
+      "from_id": "martha",
+      "to_id": "bob",
+      "affinity": -20
+    },
+    {
+      "from_id": "bob",
+      "to_id": "martha",
+      "affinity": 10
+    },
+    {
+      "from_id": "finn",
+      "to_id": "poppy",
+      "affinity": 40
+    },
+    {
+      "from_id": "poppy",
+      "to_id": "finn",
+      "affinity": 30
+    },
+    {
+      "from_id": "finn",
+      "to_id": "theo",
+      "affinity": 55
+    },
+    {
+      "from_id": "theo",
+      "to_id": "finn",
+      "affinity": 45
+    },
+    {
+      "from_id": "poppy",
+      "to_id": "theo",
+      "affinity": 45
+    },
+    {
+      "from_id": "theo",
+      "to_id": "poppy",
+      "affinity": 45
+    },
+    {
+      "from_id": "finn",
+      "to_id": "grace",
+      "affinity": 35
+    },
+    {
+      "from_id": "grace",
+      "to_id": "finn",
+      "affinity": 40
+    },
+    {
+      "from_id": "poppy",
+      "to_id": "grace",
+      "affinity": 45
+    },
+    {
+      "from_id": "grace",
+      "to_id": "poppy",
+      "affinity": 45
+    },
+    {
+      "from_id": "theo",
+      "to_id": "grace",
+      "affinity": 45
+    },
+    {
+      "from_id": "grace",
+      "to_id": "theo",
+      "affinity": 45
+    },
+    {
+      "from_id": "theo",
+      "to_id": "arthur",
+      "affinity": 55
+    },
+    {
+      "from_id": "arthur",
+      "to_id": "theo",
+      "affinity": 50
+    },
+    {
+      "from_id": "poppy",
+      "to_id": "dave",
+      "affinity": 45
+    },
+    {
+      "from_id": "dave",
+      "to_id": "poppy",
+      "affinity": 45
+    },
+    {
+      "from_id": "sasha",
+      "to_id": "kellan",
+      "affinity": 85
+    },
+    {
+      "from_id": "kellan",
+      "to_id": "sasha",
+      "affinity": 85
+    },
+    {
+      "from_id": "sasha",
+      "to_id": "finn",
+      "affinity": 90
+    },
+    {
+      "from_id": "finn",
+      "to_id": "sasha",
+      "affinity": 90
+    },
+    {
+      "from_id": "kellan",
+      "to_id": "finn",
+      "affinity": 90
+    },
+    {
+      "from_id": "finn",
+      "to_id": "kellan",
+      "affinity": 90
+    },
+    {
+      "from_id": "gus",
+      "to_id": "poppy",
+      "affinity": 90
+    },
+    {
+      "from_id": "poppy",
+      "to_id": "gus",
+      "affinity": 90
+    },
+    {
+      "from_id": "rhonda",
+      "to_id": "theo",
+      "affinity": 90
+    },
+    {
+      "from_id": "theo",
+      "to_id": "rhonda",
+      "affinity": 90
     }
   ]
 }

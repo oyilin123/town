@@ -1,27 +1,255 @@
 {% extends "base.html" %}
-{% block title %}地图 · 模拟村庄{% endblock %}
-{% block content %}
-<div class="row g-3">
-  <div class="col-xl-9">
-    <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
-      <h1 class="h5 m-0" id="town-name">模拟村庄</h1>
-      <label class="d-flex align-items-center gap-2 small ms-auto" for="clock">
-        时间 <input type="range" class="form-range clock" id="clock" min="300" max="1410" step="30" value="480">
-        <span id="clock-label" class="badge text-bg-dark">初始</span>
-      </label>
-    </div>
-    <div class="map-wrap">
-      <div id="map" class="map" aria-label="村庄地图"></div>
-    </div>
-    <p id="map-status" class="small text-muted mt-2">正在加载地图…</p>
+{% block title %}Map · Sim Village{% endblock %}
+{% block body_class %}game-page{% endblock %}
+{% block body %}
+<div class="game" id="game">
+  <!-- map: drag to pan, wheel / buttons to zoom -->
+  <div class="viewport" id="viewport" aria-label="Village map">
+    <div id="map" class="map"></div>
   </div>
-  <div class="col-xl-3">
-    <div class="card shadow-sm info-card">
-      <div class="card-body" id="info">点地图上的地点或人物查看详情。</div>
+
+  <!-- sky over the map: day/night light, then rain / fog / wind / cloud shadows (drawn in village.js) -->
+  <div class="daylight" id="daylight"></div>
+  <canvas class="sky" id="sky"></canvas>
+  <div class="lightning" id="lightning"></div>
+
+  <!-- top centre: your world's clock. Speed it up, slow it down, pause it, save -->
+  <div class="hud time-bar" id="time-bar" role="group" aria-label="Time">
+    <span class="time-day" id="clock-day">Day –</span>
+    <span class="clock-badge" id="clock" title="Game time in your world">--:--</span>
+    <span class="time-speeds" id="time-speeds"></span>
+    <span class="time-busy" id="busy-chip" hidden></span>
+    <span class="time-fest" id="fest-chip" hidden></span>
+    <button type="button" class="time-save time-bag" id="bag-btn" title="Your backpack and your money">🎒 <b id="bag-count">0</b> · 🪙 <b id="money">0</b></button>
+    <button type="button" class="time-save" id="save-btn" title="Save your world to the cloud">💾 Save</button>
+  </div>
+
+  <!-- top-left: town, live game clock, layer switches. Folded away until you click the button -->
+  <button type="button" class="hud hud-fold-btn" id="hud-open" aria-expanded="false" aria-controls="hud-panel" title="Town info">
+    🏘️<span class="hud-dot" id="hud-dot" hidden></span>
+  </button>
+  <div class="hud hud-top-left" id="hud-panel" hidden>
+    <button type="button" class="btn-close hud-close" id="hud-close" aria-label="Fold away"></button>
+    <div class="fw-semibold pe-4" id="town-name">Sim Village</div>
+    <div class="d-flex align-items-center gap-2 mt-1">
+      <span class="badge weather-badge" id="weather" title="Weather">…</span>
+      <span class="small text-muted" id="map-status">Loading...</span>
+    </div>
+    <!-- the player's needs: every bar is "more is better" (Food = 100 - hunger) -->
+    <div class="needs mt-2" id="my-needs" aria-label="Your needs">
+      <div class="need" data-need="food" title="Food (eat at the bakery, cafe, tavern...)"><span>🍽️</span><i><b></b></i></div>
+      <div class="need" data-need="energy" title="Energy (sleep at home)"><span>⚡</span><i><b></b></i></div>
+      <div class="need" data-need="health" title="Health (the clinic cures sickness)"><span>❤️</span><i><b></b></i></div>
+      <div class="need" data-need="fun" title="Fun / mood (cinema, park, music hall...)"><span>😊</span><i><b></b></i></div>
+      <div class="need" data-need="hygiene" title="Hygiene (shower at home, swim, bathhouse)"><span>🧼</span><i><b></b></i></div>
+      <div class="need" data-need="social" title="Company (talk to people)"><span>💬</span><i><b></b></i></div>
+      <div class="need-alert" id="need-alert" hidden></div>
+    </div>
+    <label class="auto-toggle" title="When you do nothing for a while, your character eats, sleeps, washes and works on their own. Any key or click of yours takes over again.">
+      <input type="checkbox" id="auto-toggle" checked> Look after themselves when I'm idle</label>
+    <div class="layer-toggles mt-2" role="group" aria-label="Layers">
+      <label><input type="checkbox" id="layer-buildings" checked> Buildings</label>
+      <label title="Names are shown when you point at something"><input type="checkbox" id="layer-labels"> Names</label>
+      <label><input type="checkbox" id="layer-people" checked> People</label>
+    </div>
+  </div>
+
+  <!-- the music: what is playing, how loud, and who made it (static/assets/music/music.json) -->
+  <button type="button" class="hud hud-fold-btn music-btn" id="music-btn" title="Music" aria-expanded="false" aria-controls="music-panel">🎵</button>
+  <div class="hud music-panel" id="music-panel" hidden>
+    <label class="d-flex align-items-center gap-2 mb-1"><input type="checkbox" id="music-on" checked> <b>Music</b>
+      <input type="range" id="music-volume" min="5" max="100" value="45" aria-label="Music volume"></label>
+    <div class="small text-muted" id="music-now">…</div>
+    <button type="button" class="btn btn-link btn-sm p-0" data-bs-toggle="modal" data-bs-target="#credits-modal">Music credits</button>
+  </div>
+
+  <!-- top-right: zoom -->
+  <div class="hud hud-zoom btn-group-vertical" role="group" aria-label="Zoom">
+    <button class="btn btn-light btn-sm" id="zoom-in" title="Zoom in">+</button>
+    <button class="btn btn-light btn-sm" id="zoom-out" title="Zoom out">&minus;</button>
+    <button class="btn btn-light btn-sm" id="zoom-fit" title="Back to the whole town">⤢</button>
+    <button class="btn btn-light btn-sm" id="zoom-me" title="Find me">◎</button>
+  </div>
+
+  <!-- follows the mouse: what a building is for / how a person is doing -->
+  <div class="hover-card" id="hover-card" hidden></div>
+
+  <!-- right: details of what you clicked -->
+  <div class="hud hud-info card shadow-sm" id="info-card" hidden>
+    <button type="button" class="btn-close info-close" aria-label="Close" id="info-close"></button>
+    <div class="card-body" id="info"></div>
+  </div>
+
+  <!-- bottom-left: collapsible, semi-transparent command log -->
+  <section class="log-panel" id="log-panel">
+    <header class="log-head">
+      <button type="button" class="log-toggle" id="log-toggle" aria-expanded="true" aria-controls="log-body">
+        <span class="caret">▾</span> Log <span class="log-count" id="log-count"></span>
+      </button>
+    </header>
+    <div class="log-body" id="log-body">
+      <button type="button" class="btn btn-link btn-sm log-more" id="log-more" hidden>Load earlier entries</button>
+      <ol class="log-list" id="log-list"></ol>
+    </div>
+  </section>
+
+  <!-- bottom: one command box. The text goes to the AI (POST /api/messages), which works out
+       who and where you mean and makes it happen -->
+  <form class="chat-bar" id="chat-form" autocomplete="off">
+    <!-- who is typing: yourself (POST /api/messages) or god (POST /api/god, changes your own world only) -->
+    <select class="form-select chat-mode" id="chat-mode" aria-label="Type as" title="Type as yourself, or as god">
+      <option value="me">🙂 Me</option>
+      <option value="god">⚡ God</option>
+    </select>
+    <input class="form-control chat-input" id="chat-input" maxlength="500"
+           placeholder="Say or do something as yourself... e.g. Morning Alice! I brought you maple syrup" aria-label="What you say or do"
+           title="Press Esc to stop typing and walk with WASD again">
+    <!-- whose AI talks for the townspeople: your own key, or the free rules -->
+    <button type="button" class="btn btn-outline-secondary chat-ai" id="chat-ai" data-ai="rules"
+            title="Use your own AI for smarter townspeople" aria-label="AI settings">🤖</button>
+    <!-- speak instead of typing (the browser's own speech recognition; hidden where there is none) -->
+    <button type="button" class="btn btn-outline-secondary chat-mic" id="chat-mic" hidden
+            title="Speak instead of typing (click again to stop)" aria-label="Speak">🎤</button>
+    <button class="btn btn-dark chat-send" id="chat-send">Send</button>
+  </form>
+
+  <!-- inside a building: the room opens over the map. Walk with WASD, leave through the door -->
+  <div class="room-window" id="room" hidden role="dialog" aria-labelledby="room-name">
+    <div class="room-card">
+      <header class="room-head">
+        <b id="room-name"></b>
+        <span class="room-occ" id="room-occ"></span>
+        <span class="room-fns" id="room-fns"></span>
+        <button type="button" class="btn btn-sm btn-outline-light room-leave" id="room-leave" title="Walk out of the door">🚪 Leave</button>
+      </header>
+      <div class="room-view" id="room-view"><div class="room-stage" id="room-stage">
+        <img id="room-img" alt="" draggable="false">
+        <div class="room-away" id="room-away" hidden></div>
+        <div class="card-table" id="card-table" hidden role="dialog" aria-label="Blackjack"></div>
+      </div></div>
+      <div class="room-hint" id="room-hint">WASD or arrow keys to walk · walk out through the door at the bottom to leave</div>
+    </div>
+  </div>
+
+  <!-- a friend asks you along: they lead the way when you say yes -->
+  <div class="invite-card" id="invite-card" hidden role="dialog" aria-labelledby="invite-text">
+    <span id="invite-text"></span>
+    <button type="button" class="btn btn-sm btn-warning" id="invite-yes">Go along</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" id="invite-no">Not now</button>
+  </div>
+
+  <!-- your character died: game over, the only way on is a new game -->
+  <div class="game-over" id="game-over" hidden role="dialog" aria-modal="true" aria-labelledby="game-over-title">
+    <div class="game-over-card">
+      <div class="tombstone" aria-hidden="true"><span>R.I.P.</span><b id="game-over-name"></b><i id="game-over-day"></i><u>💐 🕯️</u></div>
+      <h2 id="game-over-title">Game over</h2>
+      <p id="game-over-text"></p>
+      <button type="button" class="btn btn-warning btn-lg" id="new-game">Start over</button>
+      <button type="button" class="btn btn-outline-secondary btn-lg" id="see-grave">🕯️ See your funeral</button>
+      <p class="small text-muted mt-2 mb-0">A new game begins on Day 1 at 08:00. Everything in your town starts fresh.</p>
+    </div>
+  </div>
+
+  <div class="toast-zone" id="toast-zone" aria-live="polite">
+    {% for category, msg in get_flashed_messages(with_categories=true) %}
+      <div class="alert alert-{{ category }} py-2 px-3 mb-2 shadow-sm">{{ msg }}</div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- your own AI: the key stays in this browser (localStorage) and goes only with your own requests -->
+<div class="modal fade" id="ai-modal" tabindex="-1" aria-labelledby="ai-modal-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="ai-modal-title">Your own AI</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="small mb-2" id="ai-now"></p>
+        <p class="small text-muted">Without an AI the townspeople answer with simple ready-made lines. With your own
+          key they really talk: they remember, joke and answer what you ask. The calls are billed to your own account.</p>
+        <label class="form-label small mb-1" for="ai-provider">Which AI</label>
+        <select class="form-select form-select-sm mb-2" id="ai-provider">
+          <option value="gemini">Gemini (Google AI Studio key, cheap and fast)</option>
+          <option value="claude">Claude (Anthropic API key)</option>
+        </select>
+        <label class="form-label small mb-1" for="ai-key">API key</label>
+        <input type="password" class="form-control form-control-sm" id="ai-key" autocomplete="off" spellcheck="false"
+               placeholder="Paste your key here">
+        <div class="form-text" id="ai-where"></div>
+        <div class="form-text">Your key is kept only in this browser and sent only with your own messages. Our server
+          never saves it.</div>
+        <div class="small mt-2" id="ai-result" role="status"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-sm btn-outline-danger me-auto" id="ai-remove">Remove key</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="ai-test">Test</button>
+        <button type="button" class="btn btn-sm btn-dark" id="ai-save">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- who made the music (the Creative Commons licences ask for this) -->
+<div class="modal fade" id="credits-modal" tabindex="-1" aria-labelledby="credits-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="credits-title">🎵 Music credits</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body small"><ul class="ps-3 mb-2" id="credits-list"></ul>
+        <p class="text-muted mb-0">The recordings were shortened, faded and brought to the same loudness for the game.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- shown when you speak to two people who are talking to each other -->
+<div class="modal fade" id="talking-modal" tabindex="-1" aria-labelledby="talking-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5">💬 <span id="talking-title">They are talking</span></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="talking-text"></div>
+      <div class="modal-footer"><button type="button" class="btn btn-sm btn-dark" data-bs-dismiss="modal">OK</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- shown when a guest runs out of messages (401 login_required) -->
+<div class="modal fade" id="login-modal" tabindex="-1" aria-labelledby="login-modal-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <form method="post" action="{{ url_for('auth.login', next='/village') }}">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="login-modal-title">Log in to keep playing</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted" id="login-modal-reason">You have used all your guest messages. Once you log in, your own town is saved in the cloud.</p>
+          <div class="mb-2">
+            <label class="form-label small" for="m-username">Username</label>
+            <input class="form-control" id="m-username" name="username" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small" for="m-password">Password</label>
+            <input class="form-control" id="m-password" name="password" type="password" required>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <a class="small" href="{{ url_for('auth.register') }}">No account? Sign up</a>
+          <button class="btn btn-dark">Log in</button>
+        </div>
+      </form>
     </div>
   </div>
 </div>
 {% endblock %}
 {% block scripts %}
+<script src="{{ url_for('static', filename='js/cards.js') }}"></script>
+<script src="{{ url_for('static', filename='js/facilities.js') }}"></script>
 <script src="{{ url_for('static', filename='js/village.js') }}"></script>
 {% endblock %}

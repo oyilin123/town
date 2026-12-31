@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{# Shared look for login + register: the town behind frosted glass, falling maple
+   leaves, and a little stage where residents greet you. #}
+{% block body_class %}auth-page{% endblock %}
+{% block body %}
+<div class="auth-scene" {% if scene.background_url %}style="--town-bg: url('{{ scene.background_url }}')"{% endif %}>
+  <div class="leaves" aria-hidden="true">
+    {% for i in range(14) %}<span class="leaf" style="--i: {{ i }}"></span>{% endfor %}
+  </div>
+
+  <div class="auth-panel">
+    <section class="auth-hero" aria-hidden="true">
+      <p class="hero-kicker">Welcome to</p>
+      <h1 class="hero-title">{{ scene.town }}</h1>
+      <p class="hero-sub">{% block tagline %}{% endblock %}</p>
+      <ul class="hero-points">
+        <li><span>🏡</span>{{ scene.npcs | length }} neighbors, each with a job, a past and a daily routine</li>
+        <li><span>💬</span>Just type what you want to do, in plain English</li>
+        <li><span>🍁</span>Give gifts, throw parties, make friends (or enemies)</li>
+      </ul>
+
+      <div class="stage" id="stage">
+        <div class="speech" id="speech"><b id="speech-name"></b><span id="speech-text"></span></div>
+        <div class="cast">
+          {% for n in scene.npcs[:2] %}
+            <figure class="cast-member" data-name="{{ n.name }}" data-line="{{ n.catchphrase }}" data-job="{{ n.occupation }}">
+              <img src="{{ n.avatar_url }}" alt="">
+            </figure>
+          {% endfor %}
+          <figure class="cast-member is-player">
+            <img src="{{ scene.player_avatar_url }}" alt="">
+            <figcaption class="name-tag" id="player-tag">{% block player_tag %}You{% endblock %}</figcaption>
+          </figure>
+          {% for n in scene.npcs[2:5] %}
+            <figure class="cast-member" data-name="{{ n.name }}" data-line="{{ n.catchphrase }}" data-job="{{ n.occupation }}">
+              <img src="{{ n.avatar_url }}" alt="">
+            </figure>
+          {% endfor %}
+        </div>
+        <div class="stage-ground"></div>
+      </div>
+    </section>
+
+    <section class="auth-form">
+      {% for category, msg in get_flashed_messages(with_categories=true) %}
+        <div class="alert alert-{{ category }} py-2 small">{{ msg }}</div>
+      {% endfor %}
+      {% block form %}{% endblock %}
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  window.TOWN_NAME = {{ scene.town | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

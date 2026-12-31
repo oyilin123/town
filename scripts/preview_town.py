@@ -16,7 +16,7 @@ def main():
     seed = json.loads(SEED.read_text(encoding="utf-8"))
     town = Image.open(ASSETS / "map" / "village.png").convert("RGBA")
     for loc in seed["locations"]:
-        b = Image.open(ASSETS / "locations" / f"{loc['id']}.png").convert("RGBA")
+        b = Image.open(ASSETS / loc["image"]).convert("RGBA")
         b = b.resize((loc["width"], loc["height"]))
         town.alpha_composite(b, (loc["x"], loc["y"]))
     d = ImageDraw.Draw(town)
@@ -38,7 +38,7 @@ def main():
     town.convert("RGB").save(out)
     print(out)
 
-    people = [(n["id"], n["name"], n["occupation"]) for n in seed["npcs"]] + [("player", "玩家", "新居民")]
+    people = [(n["id"], n["name"], n["occupation"]) for n in seed["npcs"]] + [("player", "Player", "Newcomer")]
     cols = 6
     sheet = Image.new("RGB", (cols * 190, ((len(people) + cols - 1) // cols) * 290), (246, 241, 231))
     d = ImageDraw.Draw(sheet)

@@ -1,0 +1,25 @@
+{
+  "about": "Held-out commands, written after the knowledge base (app/knowledge/god_kb.json) was finished and never used to tune it. Same town state as cases.json: Carol dead, the cafe in ruins.",
+  "cases": [
+    {"text": "让面包师傅去世", "expect": [{"type": "kill", "npc_id": "alice"}]},
+    {"text": "the guy who runs the farm drops dead", "expect": [{"type": "kill", "npc_id": "dave"}]},
+    {"text": "让 Carol 活过来吧", "expect": [{"type": "revive", "npc_id": "carol"}]},
+    {"text": "a storm flattens the swimming pool", "expect": [{"type": "collapse", "location_id": "pool"}]},
+    {"text": "把老师上班的地方毁了", "expect": [{"type": "collapse", "location_id": "school"}]},
+    {"text": "在咖啡馆的废墟上盖一座教堂", "expect": [{"type": "build", "building_type": "chapel", "on_ruin": "cafe"}]},
+    {"text": "往东边铺一条短短的鹅卵石路", "expect": [{"type": "road", "side": "east", "length": "short", "surface": "stone"}]},
+    {"text": "pave a narrow winding path heading west", "expect": [{"type": "road", "side": "west", "shape": "winding", "width": "narrow"}]},
+    {"text": "路往南边拐过去", "expect": [{"type": "road", "heading": "south"}]},
+    {"text": "在西边建五座小木屋", "expect": [{"type": "build", "building_type": "house", "count": 5, "side": "west"}]},
+    {"text": "open a pharmacy on the east side", "expect": [{"type": "build", "building_type": "clinic", "side": "east"}]},
+    {"text": "盖一个客栈", "expect": [{"type": "build", "building_type": "hotel"}]},
+    {"text": "build a concert hall", "expect": [{"type": "build", "building_type": "music_hall"}]},
+    {"text": "盖一座摩天大楼", "expect": []},
+    {"text": "build a harbour for fishing boats", "expect": []},
+    {"text": "一个叫阿明的木匠搬来了", "expect": [{"type": "spawn_npc", "name": "阿明"}]},
+    {"text": "让 Henry 每天下午四点去健身房", "expect": [{"type": "routine", "npc_id": "henry", "location_id": "gym", "time": "16:00"}]},
+    {"text": "the florist should visit the museum every evening at 6", "expect": [{"type": "routine", "npc_id": "ivy", "location_id": "museum", "time": "18:00"}]},
+    {"text": "往右修条路，再在路边开一家花店", "expect": [{"type": "road", "side": "east"}, {"type": "build", "building_type": "flower"}]},
+    {"text": "what's the weather like tomorrow?", "expect": []}
+  ]
+}

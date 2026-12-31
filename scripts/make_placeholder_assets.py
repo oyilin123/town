@@ -16,14 +16,17 @@ Flow images via scripts/import_flow_images.py (it overwrites the same files).
 import argparse
 import hashlib
 import json
+import math
 import random
+import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "app" / "static" / "assets"
 SEED = ROOT / "data" / "world_seed.json"
+sys.path.insert(0, str(ROOT))
 TEXTURES = ROOT / "data" / "textures"
 FONT_FILES = ["C:/Windows/Fonts/msyh.ttc", "C:/Windows/Fonts/simhei.ttf",
               "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"]
@@ -50,82 +53,163 @@ def tiled(texture: Path, size, tile_px=256):
 
 
 # ---------------------------------------------------------------- map
+def _line(draw, pts, width, fill):
+    """Thick polyline with round joins and ends."""
+    pts = [(round(x), round(y)) for x, y in pts]
+    draw.line(pts, fill=fill, width=width, joint="curve")
+    r = width / 2
+    for x, y in (pts[0], pts[-1]):
+        draw.ellipse([x - r, y - r, x + r, y + r], fill=fill)
+
+
+def _segments_cross(p1, p2, p3, p4):
+    """Intersection point of segments p1-p2 and p3-p4, or None."""
+    d = (p2[0] - p1[0]) * (p4[1] - p3[1]) - (p2[1] - p1[1]) * (p4[0] - p3[0])
+    if d == 0:
+        return None
+    t = ((p3[0] - p1[0]) * (p4[1] - p3[1]) - (p3[1] - p1[1]) * (p4[0] - p3[0])) / d
+    u = ((p3[0] - p1[0]) * (p2[1] - p1[1]) - (p3[1] - p1[1]) * (p2[0] - p1[0])) / d
+    if 0 <= t <= 1 and 0 <= u <= 1:
+        return p1[0] + t * (p2[0] - p1[0]), p1[1] + t * (p2[1] - p1[1]), math.atan2(p2[1] - p1[1], p2[0] - p1[0])
+    return None
+
+
+def _bridge(img, x, y, angle, length, width):
+    """Wooden bridge centred on (x, y), running along `angle` (radians)."""
+    w, h = int(length), int(width)
+    b = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(b)
+    d.rectangle([0, 3, w - 1, h - 4], fill=(150, 104, 62), outline=(84, 56, 34), width=2)
+    for px in range(4, w - 4, 9):
+        d.line([px, 4, px, h - 5], fill=(118, 80, 46), width=2)
+    for ry in (1, h - 3):
+        d.rectangle([0, ry - 2, w - 1, ry + 1], fill=(96, 64, 38))
+    b = b.rotate(-math.degrees(angle), expand=True, resample=Image.BICUBIC)
+    img.alpha_composite(b, (round(x - b.width / 2), round(y - b.height / 2)))
+
+
+def lamp():
+    """A street lamp, a picture of its own: village.js (drawLamps) stands it beside the roads, in one depth
+    order with the people, its lantern higher than their heads."""
+    img = Image.new("RGBA", (15, 50), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    dark, iron, shine = (34, 32, 40), (62, 60, 72), (112, 110, 126)
+    d.ellipse([1, 46, 13, 49], fill=(30, 40, 16, 90))                              # shadow
+    d.rectangle([6, 13, 8, 46], fill=iron)                                       # post
+    d.line([6, 13, 6, 46], fill=shine)
+    d.line([8, 13, 8, 46], fill=dark)
+    d.rectangle([5, 41, 9, 47], fill=iron, outline=dark)                         # foot
+    d.rectangle([4, 46, 10, 48], fill=iron, outline=dark)
+    d.rectangle([5, 27, 9, 28], fill=dark)                                       # ring
+    d.rectangle([4, 12, 10, 13], fill=dark)                                      # lantern
+    d.polygon([(3, 5), (11, 5), (10, 12), (4, 12)], fill=(255, 214, 112), outline=dark)
+    d.rectangle([6, 6, 8, 10], fill=(255, 244, 196))
+    d.polygon([(2, 5), (12, 5), (9, 2), (5, 2)], fill=iron, outline=dark)
+    d.rectangle([6, 0, 8, 2], fill=dark)
+    out = ASSETS / "map" / "lamp.png"
+    img.resize((30, 100), Image.NEAREST).save(out)
+    return out
+
+
 def draw_map(seed):
+    """Background picture: grass, creek, curved roads, bridges, door paths,
+    lots. Roads and doors come from app/townmap.py, the same geometry
+    people walk on, so the picture and the walking always agree."""
+    from app import townmap
+
     m = seed["map"]
     W, H = m["width"], m["height"]
     grass_tex, road_tex = TEXTURES / "grass.png", TEXTURES / "road.png"
-    img = tiled(grass_tex, (W, H)) if grass_tex.exists() else Image.new("RGB", (W, H), GRASS)
+    img = (tiled(grass_tex, (W, H)) if grass_tex.exists() else Image.new("RGB", (W, H), GRASS)).convert("RGBA")
     road_img = tiled(road_tex, (W, H), 150) if road_tex.exists() else Image.new("RGB", (W, H), ROAD)
-    textured = grass_tex.exists()
+    rng = random.Random(m.get("scatter", {}).get("seed", 7))
+
+    # soft light/dark patches so the grass is not one flat tile
+    patches = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(patches)
+    for _ in range(26):
+        x, y, r = rng.randint(0, W), rng.randint(0, H), rng.randint(120, 300)
+        pd.ellipse([x - r, y - r * .7, x + r, y + r * .7],
+                   fill=(255, 240, 160, 22) if rng.random() < .5 else (20, 50, 10, 26))
+    patches = patches.filter(ImageFilter.GaussianBlur(60))
+    inner = Image.new("L", (W, H), 0)                  # they fade out towards the edge, where the open land goes on
+    ImageDraw.Draw(inner).rectangle([110, 110, W - 110, H - 110], fill=255)
+    patches.putalpha(ImageChops.multiply(patches.getchannel("A"), inner.filter(ImageFilter.GaussianBlur(45))))
+    img.alpha_composite(patches)
+
+    over = Image.new("RGBA", (W, H), (0, 0, 0, 0))     # things drawn on top of the grass
+    od = ImageDraw.Draw(over)
+
+    # creek
+    creeks = townmap.water_curves(m)
+    for more, part, colour in ((16, 1, (104, 84, 52, 255)), (6, 1, (150, 130, 88, 255)),
+                               (0, 1, (74, 134, 178, 255)), (0, .45, (110, 170, 206, 255))):
+        for w in creeks:                               # colour by colour: no bank across the water where two stretches meet
+            _line(od, w["points"], int(w["width"] * part) + more, colour)
+    img.alpha_composite(over)
+
+    # roads + door footpaths, through a mask so the road texture shows
+    nav = townmap.build_nav(m, seed["locations"])
+    curves = [c for c in townmap.road_curves(m) if c["draw"]]
+    curb = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    cd = ImageDraw.Draw(curb)
     mask = Image.new("L", (W, H), 0)
     md = ImageDraw.Draw(mask)
-    d = ImageDraw.Draw(img)
-
-    # sidewalks, then roads (through a mask so a road texture can be used)
-    curb = (120, 90, 60) if grass_tex.exists() else SIDEWALK
-    for r in m["roads"]:
-        d.rectangle([r["x"] - 4, r["y"] - 4, r["x"] + r["width"] + 4, r["y"] + r["height"] + 4], fill=curb)
-    for r in m["roads"]:
-        md.rectangle([r["x"], r["y"], r["x"] + r["width"], r["y"] + r["height"]], fill=255)
     p = m["plaza"]
-    d.ellipse([p["cx"] - p["r"] - 5, p["cy"] - p["r"] - 5, p["cx"] + p["r"] + 5, p["cy"] + p["r"] + 5], fill=curb)
+    for c in curves:
+        _line(cd, c["points"], c["width"] + 8, (110, 82, 54, 255))
+        _line(md, c["points"], c["width"], 255)
+    for fp in nav["footpaths"]:                # door, any bends, the road
+        _line(cd, fp, 24, (110, 82, 54, 255))
+        _line(md, fp, 18, 255)
+    cd.ellipse([p["cx"] - p["r"] - 5, p["cy"] - p["r"] - 5, p["cx"] + p["r"] + 5, p["cy"] + p["r"] + 5],
+               fill=(110, 82, 54, 255))
     md.ellipse([p["cx"] - p["r"], p["cy"] - p["r"], p["cx"] + p["r"], p["cy"] + p["r"]], fill=255)
+    img.alpha_composite(curb)
     img.paste(road_img, (0, 0), mask)
 
-    # dashed centre lines (skipped on cobblestone texture)
-    for r in ([] if road_tex.exists() else m["roads"]):
-        if r["width"] > r["height"]:
-            y = r["y"] + r["height"] // 2
-            for x in range(r["x"], r["x"] + r["width"], 40):
-                d.line([x, y, x + 20, y], fill=(250, 245, 230), width=2)
-        else:
-            x = r["x"] + r["width"] // 2
-            for y in range(r["y"], r["y"] + r["height"], 40):
-                d.line([x, y, x, y + 20], fill=(250, 245, 230), width=2)
+    # bridges where a road crosses the creek
+    for w in creeks:
+        for c in curves:
+            for p1, p2 in zip(c["points"], c["points"][1:]):
+                for q1, q2 in zip(w["points"], w["points"][1:]):
+                    hit = _segments_cross(p1, p2, q1, q2)
+                    if hit:
+                        _bridge(img, hit[0], hit[1], hit[2], w["width"] + 46, c["width"] + 10)
 
-    occupied = [(r["x"], r["y"], r["x"] + r["width"], r["y"] + r["height"]) for r in m["roads"]]
-    occupied.append((p["cx"] - p["r"], p["cy"] - p["r"], p["cx"] + p["r"], p["cy"] + p["r"]))
-
-    # lots and door paths
+    # building lots (soft shadow) and reserved empty lots (stakes + string)
+    shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shade)
     for loc in seed["locations"]:
-        if loc["type"] == "plaza":
-            continue
-        x1, y1 = loc["x"] - 8, loc["y"] - 8
-        x2, y2 = loc["x"] + loc["width"] + 8, loc["y"] + loc["height"] + 8
-        door_x, door_y = loc["x"] + loc["width"] // 2, loc["y"] + loc["height"]
-        road_y = min(r["y"] for r in m["roads"] if r["width"] > r["height"] and r["y"] >= door_y)
-        if textured:
-            shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            ImageDraw.Draw(shade).rounded_rectangle([x1, y1, x2, y2], radius=14, fill=(40, 60, 20, 45))
-            img.paste(shade, (0, 0), shade)
-            pm = Image.new("L", (W, H), 0)
-            ImageDraw.Draw(pm).rectangle([door_x - 10, door_y - 4, door_x + 10, road_y], fill=255)
-            img.paste(road_img, (0, 0), pm)
-        else:
-            d.rounded_rectangle([x1, y1, x2, y2], radius=10, fill=LOT)
-            d.rectangle([door_x - 9, door_y, door_x + 9, road_y], fill=SIDEWALK)
-        occupied.append((x1, y1, x2, y2))
-        occupied.append((door_x - 9, door_y, door_x + 9, road_y))
+        x1, y1, x2, y2 = loc["x"], loc["y"], loc["x"] + loc["width"], loc["y"] + loc["height"]
+        if loc["type"] != "plaza":
+            sd.ellipse([x1 - 6, y2 - 40, x2 + 6, y2 + 14], fill=(30, 50, 14, 70))
+    img.alpha_composite(shade.filter(ImageFilter.GaussianBlur(6)))
+    od = ImageDraw.Draw(img)
+    for lot in m.get("lots", []):
+        x1, y1, x2, y2 = lot["x"], lot["y"], lot["x"] + lot["width"], lot["y"] + lot["height"]
+        worn = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(worn).rounded_rectangle([x1, y1, x2, y2], radius=24, fill=(196, 170, 110, 70))
+        img.alpha_composite(worn.filter(ImageFilter.GaussianBlur(8)))
+        od = ImageDraw.Draw(img)
+        for a, b in (((x1, y1), (x2, y1)), ((x2, y1), (x2, y2)), ((x2, y2), (x1, y2)), ((x1, y2), (x1, y1))):
+            n = max(1, int(math.dist(a, b) // 14))
+            for k in range(0, n, 2):          # dashed rope
+                p1 = (a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n - 6)
+                p2 = (a[0] + (b[0] - a[0]) * (k + 1) / n, a[1] + (b[1] - a[1]) * (k + 1) / n - 6)
+                od.line([p1, p2], fill=(236, 226, 196), width=2)
+        for sx, sy in ((x1, y1), (x2, y1), (x1, y2), (x2, y2)):
+            od.rectangle([sx - 3, sy - 12, sx + 3, sy + 2], fill=(120, 86, 52))
+        cx = (x1 + x2) / 2
+        od.rectangle([cx - 2, y2 - 34, cx + 2, y2 - 8], fill=(110, 78, 46))                 # sign
+        od.rectangle([cx - 22, y2 - 50, cx + 22, y2 - 30], fill=(214, 182, 128), outline=(110, 78, 46), width=2)
+        od.line([cx - 14, y2 - 43, cx + 14, y2 - 43], fill=(120, 86, 52), width=2)
+        od.line([cx - 10, y2 - 37, cx + 10, y2 - 37], fill=(120, 86, 52), width=2)
 
-    # trees in free grass (deterministic)
-    rng = random.Random(7)
-    placed = 0
-    for _ in range(0 if textured else 4000):   # the Flow grass texture has its own leaves
-        if placed >= 140:
-            break
-        x, y, rad = rng.randint(15, W - 15), rng.randint(15, H - 15), rng.randint(12, 20)
-        box = (x - rad - 4, y - rad - 4, x + rad + 4, y + rad + 4)
-        if any(box[0] < o[2] and o[0] < box[2] and box[1] < o[3] and o[1] < box[3] for o in occupied):
-            continue
-        shade = rng.choice([(86, 140, 74), (98, 152, 80), (176, 96, 52), (204, 120, 60)])  # maple colours
-        d.ellipse([x - rad + 3, y - rad + 5, x + rad + 3, y + rad + 5], fill=(110, 150, 90))  # shadow
-        d.ellipse([x - rad, y - rad, x + rad, y + rad], fill=shade, outline=(60, 90, 50))
-        occupied.append(box)
-        placed += 1
-
+    # (no trees in here: scripts/make_trees.py, and drawTrees in village.js)
     out = ASSETS / "map" / "village.png"
     out.parent.mkdir(parents=True, exist_ok=True)
-    img.save(out)
+    img.convert("RGB").save(out)
     return out
 
 
@@ -306,7 +390,7 @@ def main():
     ap.add_argument("--all", action="store_true", help="redraw placeholders even if a file exists")
     args = ap.parse_args()
     seed = json.loads(SEED.read_text(encoding="utf-8"))
-    print("map:", draw_map(seed))
+    print("map:", draw_map(seed), lamp())
     for loc in seed["locations"]:
         if args.all or not (ASSETS / "locations" / f"{loc['id']}.png").exists():
             building(loc)
