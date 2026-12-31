@@ -1,5 +1,7 @@
 # Sim Village (AI Town)
 
+**English** | [简体中文](README.zh-CN.md)
+
 A life-sim web game. You live in a small autumn town, talk to the residents by typing (or by voice), and
 they answer in character, remember you, and get on with their own lives. In **god mode** you type a
 sentence and the town changes: new roads, new buildings, new neighbours.
@@ -7,19 +9,6 @@ sentence and the town changes: new roads, new buildings, new neighbours.
 | The town | Inside a tavern | Blackjack at its table |
 |---|---|---|
 | ![map](docs/town_preview.png) | ![tavern](docs/screenshots/tavern.jpg) | ![blackjack](docs/screenshots/blackjack.jpg) |
-
-## 中文说明
-
-**模拟村庄**是一个用 AI 驱动居民的小镇生活游戏。
-
-- **聊天**：在下面的输入框打字，或点麦克风说话。居民按自己的性格回答，也会记得你说过、做过的事。
-- **过日子**：33 个居民有自己的家、工作、作息、朋友和对头；会恋爱结婚，也会生病去世，有葬礼。你要吃饭、睡觉、挣钱，饿久了会输。
-- **上帝模式**：把输入框切到 God，打一句话，例如"往西延伸一条路，在路旁盖一个酒馆，搬来三个新居民"。
-- **小游戏**：进酒馆，点绿色牌桌，和在场的居民打二十一点。
-- **存档**：每个账号有自己的一座小镇，互不影响。登录后自动存，换账号、换电脑登录都能接着玩。
-- **自带 AI**：点 🤖 填自己的 Claude 或 Gemini 密钥（只存在浏览器里）；不填也能玩，居民会用现成的台词。
-
-本地运行：看下面的 "Run locally"，一条命令即可，不需要 Google 账号。
 
 ## What is in it
 
@@ -72,7 +61,7 @@ Guests have no account: their game lives in the browser session.
 The starting town is data: [data/world_seed.json](data/world_seed.json). `tests/test_layout.py` checks it
 (no overlaps, every place reachable on foot).
 
-Cloud version: https://ai-town-dot-project-12b43069-ce6d-4297-80b.uc.r.appspot.com (**an earlier version** until the next deploy).
+Play it online: https://ai-town-dot-project-12b43069-ce6d-4297-80b.uc.r.appspot.com
 
 ## Add an NPC
 Write a JSON file like [data/new_npcs/example.json](data/new_npcs/example.json), then:
@@ -173,6 +162,9 @@ then:
 ```powershell
 gcloud app deploy app.yaml
 ```
+Static files (`/static`) are served by App Engine itself; pictures of places and people come from the bucket. When a release
+changes `data/world_seed.json` or pictures, run `upload_assets.py` before the deploy and `seed_firestore.py` right after it.
+
 On App Engine no key file is needed: the default service account is used. Set a budget alert first (Billing → Budgets & alerts, e.g. $5).
 
 ## Credits

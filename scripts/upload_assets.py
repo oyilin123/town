@@ -13,6 +13,7 @@ import argparse
 import mimetypes
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from google.cloud import storage
@@ -34,12 +35,15 @@ def main():
 
     bucket = storage.Client(project=args.project).bucket(args.bucket)
     files = [p for p in ASSETS.rglob("*") if p.is_file()]
-    for path in files:
+
+    def upload(path):
         name = path.relative_to(ASSETS).as_posix()
         blob = bucket.blob(name)
         blob.cache_control = "public, max-age=300"
         blob.upload_from_filename(str(path), content_type=mimetypes.guess_type(name)[0])
-        print(f"uploaded  https://storage.googleapis.com/{args.bucket}/{name}")
+
+    with ThreadPoolExecutor(8) as pool:              # list(): a failed upload stops the script
+        list(pool.map(upload, files))
     print(f"Done: {len(files)} files.")
 
 

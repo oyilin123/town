@@ -1,10 +1,18 @@
 runtime: python312
 service: ai-town   # separate from the demo app in the "default" service
-entrypoint: gunicorn -b :$PORT main:app
+entrypoint: gunicorn -b :$PORT --workers 1 --threads 8 --timeout 60 main:app
 
 instance_class: F1
 automatic_scaling:
   max_instances: 1   # keep cost low (see dev-approach: cost control)
+
+handlers:
+  - url: /static
+    static_dir: app/static
+    expiration: 10m
+  - url: /.*
+    script: auto
+    secure: always
 
 env_variables:
   REPO_BACKEND: firestore

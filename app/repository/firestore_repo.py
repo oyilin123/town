@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import threading
+import time
+
 import firebase_admin
 from firebase_admin import firestore
 from google.cloud.firestore_v1 import transactional
@@ -29,12 +32,33 @@ def get_client(project: str | None, database: str | None = None):
 
 
 class FirestoreRepository(Repository):
+    """The starting town is the same for everybody and every request needs it (about 200 documents), so it is
+    kept in memory for KEEP seconds; what this server writes goes into the copy at once. app.yaml runs one
+    instance (max_instances: 1); with more, another instance's change would show up to KEEP seconds late."""
+    KEEP = 300
+
     def __init__(self, project: str | None, database: str | None = None):
         self.db = get_client(project, database)
+        self._kept: dict[str, tuple[float, dict]] = {}
+        self._lock = threading.RLock()
+
+    def _all(self, what: str, make) -> dict:
+        """The whole collection {document id: object}, from memory while it is fresh."""
+        with self._lock:
+            at, rows = self._kept.get(what, (0.0, {}))
+            if not at or time.monotonic() - at > self.KEEP:
+                rows = {d.id: make(d.to_dict()) for d in self.db.collection(what).stream()}
+                self._kept[what] = (time.monotonic(), rows)
+            return rows
+
+    def _put(self, what: str, key: str, value, data: dict) -> None:
+        with self._lock:
+            self.db.collection(what).document(key).set(data)
+            if what in self._kept:
+                self._kept[what][1][key] = value
 
     def get_map_settings(self) -> dict:
-        doc = self.db.collection(SETTINGS).document("map").get()
-        return doc.to_dict() if doc.exists else {"width": 960, "height": 640}
+        return dict(self._all(SETTINGS, dict).get("map") or {"width": 960, "height": 640})
 
     def get_user(self, username: str) -> User | None:
         doc = self.db.collection(USERS).document(username).get()
@@ -52,30 +76,29 @@ class FirestoreRepository(Repository):
         _create(self.db.transaction())
 
     def list_locations(self) -> list[Location]:
-        return [Location(**d.to_dict()) for d in self.db.collection(LOCATIONS).stream()]
+        return list(self._all(LOCATIONS, lambda d: Location(**d)).values())
 
     def list_npcs(self) -> list[NPC]:
-        return [NPC(**d.to_dict()) for d in self.db.collection(NPCS).stream()]
+        return list(self._all(NPCS, lambda d: NPC(**d)).values())
 
     def list_relationships(self) -> list[Relationship]:
-        return [Relationship(**d.to_dict()) for d in self.db.collection(RELATIONSHIPS).stream()]
+        return list(self._all(RELATIONSHIPS, lambda d: Relationship(**d)).values())
 
     def save_npc(self, npc: NPC) -> None:
-        self.db.collection(NPCS).document(npc.id).set(npc.to_dict())
+        self._put(NPCS, npc.id, npc, npc.to_dict())
 
     def save_relationship(self, rel: Relationship) -> None:
-        self.db.collection(RELATIONSHIPS).document(rel.id).set(rel.to_dict())
+        self._put(RELATIONSHIPS, rel.id, rel, rel.to_dict())
 
     def save_user(self, user: User) -> None:
         self.db.collection(USERS).document(user.username).set(pack_user(user))
 
     def save_location(self, loc: Location) -> None:
-        self.db.collection(LOCATIONS).document(loc.id).set(loc.to_dict())
+        self._put(LOCATIONS, loc.id, loc, loc.to_dict())
 
     # settings/state = {"map_version": n, "world_version": n}
     def get_versions(self) -> dict:
-        doc = self.db.collection(SETTINGS).document("state").get()
-        data = doc.to_dict() if doc.exists else {}
+        data = self._all(SETTINGS, dict).get("state") or {}
         return {"map_version": data.get("map_version", 1),
                 "world_version": data.get("world_version", 1)}
 
@@ -89,7 +112,11 @@ class FirestoreRepository(Repository):
             tx.set(ref, {key: value}, merge=True)
             return value
 
-        return _bump(self.db.transaction())
+        value = _bump(self.db.transaction())
+        with self._lock:
+            if SETTINGS in self._kept:
+                self._kept[SETTINGS][1].setdefault("state", {})[key] = value
+        return value
 
     # Logs live in a subcollection users/<username>/logs, so "newest first for
     # one user" is a single-field query and needs no composite index.

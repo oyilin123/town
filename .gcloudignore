@@ -12,5 +12,6 @@ service-account*.json
 tests/
 scripts/
 docs/
+evals/
 README.md
 .local_save/

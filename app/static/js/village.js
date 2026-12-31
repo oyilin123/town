@@ -853,6 +853,9 @@
   // An open-air place on the map is its own ground only: the picture's solid part, not the empty
   // corners round it (the marsh you could walk off into) and not water (the pool). A grid is made
   // once from the picture; until it is in, a box inside the picture stands in for it.
+  // A picture whose pixels are read must come from our own address: the browser refuses to read one from
+  // Cloud Storage. The same files are served under /static/assets.
+  const ownCopy = (url) => url.replace(/^https:\/\/storage\.googleapis\.com\/[^/]+\//, "/static/assets/");
   const GROUND_W = 48, grounds = {};
   function groundOf(loc) {
     const url = loc.image_url;
@@ -875,7 +878,7 @@
         for (let i = 0; i < on.length; i++) top[i] = on[i] && (i < w * 3 || on[i - w * 3]) ? 1 : 0;
         grounds[url] = { w, h, on: top };
       };
-      img.src = url;
+      img.src = ownCopy(url);
     }
     return grounds[url];
   }
@@ -1721,7 +1724,7 @@
   // are the same for everyone (CSS keyframes); what they hold sits in a hand and moves with it.
   const rigs = {};
   function rigBase(walk) {
-    return walk ? walk.split("?")[0].replace("/walk/", "/rig/").replace(/\.png$/, "") : null;
+    return walk ? ownCopy(walk).split("?")[0].replace("/walk/", "/rig/").replace(/\.png$/, "") : null;
   }
   function loadRig(walk) {
     const base = rigBase(walk);
@@ -1892,7 +1895,7 @@
         resolve(best ? `rgb(${best.join(",")})` : null);
       };
       img.onerror = () => resolve(null);
-      img.src = url;
+      img.src = ownCopy(url);
     });
   }
 
@@ -1912,7 +1915,7 @@
         resolve({ w: c.width, h: c.height, free });
       };
       img.onerror = () => resolve(null);
-      img.src = url;
+      img.src = ownCopy(url);
     });
     return grids[url];
   }
@@ -1959,7 +1962,7 @@
         resolve({ w, h, free, water });
       };
       img.onerror = () => resolve(grid);
-      img.src = url;
+      img.src = ownCopy(url);
     });
     return waters[url];
   }
