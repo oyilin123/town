@@ -84,7 +84,7 @@
     showLink("lost");
     while (link.state === "lost") {
       await new Promise((r) => setTimeout(r, 2000));
-      const ok = await fetch("/healthz", { cache: "no-store", signal: AbortSignal.timeout(5000) }).then((r) => r.ok).catch(() => false);
+      const ok = await fetch("/api/ping", { cache: "no-store", signal: AbortSignal.timeout(5000) }).then((r) => r.ok).catch(() => false);
       if (ok) showLink("ok");
     }
   }

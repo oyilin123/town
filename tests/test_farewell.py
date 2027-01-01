@@ -117,3 +117,8 @@ def test_seats_are_on_the_picture():
             assert 0 <= x1 < x2 <= 1 and 0 <= y1 < y2 <= 1, room
             if "at" in s:
                 assert x1 <= s["at"][0] <= x2 and y1 <= s["at"][1] <= y2, room
+
+
+def test_the_page_can_ask_whether_the_game_is_there(app):
+    assert app.test_client().get("/api/ping").data == b"ok"
+    assert 'fetch("/api/ping"' in (ASSETS.parent / "js/village.js").read_text(encoding="utf-8")

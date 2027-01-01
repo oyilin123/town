@@ -40,6 +40,7 @@ def world():
     )
 
 
+@bp.route("/api/ping")           # what the page asks when the game did not answer (Google keeps /healthz to itself on App Engine)
 @bp.route("/healthz")
 def healthz():
     return "ok"
