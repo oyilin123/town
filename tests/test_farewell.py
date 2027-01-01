@@ -85,6 +85,14 @@ def test_your_funeral_is_by_day_with_time_running(app, monkeypatch):
     r = c.post("/api/farewell").get_json()["clock"]
     assert (r["game_time"], r["game_day"], r["game_speed"]) == ("10:00", day + 1, 1)
     assert c.get("/api/people").get_json()["festival"]["dead"] == "__player"
+    stone = c.post("/api/farewell").get_json()["grave"]
+    with app.test_request_context("/"):                # something writes the needs again after the funeral
+        from app.api import repo
+        u = repo().get_user("amy")
+        u.needs_t += 300
+        repo().save_user(u)
+    over = c.get("/api/me").get_json()["game_over"]
+    assert (over["day"], over["time"], over["cause"]) == (stone["day"], stone["time"], stone["cause"])
 
 
 def test_everyone_has_a_sad_face():

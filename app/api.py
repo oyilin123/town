@@ -502,6 +502,10 @@ def game_over() -> dict | None:
     if cause is None:
         return None
     clock = death_clock()
+    grave = (g.user.world or {}).get("my_grave") if g.user else None
+    if grave:                                          # what the headstone says is what counts from then on
+        h, m = map(int, grave["time"].split(":"))
+        cause, clock = grave["cause"], grave["day"] * game.GAME_DAY_MINUTES + h * 60 + m
     return dict(cause=cause, day=clock // game.GAME_DAY_MINUTES,
                 time=game.fmt_hhmm(clock % game.GAME_DAY_MINUTES),
                 days_lived=max(1, (clock - game.START_MINUTE) // game.GAME_DAY_MINUTES + 1))
