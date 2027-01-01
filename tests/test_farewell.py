@@ -69,6 +69,24 @@ def test_you_are_laid_to_rest_and_remembered(app, monkeypatch):
     assert g["name"] == r["grave"]["name"] and len(g["words"]) == len(words)
 
 
+def test_your_funeral_is_by_day_with_time_running(app, monkeypatch):
+    clock = FakeTime(monkeypatch)
+    c = app.test_client()
+    register(c)
+    until(c, clock, "23:30")
+    with app.test_request_context("/"):
+        from app.api import repo
+        u = repo().get_user("amy")
+        u.needs = {"hunger": 100, "energy": 40, "health": 0, "fun": 30, "hygiene": 50, "social": 50, "sick": False}
+        repo().save_user(u)
+    c.post("/api/clock", json={"speed": 0})
+    assert c.get("/api/me").get_json()["game_over"]
+    day = c.post("/api/clock", json={"speed": 0}).get_json()["game_day"]
+    r = c.post("/api/farewell").get_json()["clock"]
+    assert (r["game_time"], r["game_day"], r["game_speed"]) == ("10:00", day + 1, 1)
+    assert c.get("/api/people").get_json()["festival"]["dead"] == "__player"
+
+
 def test_everyone_has_a_sad_face():
     rigs = {p.stem for p in (ASSETS / "npcs/rig").glob("*.png")}
     assert rigs and rigs <= {p.stem for p in (ASSETS / "npcs/sad").glob("*.png")}

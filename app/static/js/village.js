@@ -38,16 +38,95 @@
     return key ? { "X-AI-Key": key, "X-AI-Provider": localStorage.getItem(AI_PROV) || "gemini" } : {};
   }
   async function apiCall(method, url, body) {
-    const res = await fetch(url, {
-      method,
-      headers: { ...(body ? { "Content-Type": "application/json" } : {}), ...aiHeaders() },
-      body: body ? JSON.stringify(body) : undefined,
-      credentials: "same-origin",
-    });
+    // an answer that never comes must not hold up everything queued behind it
+    const slow = SLOW.test(url), stop = new AbortController(), limit = setTimeout(() => stop.abort(), slow ? 120000 : 30000);
+    const wait = slow ? 0 : setTimeout(() => link.state === "ok" && showLink("wait"), 4000);
+    let res;
+    try {
+      res = await fetch(url, {
+        method,
+        headers: { ...(body ? { "Content-Type": "application/json" } : {}), ...aiHeaders() },
+        body: body ? JSON.stringify(body) : undefined,
+        credentials: "same-origin",
+        signal: stop.signal,
+      });
+    } catch (e) {
+      if (!link.leaving) linkLost();
+      throw e;
+    } finally { clearTimeout(limit); clearTimeout(wait); }
+    showLink("ok");
     let data = null;
     try { data = await res.json(); } catch (_) { /* 304 or empty */ }
     return { status: res.status, ok: res.ok, data };
   }
+
+  // ---- the connection: while the game does not answer, a line at the top says so until it does
+  // (a click that does nothing and says nothing looks like a broken table)
+  const link = { state: "ok", el: null, leaving: false };
+  const LINK_TEXT = { wait: "⏳ Waiting for the game to answer…", lost: "📡 The game is not answering. Trying to reach it again…" };
+  addEventListener("pagehide", () => { link.leaving = true; });
+  addEventListener("pageshow", () => { link.leaving = false; });
+  function showLink(state) {
+    if (state === link.state) return;
+    const was = link.state;
+    link.state = state;
+    if (!link.el) {
+      link.el = Object.assign(document.createElement("div"), { className: "link-note" });
+      link.el.setAttribute("role", "status");
+      document.body.appendChild(link.el);
+    }
+    link.el.hidden = state === "ok";
+    link.el.textContent = LINK_TEXT[state] || "";
+    if (state === "ok" && was === "lost") toast("Connected again.", "success");
+  }
+  async function linkLost() {
+    if (link.state === "lost") return;
+    showLink("lost");
+    while (link.state === "lost") {
+      await new Promise((r) => setTimeout(r, 2000));
+      const ok = await fetch("/healthz", { cache: "no-store", signal: AbortSignal.timeout(5000) }).then((r) => r.ok).catch(() => false);
+      if (ok) showLink("ok");
+    }
+  }
+  // true = no use asking now: the line at the top gives a little shake instead of nothing happening
+  function offline() {
+    if (link.state === "ok") return false;
+    link.el.classList.remove("nudge"); void link.el.offsetWidth; link.el.classList.add("nudge");
+    return true;
+  }
+  // ---- pictures that did not arrive. The browser never asks again for one by itself, and a person
+  // whose walking picture is missing is only a name tag with nobody over it. So it is asked for again.
+  const againURL = (url, n) => url.replace(/[?&]again=\d+/, "") + (url.replace(/[?&]again=\d+/, "").includes("?") ? "&" : "?") + "again=" + n;
+  const againIn = (n) => Math.min(8000, 1000 * 1.6 ** n);
+  const WALKS = {};            // walk picture -> the address it did arrive from
+  function watchWalk(walk) {
+    if (WALKS[walk]) return WALKS[walk];
+    WALKS[walk] = walk;
+    const ask = (n) => {
+      const url = n ? againURL(walk, n) : walk, img = new Image();
+      img.onerror = () => n < 60 && setTimeout(() => ask(n + 1), againIn(n));
+      img.onload = () => {
+        if (!n) return;
+        WALKS[walk] = url;
+        document.querySelectorAll(".frames").forEach((f) => {
+          if (f.dataset.walk !== walk) return;
+          f.style.backgroundImage = `url('${url}')`;
+          const el = f.closest(".npc");
+          if (el?.style.getPropertyValue("--walk-img")) el.style.setProperty("--walk-img", f.style.backgroundImage);
+          if (el) addPuppet(el, walk);
+        });
+      };
+      img.src = url;
+    };
+    ask(0);
+    return walk;
+  }
+  document.addEventListener("error", (e) => {          // rooms, houses, furniture: the <img> ones
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !/^https?:/.test(img.src)) return;
+    const bad = img.src, n = +(/[?&]again=(\d+)/.exec(bad)?.[1] || 0) + 1;
+    if (n <= 20) setTimeout(() => { if (img.isConnected && img.src === bad) img.src = againURL(bad, n); }, againIn(n - 1));
+  }, true);
 
   function toast(text, kind = "info", ms = 3500) {
     const a = document.createElement("div");
@@ -595,7 +674,7 @@
   // ---- walk sheets: rows = facing down, left, right, up; columns = 4 steps of the walk
   // The frame moves on with the distance walked, so the feet keep pace with the ground.
   function spriteHTML(avatar, walk) {
-    if (walk) return `<span class="sprite"><span class="rig"><span class="frames" style="background-image:url('${esc(walk)}')"></span></span></span>`;
+    if (walk) return `<span class="sprite"><span class="rig"><span class="frames" data-walk="${esc(walk)}" style="background-image:url('${esc(watchWalk(walk))}')"></span></span></span>`;
     const part = (cls) => `<img class="part ${cls}" src="${esc(avatar)}" alt="" draggable="false">`;
     return `<span class="sprite"><span class="rig">${part("leg-l")}${part("leg-r")}${part("body")}</span></span>`;
   }
@@ -1068,6 +1147,7 @@
     const loc = room.loc, you = room.people.__player;
     if (!you || cards.isOpen() || you.toCards) return;
     if (tied()) return busyHint();
+    if (offline()) return;
     you.toCards = true;
     const mine = ROOM_SPOTS[rk(loc.id)]?.cards?.chairs?.you, seat = mine && seatPlace({ box: [0, 0, 1, 1], ...mine });
     you.path = seat ? pathToSeat(you, seat) : roomPath(you, nearestFloor({ fx: 0.475, fy: 0.72 }));
@@ -1184,6 +1264,21 @@
       if (Math.abs(fit) > 1) rb.style.setProperty("--dx", (parseFloat(rb.style.getPropertyValue("--dx")) || 0) + fit + "px");
     }
   }, 250);
+  // Your own funeral: you are not there to be followed, so the view goes up to your grave and the people
+  // round it by itself; the walking keys look round.
+  function spirit(dt) {
+    const k = keyDir(), g = graveAt(), aspect = (stage.clientWidth || 1) / Math.max(1, stage.clientHeight);
+    const e = room.eye ||= { ...room.spawn, held: false };
+    if (k.any) {
+      e.held = true;
+      e.fx = Math.min(1, Math.max(0, e.fx + k.dx * 0.5 / zoom() * dt));
+      e.fy = Math.min(1, Math.max(0, e.fy + k.dy * 0.5 / zoom() * aspect * dt));
+    } else if (!e.held) {
+      const f = Math.min(1, dt * 1.4);
+      e.fx += (g.fx - e.fx) * f; e.fy += (g.fy + 0.24 / zoom() - e.fy) * f;      // the stone above, everybody in front of it
+    }
+    return e;
+  }
   function moveView(you) {
     const vw = roomView.clientWidth, vh = roomView.clientHeight, sw = stage.clientWidth, sh = stage.clientHeight;
     // you are in the middle: under the open sky always (the belt of woods round a place is as wide as half the
@@ -1739,7 +1834,7 @@
         img.src = url;
         await img.decode();
         return { ...d, url, img, sad: base.replace("/rig/", "/sad/") + ".png", sit: base.replace("/rig/", "/sit/") + ".png", side: base.replace("/rig/", "/side/") + ".png" };   // (scripts/make_sad_faces.py)
-      })).catch(() => null);
+      })).catch(() => { delete rigs[base]; return null; });      // (did not arrive: the next one who needs it asks again)
   }
   // side-on at a table: the arm away from us comes up from behind the body and takes the food to the
   // mouth (the near one rests in the lap, in the picture); style.css "side-eat"
@@ -2337,7 +2432,7 @@
   function sizeRoom() {
     if (!room.loc) return;
     stage.style.setProperty("--zoom", zoom());
-    if (room.people.__player) moveView(room.people.__player);
+    if (room.people.__player) moveView(me.game_over && room.eye || room.people.__player);
     stage.style.setProperty("--ph", Math.round(stage.clientHeight * personH()) + "px");   // a person is this tall
     stage.style.setProperty("--phf", stage.style.getPropertyValue("--ph"));               // (a grown-up: children are CHILD of it, style.css)
     stage.style.setProperty("--sw", stage.clientWidth + "px");     // the room picture's size, for the
@@ -2362,11 +2457,11 @@
     if (room.loc) closeRoom(false);
     if (!loc.interior_url) return;                    // no picture of the inside: you are just in there
     room.loc = loc;
-    room.grid = null;
+    room.grid = null; room.eye = null;
     $("room-img").src = loc.interior_url;
     stage.style.setProperty("--room", `url('${loc.interior_url}')`);
     $("room-name").textContent = loc.name;
-    if ($("room-hint")) $("room-hint").textContent = "WASD or arrow keys to walk · " +
+    if ($("room-hint")) $("room-hint").textContent = me.game_over ? "Your funeral · WASD or arrow keys to look around · Leave when you are ready" : "WASD or arrow keys to walk · " +
       (loc.type === "plaza" ? "walk out on any side to leave" : "walk out through the door at the bottom to leave");
     roomBox.hidden = false;
     hoverCard.hidden = true;
@@ -2436,6 +2531,7 @@
   function drawRoomButtons() {
     const loc = room.loc;
     if (!loc) return;
+    if (me.game_over) { $("room-fns").innerHTML = ""; facilities.drawSpots([], () => {}); return; }      // (the dead only watch)
     $("room-fns").innerHTML = offers(loc).map((f) => {
       const ok = !f.owner_only || loc.id === MY_HOME, now = canNow(loc, f);
       return ok ? `<button type="button" class="btn btn-sm btn-warning room-fn" data-fn="${esc(f.id)}" ${tied() || !now ? "disabled" : ""}
@@ -2793,7 +2889,7 @@
     // keys move by the short step (no stepping through a thin wall); walking a path takes the
     // time that really passed (a slow page walks as far, in bigger steps along the same path)
     if (!room.loc || !room.people.__player) return;
-    moveView(room.people.__player);
+    moveView(me.game_over ? spirit(dt) : room.people.__player);
     const ROOM_SPEED = SPEED / zoom() ** 0.82;       // on the screen a little faster in a big place: it is a long way across
     const now = performance.now(), sw = stage.clientWidth || 1;
     declutterLabels(now);
@@ -4521,6 +4617,8 @@
     $("see-grave").disabled = false;
     if (!r?.ok || !r.data.venue) return toast(r?.data?.error?.message || "Could not go there, try again", "warning");
     me.at_grave = true;
+    if (funeralRun.__player === "done") { funeralRun.__player = undefined; laid.__player = []; }      // seen already: once more, from the start
+    setClock(r.data.clock);                            // by day, and time is running: that is when they come
     $("game-over").hidden = true;
     if (room.loc) closeRoom(false);
     await reloadMap();

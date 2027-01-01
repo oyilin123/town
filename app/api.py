@@ -1038,8 +1038,21 @@ def farewell():
         w["funerals"] = w.get("funerals", []) + [{"id": PLAYER_GRAVE, "name": player_name(), "day0": game_clock() // game.GAME_DAY_MINUTES,
                                                   "cause": d["cause"]}]
         _save_world(w)
+    _gather_by_day()
     venue = next((l.id for l in town().locations.values() if l.type == "cemetery"), None)
-    return jsonify(grave=w["my_grave"], venue=venue)
+    return jsonify(grave=w["my_grave"], venue=venue, clock=clock_view())
+
+
+def _gather_by_day() -> None:
+    """Your funeral is by day, with time running: at night the town is asleep and nobody would come,
+    and with time stopped nobody would take a step. So it is the next morning if it is late."""
+    now, clock = time.time(), game_clock()
+    day, minute = divmod(clock, game.GAME_DAY_MINUTES)
+    c = game.set_speed(player_clock(), 1, now)
+    if not 9 * 60 <= minute < 15 * 60:
+        c["game"] = (day + (minute >= 15 * 60)) * game.GAME_DAY_MINUTES + 10 * 60
+    _store_clock(c, write=True)
+    g.pop("clock", None)
 
 
 def _lay_out_cemetery(w: dict) -> str:

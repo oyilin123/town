@@ -13,7 +13,7 @@ main.container { max-width: 1600px; }
 
 /* ---------------------------------------------------------------- game screen */
 .game-page { overflow: hidden; }
-.game { position: relative; height: calc(100vh - 52px); height: calc(100dvh - 52px); background: #6f9a52; }
+.game { position: relative; height: calc(100vh - 52px); height: calc(100dvh - 52px); background: #6f9a52; overflow: clip; }   /* (a lamp light or a leaf below the edge let the whole page slide up) */
 .viewport { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; user-select: none; }
 .viewport.dragging { cursor: grabbing; }
 .map { position: absolute; left: 0; top: 0; background-color: #7d7a12; transform-origin: 0 0; }
@@ -316,6 +316,12 @@ body:has(.room-window:not([hidden])) .log-body { max-height: 58px; }
 .game-over-card h2 { font-weight: 800; letter-spacing: .04em; margin: 8px 0 6px; color: #3b3024; }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
+/* the game does not answer: said at the top, over everything, until it does (showLink in village.js) */
+.link-note { position: fixed; z-index: 3000; top: 8px; left: 50%; transform: translateX(-50%); padding: 7px 16px; border-radius: 10px;
+  background: #5b2d1e; color: #fff3dc; border: 2px solid #e8a33d; font-weight: 600; font-size: 14px; max-width: calc(100vw - 24px); pointer-events: none; }
+.link-note[hidden] { display: none; }
+.link-note.nudge { animation: link-nudge .45s; }
+@keyframes link-nudge { 25% { margin-left: -14px; } 50% { margin-left: 14px; } 75% { margin-left: -8px; } }
 .toast-zone { position: absolute; z-index: 1050; top: 60px; left: 50%; transform: translateX(-50%); }
 @keyframes rise { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-30px); } }
 
@@ -1052,7 +1058,7 @@ body.time-paused .room-person .puppet *, body.time-paused .tug-rope, body.time-p
 .goes-up.dove { animation-duration: 6s; }
 @keyframes goes-up { 0% { opacity: 0; transform: none; } 10% { opacity: 1; } 80% { opacity: .95; } 100% { opacity: 0; transform: translate(var(--drift, 0), calc(var(--sh, 600px) * -.62)) scale(.6); } }
 .room-stage.vigil .headstone { z-index: 4 !important; }
-.room-rite { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 5; padding: 5px 14px; border-radius: 999px; background: rgba(28, 20, 40, .78); color: #fbeed2; font-size: 14px; white-space: nowrap; max-width: 94%; overflow: hidden; text-overflow: ellipsis;
+.room-rite { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 5; padding: 5px 14px; border-radius: 999px; background: rgba(28, 20, 40, .78); color: #fbeed2; font-size: 14px; white-space: nowrap; max-width: 94%; overflow: hidden; text-overflow: ellipsis;
   pointer-events: none; animation: fade-in .8s ease-out; }
 /* hammering: up, then down hard */
 .room-person[data-act="hammer"] .puppet { animation: pp-hammer calc(.9s / var(--tempo, 1)) infinite; --lu: -18deg; --ll: -70deg; }
